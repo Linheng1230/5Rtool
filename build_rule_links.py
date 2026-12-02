@@ -56,9 +56,9 @@ def create_private():
 
 def write_page(out, mapping):
     out=Path(out)
-    (out/"rule-links.json").write_text(json.dumps(mapping,ensure_ascii=False,separators=(",",":")),encoding="utf8")
-    (out/"rules-link.html").write_text((ROOT/"rules-link.html").read_text(encoding="utf8"),encoding="utf8")
-    (out/"js/rules-link.js").write_text((ROOT/"rules-link.js").read_text(encoding="utf8"),encoding="utf8")
+    (out/"rule-links.json").write_text(json.dumps(mapping,ensure_ascii=False,separators=(",",":")),encoding="utf8",newline="\n")
+    (out/"rules-link.html").write_text((ROOT/"rules-link.html").read_text(encoding="utf8"),encoding="utf8",newline="\n")
+    (out/"js/rules-link.js").write_text((ROOT/"rules-link.js").read_text(encoding="utf8"),encoding="utf8",newline="\n")
 if __name__=="__main__":
     sp=json.loads((ROOT/"upstream-local/data/spells/spells-xphb.json").read_text(encoding="utf8"))["spell"]
     m=create(sp)
