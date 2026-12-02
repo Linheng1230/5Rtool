@@ -8,7 +8,7 @@ O=Path(next(x["extracted"] for x in inv if x["edition"]=="5R_2024" and not x["wi
 entries={}
 def add(f,kind,cats):
  for x in load(f).get(kind,[]):
-  if not x.get("nameZh") or x.get("source") not in ("XPHB","XDMG"):continue
+  if not x.get("nameZh") or x.get("source") not in ("XPHB","XDMG","XMM"):continue
   name=x["name"] if kind!="subclass" else x["name"]+" ("+x["className"]+")"
   for cat in cats:
    key=(cat,x["source"],name)
@@ -18,6 +18,8 @@ for f in (C/"data/class").glob("class-*.json"):
  add(f,"class",[5]);add(f,"subclass",[40])
 for f,k,cats in [("spells/spells-xphb.json","spell",[2]),("races.json","race",[10]),("backgrounds.json","background",[3]),("feats.json","feat",[7]),("items.json","item",[4]),("items-base.json","baseitem",[4]),("optionalfeatures.json","optionalfeature",[8,22,23,26,27,28,29,32,33,34,35,36,37,38,39])]:
  add(C/"data"/f,k,cats)
+for f in ("bestiary-xphb.json","bestiary-xmm.json"):
+ add(C/"data/bestiary"/f,"monster",[1])
 d=load(O/"search/index.json");src={v:k for k,v in d["m"]["s"].items()};counts=collections.Counter()
 for x in d["x"]:
  zh=entries.get((x["c"],src.get(x.get("s"),x.get("s")),x["n"]))

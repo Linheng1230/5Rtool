@@ -10,6 +10,9 @@
 
 私人原生版本由本機 `OPEN-5RTOOL-NATIVE.cmd` 啟動，2024 與 2014 使用不同 localhost 連接埠；原始書庫、圖片及私人譯文不進公開 GitHub。公開站與創角網站共用 github.io origin，不開放未經隔離的原生 JSON 匯入。
 
+## 既有譯文批次整合
+先沿用已驗證的 canonical 術語／規則，再按共用來源索引檢索既有 Foundry 翻譯；僅確認缺漏才補譯。私人 2024 原生站採 `reuse_foundry_translations.py --source <唯讀來源目錄> --apply`、`render_foundry_references.py`、`patch_native_glossary_search.py`，驗證使用 `qa_foundry_projection.py` 與 `qa_foundry_reuse.py`。未校訂譯文獨立標示，不取代官方數值及原文。公開版與私人書庫仍分離。詳見 INTEGRATION.md。
+
 ## 建置
 1. 在隔離的 `upstream-local/` 準備 5etools 上游（`https://github.com/5etools-mirror-3/5etools-src`，鎖定 `59e39dfbedd660ddaa044eed05972fe52c1b1f0c`）。不得直接推送該 checkout。
 2. 執行 `python localize.py`、`python prepare_sample.py`、`python build_spells.py`、`python localize_runtime.py`、`python patch_search.py`、`python build_release.py`。
