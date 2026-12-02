@@ -4695,3 +4695,6 @@ Parser.mapGridTypeToFull = function (gridType) {
 // 5Rtool display label; source key remains XPHB for upstream compatibility.
 Parser.SOURCE_JSON_TO_ABV["XPHB"] = "SRD 5.2.1";
 Parser.SOURCE_JSON_TO_FULL["XPHB"] = "System Reference Document 5.2.1";
+
+Parser.SOURCE_JSON_TO_ABV["XDMG"] = "SRD 5.2.1";
+Parser.SOURCE_JSON_TO_FULL["XDMG"] = "System Reference Document 5.2.1";
