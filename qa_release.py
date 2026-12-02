@@ -85,6 +85,23 @@ try:
    for key,query,message in [("wrongEdition","edition=2014&kind=spell&id=fire-bolt","不支援"),("unavailable","edition=2024&kind=spell&id=arcane-vigor","沒有這筆"),("duplicate","edition=2024&kind=spell&id=shield&id=fire-bolt","格式錯誤"),("unsafe","edition=2024&kind=spell&id=%3Cscript%3E","格式錯誤")]:
     call("Page.navigate",{"url":base+"rules-link.html?"+query})
     checks["ruleLink:"+key]=wait("location.pathname.endsWith('/rules-link.html') && document.querySelector('#rule-link-status')?.textContent.includes("+json.dumps(message)+") && document.querySelector('#rule-link-target')?.hidden===true")
+   # Licensed background expansion: real native UI and global search.
+   call("Page.navigate",{"url":base})
+   checks["backgroundHomeLink"]=wait("!!document.querySelector('a[href=\"backgrounds.html\"]')")
+   ev("document.querySelector('a[href=\"backgrounds.html\"]').click()")
+   checks["backgroundList4"]=wait("document.querySelectorAll('#listcontainer .ve-lst__row').length===4")
+   checks["backgroundNoindex"]=ev("document.querySelector('meta[name=robots]')?.content?.includes('noindex')") is True
+   for zh,en,skill in [("侍僧","Acolyte","洞悉"),("罪犯","Criminal","隱匿"),("智者","Sage","奧秘"),("士兵","Soldier","運動")]:
+    ev("(()=>{const x=document.querySelector('#lst__search');x.value='';x.dispatchEvent(new Event('input',{bubbles:true}));x.focus();})()")
+    call("Input.insertText",{"text":zh})
+    checks["backgroundSearch:"+en]=wait("Array.from(document.querySelectorAll('#listcontainer .ve-lst__row a')).some(a=>a.innerText.includes("+json.dumps(zh)+")&&a.innerText.includes("+json.dumps(en)+")&&a.innerText.includes("+json.dumps(skill)+")) && document.querySelectorAll('#listcontainer .ve-lst__row').length===1")
+    ev("document.querySelector('#listcontainer .ve-lst__row a')?.click()")
+    checks["backgroundDetail:"+en]=wait("document.querySelector('.ve-stats__h-name')?.innerText.includes("+json.dumps(zh)+") && document.querySelector('#pagecontent')?.innerText.includes('50 GP')")
+   ev("(()=>{const x=document.querySelector('#lst__search');x.value='';x.dispatchEvent(new Event('input',{bubbles:true}));})()")
+   checks["backgroundReset"]=wait("document.querySelectorAll('#listcontainer .ve-lst__row').length===4")
+   ev("document.querySelector('input[placeholder=\"搜尋所有資料…\"]').focus()")
+   call("Input.insertText",{"text":"侍僧"})
+   checks["backgroundGlobalSearch"]=wait("Array.from(document.querySelectorAll('a')).some(a=>a.href.includes('backgrounds.html#acolyte_xphb')&&a.innerText.includes('侍僧'))")
    result["errors"]=errors
    result["badResponses"]=bad
    ws.close()
