@@ -33,12 +33,12 @@ head=re.sub(r'<script[^>]*src="[^"]+"[^>]*></script>','',head)
 head=head.replace("</head>",'<script type="module" src="js/styleswitch.js"></script>\n</head>')
 write("index.html",head+'''<body><div class="viewport-wrapper">
 <header class="page__header"><div class="container ve-flex-v-baseline"><h1 class="page__title page__title--home">5R<span>tool</span></h1><p class="page__subtitle">D&D 5R 繁體中文規則工具</p></div></header>
-<nav class="container page__nav"><ul class="nav nav-pills page__nav-inner"><li class="active"><a href="index.html">首頁</a></li><li><a href="spells.html">法術</a></li><li><a href="backgrounds.html">背景</a></li><li><a href="races.html">物種</a></li><li><a href="feats.html">專長</a></li><li><a href="https://linheng1230.github.io/TRPG_playercheet/" target="_blank" rel="noopener noreferrer">角色建立器</a></li></ul></nav>
+<nav class="container page__nav"><ul class="nav nav-pills page__nav-inner"><li class="active"><a href="index.html">首頁</a></li><li><a href="spells.html">法術</a></li><li><a href="backgrounds.html">背景</a></li><li><a href="races.html">物種</a></li><li><a href="feats.html">專長</a></li><li><a href="items.html">物品</a></li><li><a href="https://linheng1230.github.io/TRPG_playercheet/" target="_blank" rel="noopener noreferrer">角色建立器</a></li></ul></nav>
 <main class="container ve-py-3"><h2>規則工具・開發預覽</h2>
 <p>原版 5etools 查詢介面，優先導入 2024 SRD 5.2.1。現階段已提供 339 筆法術與繁中名稱；尚未校訂的正文明確顯示為英文原文。</p>
-<div class="ve-flex ve-flex-wrap ve-my-3"><a class="ve-btn ve-btn-default ve-p-3" href="spells.html">法術資料庫｜339 筆 →</a><a class="ve-btn ve-btn-default ve-p-3" href="backgrounds.html">背景資料庫｜4 筆 →</a><a class="ve-btn ve-btn-default ve-p-3" href="races.html">物種資料庫｜9 筆 →</a><a class="ve-btn ve-btn-default ve-p-3" href="feats.html">專長資料庫｜17 筆 →</a></div>
+<div class="ve-flex ve-flex-wrap ve-my-3"><a class="ve-btn ve-btn-default ve-p-3" href="spells.html">法術資料庫｜339 筆 →</a><a class="ve-btn ve-btn-default ve-p-3" href="backgrounds.html">背景資料庫｜4 筆 →</a><a class="ve-btn ve-btn-default ve-p-3" href="races.html">物種資料庫｜9 筆 →</a><a class="ve-btn ve-btn-default ve-p-3" href="feats.html">專長資料庫｜17 筆 →</a><a class="ve-btn ve-btn-default ve-p-3" href="items.html">物品資料庫｜57 筆 →</a></div>
 <p>可由角色建立器使用版本化法術識別碼開啟對應 SRD 規則。未提供的資料不會替換成其他版次。</p>
-<h3>後續功能</h3><p>怪物圖鑑、物品、職業與子職業、規則書、遭遇生成器、DM 帷幕與其他原版功能尚未開放。</p>
+<h3>後續功能</h3><p>怪物圖鑑、完整物品庫、職業與子職業、規則書、遭遇生成器、DM 帷幕與其他原版功能尚未開放。</p>
 <hr><section id="license"><h3>來源與授權</h3>
 <p>本工具為非官方專案，不受 Wizards of the Coast 贊助或認可。程式基於 5etools 2.41.4，保留 <a href="LICENSE-UPSTREAM.md">MIT 授權及原作者聲明</a>。</p>
 <p>This work includes material from the System Reference Document 5.2.1 (SRD 5.2.1) by Wizards of the Coast LLC, available at <a href="https://www.dndbeyond.com/srd">dndbeyond.com/srd</a>. The SRD 5.2.1 is licensed under <a href="https://creativecommons.org/licenses/by/4.0/legalcode">CC BY 4.0</a>. 本站調整語言、資料結構及呈現方式。</p>
@@ -59,6 +59,13 @@ for page,zh,count in [("races","物種",len(species)),("feats","專長",len(feat
  s=s.replace("Select an entry from the list to view it here","請選取項目查看規則").replace(">Printer View<",">列印檢視<").replace(">Manage Content<",">內容管理<").replace(">Ability<",">屬性<").replace(">Size<",">體型<").replace(">Category<",">類別<").replace(">Prerequisite<",">前置條件<")
  s=s.replace('<div class="view-col-group--cancer ve-h-100 mh-0">',f'<div class="container ve-py-1 ve-small">SRD 5.2.1｜{count} 筆{zh}・繁中名稱・英文規則原文。<a href="index.html#license">來源與授權</a></div>\n<div class="view-col-group--cancer ve-h-100 mh-0">',1)
  write(page+".html",s);extra_html.append(s)
+from build_equipment import build as build_equipment
+equipment,magic_items=build_equipment()
+item_html=html((UP/"items.html").read_text(encoding="utf8"))
+item_html=item_html.replace(">Cost<",">價格<").replace(">Weight<",">重量<").replace(">Rarity<",">稀有度<").replace(">Type<",">類型<")
+item_html=item_html.replace('<div class="view-col ve-itm__listcontainer--initializing','<div class="view-col ve-itm__listcontainer--initializing',1)
+item_html=item_html.replace("</header>","</header><div class=\"container ve-py-1 ve-small\">SRD 5.2.1｜38 種武器、13 種護甲與盾牌、6 件魔法物品。部分譯名待校訂，規則正文為英文；魔法物品不自行設定售價。<a href=\"index.html#license\">來源與授權</a></div>",1)
+write("items.html",item_html);extra_html.append(item_html)
 # Exact runtime dependencies from native pages, including literal dynamic imports.
 queue=re.findall(r'<script[^>]+src="([^"]+)"',spell_html+bg_html+"".join(extra_html))
 queue.append("js/styleswitch.js")
@@ -87,6 +94,7 @@ s=s[:start]+'''this._addElement_li({page: "index.html", aText: "首頁"});
         this._addElement_li({page: "backgrounds.html", aText: "背景"});
         this._addElement_li({page: "races.html", aText: "物種"});
         this._addElement_li({page: "feats.html", aText: "專長"});
+        this._addElement_li({page: "items.html", aText: "物品"});
         this._addElement_li({page: "index.html#license", aText: "來源與授權"});'''+s[end:]
 s=s.replace('NavBar._initAdventureBookElements().then(null);','// Preview only: unavailable categories are not mounted.')
 nav.write_text(s,encoding="utf-8",newline="\n")
@@ -103,7 +111,7 @@ patch='''const trimZh = token => token == null ? token : token.replace(/^[^\\p{L
 assert needle in s
 p.write_text(s.replace(needle,patch+needle,1),encoding="utf-8")
 # Keep original CSS layout; avoid redistributing proprietary or unverified font/image assets.
-for rel in ("css/main.css","css/bootstrap.css","css/spells.css","css/index.css"):
+for rel in ("css/main.css","css/bootstrap.css","css/spells.css","css/index.css","css/items.css"):
  s=(UP/rel).read_text(encoding="utf-8")
  s=re.sub(r'@font-face\{[^{}]*\}',lambda m:m[0] if "glyphicons-halflings-regular" in m[0] else "",s)
  s=re.sub(r'url\((?:"[^"]*"|\'[^\']*\'|[^)]*)\)',lambda m:m[0] if "glyphicons-halflings-regular" in m[0] else "none",s)
@@ -118,6 +126,17 @@ data("data/races.json",{"race":species,"subrace":[]})
 data("data/feats.json",{"feat":feats})
 data("data/fluff-races.json",{"raceFluff":[]})
 data("data/fluff-feats.json",{"featFluff":[]})
+data("data/items-base.json",equipment)
+data("data/items.json",magic_items)
+data("data/magicvariants.json",{"magicvariant":[],"linkedLootTables":{}})
+data("data/fluff-items.json",{"itemFluff":[]})
+s=(UP/"js/items.js").read_text(encoding="utf8")
+s=s.replace("name: item.name,","name: item.nameZh && item.nameZh !== item.name ? item.nameZh + ' ' + item.name : item.name,")
+write("js/items.js",s)
+s=(UP/"js/items/items-listrow.js").read_text(encoding="utf8").replace("eleName.textContent = item.name;","eleName.textContent = item.nameZh && item.nameZh !== item.name ? item.nameZh + ' ' + item.name : item.name;")
+write("js/items/items-listrow.js",s)
+p=OUT/"js/parser.js"
+write("js/parser.js",p.read_text(encoding="utf8")+'\nParser.SOURCE_JSON_TO_ABV["XDMG"] = "SRD 5.2.1";\nParser.SOURCE_JSON_TO_FULL["XDMG"] = "System Reference Document 5.2.1";\n')
 write("js/races.js",patch_list((UP/"js/races.js").read_text(encoding="utf-8"),"race"))
 write("js/feats.js",patch_list((UP/"js/feats.js").read_text(encoding="utf-8"),"feat"))
 write("js/render-feats.js",patch_feat_renderer((UP/"js/render-feats.js").read_text(encoding="utf-8")))
@@ -128,23 +147,25 @@ index=[{"id":i,"c":2,"u":h(x["name"]),"s":0,"r2":1,"h":1,"n":x["nameZh"]+" "+x["
 index.extend({"id":len(spells)+i,"c":3,"u":h(x["name"]),"s":0,"r2":1,"h":1,"n":x["nameZh"]+" "+x["name"]} for i,x in enumerate(backgrounds))
 for category,rows in [(10,species),(7,feats)]:
  for x in rows:index.append({"id":len(index),"c":category,"u":h(x["name"]),"s":0,"r2":1,"h":1,"n":x["nameZh"]+" "+x["name"]})
-data("search/index.json",{"x":index,"m":{"s":{"XPHB":0}}})
+for x in equipment["baseitem"]+magic_items["item"]:
+ index.append({"id":len(index),"c":4,"u":urllib.parse.quote(x["name"].lower(),safe="!'()*~-._")+"_"+x["source"].lower(),"s":0 if x["source"]=="XPHB" else 1,"r2":1,"h":1,"n":x["nameZh"]+" "+x["name"]})
+data("search/index.json",{"x":index,"m":{"s":{"XPHB":0,"XDMG":1}}})
 for rel in ("search/index-alt-spell.json","search/index-item.json","search/index-partnered.json"):data(rel,{"x":[],"m":{}})
 for license_file in (ROOT/'licenses').glob('*.txt'):
  write('licenses/'+license_file.name,license_file.read_text(encoding='utf8'))
 write("LICENSE-UPSTREAM.md",(UP/"LICENSE.md").read_text(encoding="utf-8"))
 write("robots.txt","User-agent: *\nAllow: /\n")
 write(".nojekyll","")
-write("release-info.json",json.dumps({"name":"5Rtool","status":"development-preview","upstream":PIN,"spellCount":339,"zhNames":339,"zhDescriptions":sum(x["translationStatus"]=="zh-TW" for x in spells),"backgroundCount":len(backgrounds),"speciesCount":len(species),"featCount":len(feats)},ensure_ascii=False))
+write("release-info.json",json.dumps({"name":"5Rtool","status":"development-preview","upstream":PIN,"spellCount":339,"zhNames":339,"zhDescriptions":sum(x["translationStatus"]=="zh-TW" for x in spells),"backgroundCount":len(backgrounds),"speciesCount":len(species),"featCount":len(feats),"equipmentCount":len(equipment["baseitem"]),"magicItemCount":len(magic_items["item"])},ensure_ascii=False))
 # Only the 339 publicly licensed spell identities are emitted.
 from build_rule_links import create, write_page
 write_page(OUT,create(spells))
 # Fail closed on unexpected data, binary assets, HTML pages, or raw upstream history.
 files=[p for p in OUT.rglob("*") if p.is_file() and ".git" not in p.relative_to(OUT).parts]
-assert all(p.suffix!=".html" or p.name in {"index.html","spells.html","rules-link.html","backgrounds.html","races.html","feats.html"} for p in files)
+assert all(p.suffix!=".html" or p.name in {"index.html","spells.html","rules-link.html","backgrounds.html","races.html","feats.html","items.html"} for p in files)
 assert all(p.suffix not in {".woff2",".otf",".ttf",".png",".webp",".zip",".pdf"} or p.relative_to(OUT).as_posix()=="fonts/glyphicons-halflings-regular.woff2" for p in files)
-expected={"data/spells/spells-xphb.json","data/spells/index.json","data/spells/fluff-index.json","data/generated/gendata-subclass-lookup.json","data/generated/gendata-spell-source-lookup.json","data/generated/gendata-tag-redirects.json","data/generated/gendata-nav-adventure-book-index.json","data/books.json","data/adventures.json","data/backgrounds.json","data/fluff-backgrounds.json","data/races.json","data/fluff-races.json","data/feats.json","data/fluff-feats.json"}
+expected={"data/spells/spells-xphb.json","data/spells/index.json","data/spells/fluff-index.json","data/generated/gendata-subclass-lookup.json","data/generated/gendata-spell-source-lookup.json","data/generated/gendata-tag-redirects.json","data/generated/gendata-nav-adventure-book-index.json","data/books.json","data/adventures.json","data/backgrounds.json","data/fluff-backgrounds.json","data/races.json","data/fluff-races.json","data/feats.json","data/fluff-feats.json","data/items-base.json","data/items.json","data/magicvariants.json","data/fluff-items.json"}
 assert {p.relative_to(OUT).as_posix() for p in files if p.relative_to(OUT).as_posix().startswith("data/")}==expected
 files=[p for p in files if p.name!='release-manifest.json']
 write('release-manifest.json',json.dumps({p.relative_to(OUT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(files)},indent=2))
-print(json.dumps({"files":len(files),"size":sum(p.stat().st_size for p in files),"enabled":["index","spells","backgrounds","races","feats"],"species":len(species),"feats":len(feats),"spells":len(spells),"backgrounds":len(backgrounds),"zhDescriptions":sum(x["translationStatus"]=="zh-TW" for x in spells),"status":"LOCAL_PREVIEW"},ensure_ascii=False))
+print(json.dumps({"files":len(files),"size":sum(p.stat().st_size for p in files),"enabled":["index","spells","backgrounds","races","feats","items"],"equipment":len(equipment["baseitem"]),"magicItems":len(magic_items["item"]),"species":len(species),"feats":len(feats),"spells":len(spells),"backgrounds":len(backgrounds),"zhDescriptions":sum(x["translationStatus"]=="zh-TW" for x in spells),"status":"LOCAL_PREVIEW"},ensure_ascii=False))

@@ -58,5 +58,10 @@ Flaming Sphere's spell description is Conjuration; printed/list metadata may con
 - Full source paragraphs remain English; label/list localization only. Native feat detail renderer skips re-generating the ability increase for these already complete SRD paragraphs. The raw filter metadata is retained; no independent mechanics database. Native generated variants and cross-category links are not enabled by this release.
 - 26/26 new record names searchable and details verified by actual native UI (first source paragraph sampled); three lineage tables present, global search and reset checked, existing 40 checks retained. Full semantic review of all metadata is not asserted.
 
+## SRD equipment and initial magic items
+- 38 weapons and 13 armor/shield records cross-checked with the pinned SRD equipment table for price, weight, damage/mastery/properties or AC/strength/stealth as applicable. Nine weapon property and eight mastery definitions come from the licensed SRD text. Native data identity and renderer retained; no invented prices.
+- Six representative magic items use pinned SRD English prose and previously verified creator names; rarity and attunement checked against SRD headings. 56/57 item names have shared Chinese labels (Chain Mail and Ring Mail use explicit glossary aliases); War Pick retains English pending canonical terminology. No private artwork or paid rule prose published. No generated magic variants or complete magic-item coverage asserted.
+- Local automated QA: 229 checks including 57 item searches/details, selected mechanical details and existing regressions. This is not exhaustive semantic or manual visual UAT. Public item IDs retain XPHB/XDMG for native links, both displayed as SRD 5.2.1; reverse creator item resolver remains pending.
+
 ## Next
 Creator owner integrates the reverse link using the verified contract, then both sites verify real clicks. Continue remaining item/feat labels, shared rule body provenance, 2014 and DLC identities, public licensed equipment/classes/monsters and other categories, and rights-reviewed data access. No claim of complete shared runtime.

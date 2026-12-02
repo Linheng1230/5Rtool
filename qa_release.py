@@ -131,6 +131,30 @@ try:
     ev("document.querySelector('input[placeholder=\"搜尋所有資料…\"]').focus()")
     call("Input.insertText",{"text":records[0]["nameZh"]})
     checks[page+":globalSearch"]=wait("Array.from(document.querySelectorAll('a')).some(a=>a.href.includes("+json.dumps(page+".html#"+quote(records[0]["name"].lower(),safe="!'()*~-._")+"_xphb")+") && a.innerText.includes("+json.dumps(records[0]["nameZh"])+"))")
+   # Native item lists and source-correct details.
+   call("Page.navigate",{"url":base})
+   checks["items:homeLink"]=wait("!!document.querySelector('a[href=\"items.html\"]')")
+   ev("document.querySelector('a[href=\"items.html\"]').click()")
+   checks["items:count"]=wait("document.querySelectorAll('#listcontainer .ve-lst__row').length===57")
+   checks["items:noindex"]=ev("document.querySelector('meta[name=robots]')?.content?.includes('noindex')") is True
+   records=json.loads((ROOT/"release/data/items-base.json").read_text(encoding="utf8"))["baseitem"]+json.loads((ROOT/"release/data/items.json").read_text(encoding="utf8"))["item"]
+   for record in records:
+    name,zh=record["name"],record["nameZh"]
+    h=quote(name.lower(),safe="!'()*~-._")+"_"+record["source"].lower()
+    ev("(()=>{const x=document.querySelector('#lst__search');x.value='';x.dispatchEvent(new Event('input',{bubbles:true}));x.focus();})()")
+    call("Input.insertText",{"text":zh})
+    selector="Array.from(document.querySelectorAll('#listcontainer .ve-lst__row a')).find(a=>a.getAttribute('href')?.toLowerCase()==="+json.dumps("#"+h)+" && a.innerText.includes("+json.dumps(zh)+"))"
+    checks["items:search:"+name]=wait("!!("+selector+")",5)
+    ev("("+selector+")?.click()")
+    checks["items:detail:"+name]=wait("document.querySelector('.ve-stats__h-name')?.innerText.includes("+json.dumps(zh)+")",5)
+   for name,src,terms in [("Longsword","xphb",["1d8","Sap"]),("Chain Mail","xphb",["16","75"]),("Lance","xphb",["unless mounted","Topple"]),("Cloak of Protection","xdmg",["+1","saving throws","attunement"]),("Wand of Magic Missiles","xdmg",["7 charges"])]:
+    call("Page.navigate",{"url":base+"items.html#"+quote(name.lower())+"_"+src})
+    checks["items:rules:"+name]=wait("document.querySelector('.ve-stats__h-name')?.innerText.includes("+json.dumps(name)+") && "+json.dumps(terms)+".every(t=>document.querySelector('#pagecontent')?.innerText.toLowerCase().includes(t.toLowerCase()))",8)
+   ev("(()=>{const x=document.querySelector('#lst__search');x.value='';x.dispatchEvent(new Event('input',{bubbles:true}));})()")
+   checks["items:reset"]=wait("document.querySelectorAll('#listcontainer .ve-lst__row').length===57")
+   ev("document.querySelector('input[placeholder=\"搜尋所有資料…\"]').focus()")
+   call("Input.insertText",{"text":"防護斗篷"})
+   checks["items:globalSearch"]=wait("Array.from(document.querySelectorAll('a')).some(a=>a.href.includes('items.html#cloak%20of%20protection_xdmg')&&a.innerText.includes('防護斗篷'))")
    result["errors"]=errors
    result["badResponses"]=bad
    ws.close()
