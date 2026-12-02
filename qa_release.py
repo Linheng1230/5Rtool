@@ -102,6 +102,35 @@ try:
    ev("document.querySelector('input[placeholder=\"搜尋所有資料…\"]').focus()")
    call("Input.insertText",{"text":"侍僧"})
    checks["backgroundGlobalSearch"]=wait("Array.from(document.querySelectorAll('a')).some(a=>a.href.includes('backgrounds.html#acolyte_xphb')&&a.innerText.includes('侍僧'))")
+   # Test every newly published species and feat via the actual native lists.
+   from urllib.parse import quote
+   for page,filename,kind,expected in [("races","races.json","race",9),("feats","feats.json","feat",17)]:
+    records=json.loads((ROOT/"release/data"/filename).read_text(encoding="utf8"))[kind]
+    call("Page.navigate",{"url":base})
+    checks[page+":homeLink"]=wait("!!document.querySelector('a[href="+json.dumps(page+".html")+"]')")
+    ev("document.querySelector('a[href="+json.dumps(page+".html")+"]').click()")
+    checks[page+":listCount"]=wait("document.querySelectorAll('#listcontainer .ve-lst__row').length==="+str(expected))
+    checks[page+":noindex"]=ev("document.querySelector('meta[name=robots]')?.content?.includes('noindex')") is True
+    for record in records:
+     name,zh=record["name"],record["nameZh"]
+     h=quote(name.lower(),safe="!'()*~-._")+"_xphb"
+     ev("(()=>{const x=document.querySelector('#lst__search');x.value='';x.dispatchEvent(new Event('input',{bubbles:true}));x.focus();})()")
+     call("Input.insertText",{"text":zh})
+     selector="Array.from(document.querySelectorAll('#listcontainer .ve-lst__row a')).find(a=>a.getAttribute('href')?.toLowerCase()==="+json.dumps("#"+h)+" && a.innerText.includes("+json.dumps(zh)+"))"
+     checks[page+":search:"+name]=wait("!!("+selector+")")
+     ev("("+selector+")?.click()")
+     first=next(x for x in record["entries"] if isinstance(x,str))
+     # Select a plain-text prefix of the first rule paragraph.
+     import re
+     first=re.sub(r"\{@[ib] ([^}]+)\}",r"\1",first)
+     checks[page+":detail:"+name]=wait("document.querySelector('.ve-stats__h-name')?.innerText.includes("+json.dumps(zh)+") && document.querySelector('#pagecontent')?.innerText.includes("+json.dumps(first[:45])+")")
+     if kind=="race" and any(isinstance(x,dict) and x.get("type")=="table" for x in record["entries"]):
+      checks[page+":table:"+name]=wait("!!document.querySelector('#pagecontent table')")
+    ev("(()=>{const x=document.querySelector('#lst__search');x.value='';x.dispatchEvent(new Event('input',{bubbles:true}));})()")
+    checks[page+":reset"]=wait("document.querySelectorAll('#listcontainer .ve-lst__row').length==="+str(expected))
+    ev("document.querySelector('input[placeholder=\"搜尋所有資料…\"]').focus()")
+    call("Input.insertText",{"text":records[0]["nameZh"]})
+    checks[page+":globalSearch"]=wait("Array.from(document.querySelectorAll('a')).some(a=>a.href.includes("+json.dumps(page+".html#"+quote(records[0]["name"].lower(),safe="!'()*~-._")+"_xphb")+") && a.innerText.includes("+json.dumps(records[0]["nameZh"])+"))")
    result["errors"]=errors
    result["badResponses"]=bad
    ws.close()

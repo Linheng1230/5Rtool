@@ -33,10 +33,10 @@ head=re.sub(r'<script[^>]*src="[^"]+"[^>]*></script>','',head)
 head=head.replace("</head>",'<script type="module" src="js/styleswitch.js"></script>\n</head>')
 write("index.html",head+'''<body><div class="viewport-wrapper">
 <header class="page__header"><div class="container ve-flex-v-baseline"><h1 class="page__title page__title--home">5R<span>tool</span></h1><p class="page__subtitle">D&D 5R 繁體中文規則工具</p></div></header>
-<nav class="container page__nav"><ul class="nav nav-pills page__nav-inner"><li class="active"><a href="index.html">首頁</a></li><li><a href="spells.html">法術</a></li><li><a href="backgrounds.html">背景</a></li><li><a href="https://linheng1230.github.io/TRPG_playercheet/" target="_blank" rel="noopener noreferrer">角色建立器</a></li></ul></nav>
+<nav class="container page__nav"><ul class="nav nav-pills page__nav-inner"><li class="active"><a href="index.html">首頁</a></li><li><a href="spells.html">法術</a></li><li><a href="backgrounds.html">背景</a></li><li><a href="races.html">物種</a></li><li><a href="feats.html">專長</a></li><li><a href="https://linheng1230.github.io/TRPG_playercheet/" target="_blank" rel="noopener noreferrer">角色建立器</a></li></ul></nav>
 <main class="container ve-py-3"><h2>規則工具・開發預覽</h2>
 <p>原版 5etools 查詢介面，優先導入 2024 SRD 5.2.1。現階段已提供 339 筆法術與繁中名稱；尚未校訂的正文明確顯示為英文原文。</p>
-<div class="ve-flex ve-flex-wrap ve-my-3"><a class="ve-btn ve-btn-default ve-p-3" href="spells.html">法術資料庫｜339 筆 →</a><a class="ve-btn ve-btn-default ve-p-3" href="backgrounds.html">背景資料庫｜4 筆 →</a></div>
+<div class="ve-flex ve-flex-wrap ve-my-3"><a class="ve-btn ve-btn-default ve-p-3" href="spells.html">法術資料庫｜339 筆 →</a><a class="ve-btn ve-btn-default ve-p-3" href="backgrounds.html">背景資料庫｜4 筆 →</a><a class="ve-btn ve-btn-default ve-p-3" href="races.html">物種資料庫｜9 筆 →</a><a class="ve-btn ve-btn-default ve-p-3" href="feats.html">專長資料庫｜17 筆 →</a></div>
 <p>可由角色建立器使用版本化法術識別碼開啟對應 SRD 規則。未提供的資料不會替換成其他版次。</p>
 <h3>後續功能</h3><p>怪物圖鑑、物品、職業與子職業、規則書、遭遇生成器、DM 帷幕與其他原版功能尚未開放。</p>
 <hr><section id="license"><h3>來源與授權</h3>
@@ -51,8 +51,16 @@ bg_html=html((UP/"backgrounds.html").read_text(encoding="utf-8"))
 bg_html=bg_html.replace("Select an entry from the list to view it here","請選擇背景查看詳細資料").replace(">Printer View<",">列印檢視<").replace(">Manage Content<",">內容管理<").replace(">Ability<",">屬性<").replace(">Skill Proficiencies<",">技能熟練<")
 bg_html=bg_html.replace('<div class="view-col-group--cancer ve-h-100 mh-0">','<div class="container ve-py-1 ve-small" id="background-release-scope">SRD 5.2.1｜四個背景・名稱與欄位繁中化，部分內容保留英文。<a href="index.html#license">來源與授權</a></div>\n<div class="view-col-group--cancer ve-h-100 mh-0">',1)
 write("backgrounds.html",bg_html)
+from build_species_feats import build as build_species_feats, patch_list, patch_feat_renderer
+species,feats=build_species_feats()
+extra_html=[]
+for page,zh,count in [("races","物種",len(species)),("feats","專長",len(feats))]:
+ s=html((UP/(page+".html")).read_text(encoding="utf-8"))
+ s=s.replace("Select an entry from the list to view it here","請選取項目查看規則").replace(">Printer View<",">列印檢視<").replace(">Manage Content<",">內容管理<").replace(">Ability<",">屬性<").replace(">Size<",">體型<").replace(">Category<",">類別<").replace(">Prerequisite<",">前置條件<")
+ s=s.replace('<div class="view-col-group--cancer ve-h-100 mh-0">',f'<div class="container ve-py-1 ve-small">SRD 5.2.1｜{count} 筆{zh}・繁中名稱・英文規則原文。<a href="index.html#license">來源與授權</a></div>\n<div class="view-col-group--cancer ve-h-100 mh-0">',1)
+ write(page+".html",s);extra_html.append(s)
 # Exact runtime dependencies from native pages, including literal dynamic imports.
-queue=re.findall(r'<script[^>]+src="([^"]+)"',spell_html+bg_html)
+queue=re.findall(r'<script[^>]+src="([^"]+)"',spell_html+bg_html+"".join(extra_html))
 queue.append("js/styleswitch.js")
 seen=set()
 while queue:
@@ -77,6 +85,8 @@ end=s.index('\n\t}',start)
 s=s[:start]+'''this._addElement_li({page: "index.html", aText: "首頁"});
         this._addElement_li({page: "spells.html", aText: "法術"});
         this._addElement_li({page: "backgrounds.html", aText: "背景"});
+        this._addElement_li({page: "races.html", aText: "物種"});
+        this._addElement_li({page: "feats.html", aText: "專長"});
         this._addElement_li({page: "index.html#license", aText: "來源與授權"});'''+s[end:]
 s=s.replace('NavBar._initAdventureBookElements().then(null);','// Preview only: unavailable categories are not mounted.')
 nav.write_text(s,encoding="utf-8",newline="\n")
@@ -104,11 +114,20 @@ write("sw-injector.js","// Preview: no service worker or external precache.\n")
 data("data/spells/spells-xphb.json",{"spell":spells})
 data("data/backgrounds.json",{"background":backgrounds})
 data("data/fluff-backgrounds.json",{"backgroundFluff":[]})
+data("data/races.json",{"race":species,"subrace":[]})
+data("data/feats.json",{"feat":feats})
+data("data/fluff-races.json",{"raceFluff":[]})
+data("data/fluff-feats.json",{"featFluff":[]})
+write("js/races.js",patch_list((UP/"js/races.js").read_text(encoding="utf-8"),"race"))
+write("js/feats.js",patch_list((UP/"js/feats.js").read_text(encoding="utf-8"),"feat"))
+write("js/render-feats.js",patch_feat_renderer((UP/"js/render-feats.js").read_text(encoding="utf-8")))
 write("js/backgrounds.js",patch_backgrounds_js((UP/"js/backgrounds.js").read_text(encoding="utf-8")))
 for rel,obj in {"data/spells/index.json":{"XPHB":"spells-xphb.json"},"data/spells/fluff-index.json":{},"data/generated/gendata-subclass-lookup.json":{},"data/generated/gendata-spell-source-lookup.json":{},"data/generated/gendata-tag-redirects.json":{},"data/generated/gendata-nav-adventure-book-index.json":{"book":[],"adventure":[]},"homebrew/index.json":{},"prerelease/index.json":{},"data/books.json":{"book":[]},"data/adventures.json":{"adventure":[]}}.items():data(rel,obj)
 def h(name):return urllib.parse.quote(name.lower(),safe="!'()*~-._")+"_xphb"
 index=[{"id":i,"c":2,"u":h(x["name"]),"s":0,"r2":1,"h":1,"n":x["nameZh"]+" "+x["name"]} for i,x in enumerate(spells)]
 index.extend({"id":len(spells)+i,"c":3,"u":h(x["name"]),"s":0,"r2":1,"h":1,"n":x["nameZh"]+" "+x["name"]} for i,x in enumerate(backgrounds))
+for category,rows in [(10,species),(7,feats)]:
+ for x in rows:index.append({"id":len(index),"c":category,"u":h(x["name"]),"s":0,"r2":1,"h":1,"n":x["nameZh"]+" "+x["name"]})
 data("search/index.json",{"x":index,"m":{"s":{"XPHB":0}}})
 for rel in ("search/index-alt-spell.json","search/index-item.json","search/index-partnered.json"):data(rel,{"x":[],"m":{}})
 for license_file in (ROOT/'licenses').glob('*.txt'):
@@ -116,16 +135,16 @@ for license_file in (ROOT/'licenses').glob('*.txt'):
 write("LICENSE-UPSTREAM.md",(UP/"LICENSE.md").read_text(encoding="utf-8"))
 write("robots.txt","User-agent: *\nAllow: /\n")
 write(".nojekyll","")
-write("release-info.json",json.dumps({"name":"5Rtool","status":"development-preview","upstream":PIN,"spellCount":339,"zhNames":339,"zhDescriptions":sum(x["translationStatus"]=="zh-TW" for x in spells),"backgroundCount":len(backgrounds)},ensure_ascii=False))
+write("release-info.json",json.dumps({"name":"5Rtool","status":"development-preview","upstream":PIN,"spellCount":339,"zhNames":339,"zhDescriptions":sum(x["translationStatus"]=="zh-TW" for x in spells),"backgroundCount":len(backgrounds),"speciesCount":len(species),"featCount":len(feats)},ensure_ascii=False))
 # Only the 339 publicly licensed spell identities are emitted.
 from build_rule_links import create, write_page
 write_page(OUT,create(spells))
 # Fail closed on unexpected data, binary assets, HTML pages, or raw upstream history.
 files=[p for p in OUT.rglob("*") if p.is_file() and ".git" not in p.relative_to(OUT).parts]
-assert all(p.suffix!=".html" or p.name in {"index.html","spells.html","rules-link.html","backgrounds.html"} for p in files)
+assert all(p.suffix!=".html" or p.name in {"index.html","spells.html","rules-link.html","backgrounds.html","races.html","feats.html"} for p in files)
 assert all(p.suffix not in {".woff2",".otf",".ttf",".png",".webp",".zip",".pdf"} or p.relative_to(OUT).as_posix()=="fonts/glyphicons-halflings-regular.woff2" for p in files)
-expected={"data/spells/spells-xphb.json","data/spells/index.json","data/spells/fluff-index.json","data/generated/gendata-subclass-lookup.json","data/generated/gendata-spell-source-lookup.json","data/generated/gendata-tag-redirects.json","data/generated/gendata-nav-adventure-book-index.json","data/books.json","data/adventures.json","data/backgrounds.json","data/fluff-backgrounds.json"}
+expected={"data/spells/spells-xphb.json","data/spells/index.json","data/spells/fluff-index.json","data/generated/gendata-subclass-lookup.json","data/generated/gendata-spell-source-lookup.json","data/generated/gendata-tag-redirects.json","data/generated/gendata-nav-adventure-book-index.json","data/books.json","data/adventures.json","data/backgrounds.json","data/fluff-backgrounds.json","data/races.json","data/fluff-races.json","data/feats.json","data/fluff-feats.json"}
 assert {p.relative_to(OUT).as_posix() for p in files if p.relative_to(OUT).as_posix().startswith("data/")}==expected
 files=[p for p in files if p.name!='release-manifest.json']
 write('release-manifest.json',json.dumps({p.relative_to(OUT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(files)},indent=2))
-print(json.dumps({"files":len(files),"size":sum(p.stat().st_size for p in files),"enabled":["index","spells","backgrounds"],"spells":len(spells),"backgrounds":len(backgrounds),"zhDescriptions":sum(x["translationStatus"]=="zh-TW" for x in spells),"status":"LOCAL_PREVIEW"},ensure_ascii=False))
+print(json.dumps({"files":len(files),"size":sum(p.stat().st_size for p in files),"enabled":["index","spells","backgrounds","races","feats"],"species":len(species),"feats":len(feats),"spells":len(spells),"backgrounds":len(backgrounds),"zhDescriptions":sum(x["translationStatus"]=="zh-TW" for x in spells),"status":"LOCAL_PREVIEW"},ensure_ascii=False))
