@@ -43,7 +43,12 @@ new=r'''
   detail["cardVisibleText"]=ev("document.body.innerText.slice(-1500)")
 '''
 s=s[:a]+new+s[b:]
-s=s.replace('P/"qa-shared-glossary.json"','P/"qa-native-cards.json"')
+import os
+if os.environ.get("FIVER_QA_EDITION")=="5E_2014":
+ s=s.replace("&&x.innerText.includes('24')","&&x.innerText.includes('14 p')")
+ s=s.replace('P/"qa-shared-glossary.json"','P/"qa-native-cards-2014.json"')
+else:
+ s=s.replace('P/"qa-shared-glossary.json"','P/"qa-native-cards.json"')
 # Capture CSP failures too; no network resource should be blocked by the offline UI.
 s=s.replace('if m.get("method")=="Network.responseReceived"', 'if m.get("method")=="Network.loadingFailed" and m["params"].get("blockedReason"):bad.append("blocked:"+m["params"]["blockedReason"])\n    if m.get("method")=="Network.responseReceived"')
 exec(compile(s,str(R/"qa_shared_glossary.py"),"exec"),{"__file__":str(R/"qa_shared_glossary.py"),"__name__":"__main__"})

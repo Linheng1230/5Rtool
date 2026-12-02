@@ -77,7 +77,7 @@ for f,d in data.items():
 # Compare native JSON against immutable archive, allowing only explicit projections.
 inv=load(P/"native-archive-inventory.json")
 O=Path(next(x["extracted"] for x in inv if x["edition"]=="5R_2024" and not x["withImages"]))
-skip={"nameZh","foundryLabelSource","foundryReferenceSource","foundryReferenceZh","foundryBookReferences","foundryActorReferences"}
+skip={"nameZh","foundryLabelSource","foundryReferenceSource","foundryReferenceZh","foundryBookReferences","foundryActorReferences","foundryTableReference"}
 def clean(x):
  if isinstance(x,dict):return {k:clean(v) for k,v in x.items() if k not in skip}
  if isinstance(x,list):return [clean(v) for v in x]

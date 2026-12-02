@@ -52,23 +52,24 @@ assert required<=manifest.keys(),required-manifest.keys()
 (OUT/"LICENSE.txt").write_bytes(lic)
 (OUT/"ATTRIBUTION.json").write_text(json.dumps({"source":"https://github.com/game-icons/icons","commit":PIN,"icons":manifest},ensure_ascii=False),encoding="utf8")
 (OUT/"icons.js").write_text("const icon_names = "+json.dumps(sorted(manifest))+";\nconst fiveRCardIconNames = new Set(icon_names);\n",encoding="utf8")
-p=C/"makecards.html";s=p.read_text(encoding="utf8")
-old='src="https://rpg-cards.vercel.app/js/icons.js"';new='src="card-icons/icons.js"'
-if old in s:s=s.replace(old,new,1)
-assert new in s
-if 'id="five-r-card-attribution"' not in s:
- marker='<div id="wrp_config"></div>'
- text='<p id="five-r-card-attribution">本機圖示庫：沿用 Game-icons.net 原始圖示；<a href="card-icons/LICENSE.txt" target="_blank" rel="noopener">授權及作者</a>、<a href="card-icons/ATTRIBUTION.json" target="_blank" rel="noopener">逐圖示來源</a>。未收錄的既有圖示仍保留匯出識別碼，以預設圖示預覽。</p>'
- assert marker in s;s=s.replace(marker,text+marker,1)
-p.write_text(s,encoding="utf8",newline="\n")
-p=C/"js/makecards.js";s=p.read_text(encoding="utf8")
-a=s.index("\tstatic _getIconPath (iconName) {");b=s.index("\n\tstatic _pGetUserIcon",a)
-s=s[:a]+'''\tstatic _getIconPath (iconName) {
+for candidate in [C,P/"native-candidates/5E_2014"]:
+ p=candidate/"makecards.html";s=p.read_text(encoding="utf8")
+ old='src="https://rpg-cards.vercel.app/js/icons.js"';new='src="card-icons/icons.js"'
+ if old in s:s=s.replace(old,new,1)
+ assert new in s
+ if 'id="five-r-card-attribution"' not in s:
+  marker='<div id="wrp_config"></div>'
+  text='<p id="five-r-card-attribution">本機圖示庫：沿用 Game-icons.net 原始圖示；<a href="card-icons/LICENSE.txt" target="_blank" rel="noopener">授權及作者</a>、<a href="card-icons/ATTRIBUTION.json" target="_blank" rel="noopener">逐圖示來源</a>。未收錄的既有圖示仍保留匯出識別碼，以預設圖示預覽。</p>'
+  assert marker in s;s=s.replace(marker,text+marker,1)
+ p.write_text(s,encoding="utf8",newline="\n")
+ p=candidate/"js/makecards.js";s=p.read_text(encoding="utf8")
+ a=s.index("\tstatic _getIconPath (iconName) {");b=s.index("\n\tstatic _pGetUserIcon",a)
+ s=s[:a]+'''\tstatic _getIconPath (iconName) {
 		const safeName = fiveRCardIconNames.has(iconName) ? iconName : "perspective-dice-six-faces-random";
 		return "card-icons/" + safeName + ".svg";
 	}
-'''+s[b:]
-p.write_text(s,encoding="utf8",newline="\n")
+ '''+s[b:]
+ p.write_text(s,encoding="utf8",newline="\n")
 report={"count":len(manifest),"held":len(held),"requiredDefaults":len(required),"sourceCommit":PIN,"archiveSha256":hashlib.sha256(cache.read_bytes()).hexdigest()}
 (P/"native-card-icons-report.json").write_text(json.dumps(report,indent=2),encoding="utf8")
 print(report,flush=True)

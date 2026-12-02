@@ -14,7 +14,11 @@ assert plain("<p>測試 @Embed[Compendium.foo]</p>")[1]=="dynamic-reference"
 assert plain("<p>測試</p><section class='secret'>Foundry Note</section>")[0]=="測試"
 assert plain("<p>測試 @UUID[Compendium.foo]{火焰箭}</p>")[0]=="測試 火焰箭"
 assert plain("<p>測試</p><script>alert(1)</script>")[0]=="測試"
-skip={"nameZh","bodyZh","bodyZhSource","foundryLabelSource","foundryReferenceZh","foundryReferenceSource"}
+skip={"nameZh","bodyZh","bodyZhSource","foundryLabelSource","foundryReferenceZh","foundryReferenceSource","foundryActorReferences","foundryTableReference"}
+def clean(x):
+ if isinstance(x,dict):return {k:clean(v) for k,v in x.items() if k not in skip}
+ if isinstance(x,list):return [clean(v) for v in x]
+ return x
 files=["items-base.json","items.json","feats.json","bestiary/bestiary-xphb.json","bestiary/bestiary-xmm.json"]
 checked=0;names=0;bodies=0
 for fn in files:
@@ -24,7 +28,7 @@ for fn in files:
   assert len(v)==len(b[k])
   for x,y in zip(v,b[k]):
    if not isinstance(x,dict):assert x==y;continue
-   assert {k:v for k,v in y.items() if k not in skip}=={k:v for k,v in x.items() if k not in skip},(fn,k,x.get("name"))
+   assert clean(y)==clean(x),(fn,k,x.get("name"))
    checked+=1
    for field,count in (("foundryLabelSource","name"),("foundryReferenceSource","body")):
     if y.get(field):
