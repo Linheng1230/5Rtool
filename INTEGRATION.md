@@ -8,6 +8,15 @@ Decision: separate applications, coordinated rules identities, direct navigation
 - Shared contract: edition + entity type + source + native canonical name; map to existing creator stable IDs, not display labels. Official rules and errata adjudicate differences. Existing canonical creator translation is a reusable input, not independent authority.
 - Public deployment may only contain material authorized for redistribution. Private native archives and image assets remain outside public repositories and Pages. A link does not transfer character data or private rule content.
 
+## Shared rules authority (user-approved 2026-12-02)
+- Verified official rules for the selected edition, including applicable official errata, are authoritative. Neither 5etools nor the creator's existing runtime, community translations, imported archives or AI-generated text can override them. A source reproducing official material is not itself proof of official provenance.
+- Use verified official Traditional Chinese terminology when available for that edition. Otherwise reuse the existing approved Taiwan Traditional Chinese canonical glossary, retaining English identity and explicit source/edition. Translation is a presentation layer, not permission to change rule semantics. Unverified terms remain provisional; do not invent official status.
+- Maintain one approved rules value and terminology mapping per edition + entity + source. Reuse the existing canonical producer and common reference index, not an independent second rulebook maintained by 5Rtool. Derived projections may differ in presentation, not mechanics.
+- When sources conflict, check exact official text, version and errata, record evidence, then let the owning canonical producer apply the correction and propagate to both sites and other relevant consumers. Unresolved conflicts remain pending rather than silently overwriting either source. A matching name or school does not establish full semantic correctness.
+- DLC-specific rules use their verified publisher/source and explicit campaign overrides only within that DLC. Do not label third-party or homebrew content as official D&D, or change base PHB/DMG/MM values to satisfy a DLC.
+- Existing common source route: DND-Library / 50_RULES_REFERENCE / 5R_2024 / dc7-20261202 / README.md (reference index, not authority itself). Keep provenance and legal distribution boundaries independent of correctness.
+- Acceptance: compare source version, stable IDs, mechanical values, approved glossary and consumer results; both sites must agree before marking shared-runtime integration complete.
+
 ## Implemented
 5Rtool homepage links to the existing creator in a separate tab. Private 2014/2024 preview homepages share the same navigation. No creator-side code changes. Reverse link and entity deep links need coordination with creator owner before release.
 
