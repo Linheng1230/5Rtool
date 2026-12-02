@@ -1,0 +1,115 @@
+from pathlib import Path
+import json,re,shutil,hashlib,urllib.parse,subprocess
+ROOT=Path(__file__).resolve().parent
+UP=ROOT/"upstream-local"
+OUT=ROOT/"release"
+PIN="59e39dfbedd660ddaa044eed05972fe52c1b1f0c"
+assert subprocess.check_output(["git","rev-parse","HEAD"],cwd=UP,text=True).strip()==PIN
+OUT.mkdir(exist_ok=True)
+def write(rel,txt):
+ p=OUT/rel;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(txt,encoding="utf-8",newline="\n")
+def cp(rel):
+ p=OUT/rel;p.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(UP/rel,p)
+def data(rel,obj):write(rel,json.dumps(obj,ensure_ascii=False,separators=(",",":")))
+def html(s):
+ # No upstream logos, unreviewed icons, tracking or external artwork.
+ s=re.sub(r'^.*<link rel="(?:icon|apple-touch-icon|mask-icon|manifest|search)"[^>]*>.*\n','',s,flags=re.M)
+ s=re.sub(r'^.*<meta name="msapplication-config"[^>]*>.*\n','',s,flags=re.M)
+ s=s.replace("</head>",'<link rel="icon" href="data:,">\n</head>')
+ s=re.sub(r'(?m)^.*<link rel="stylesheet" href="css/fontawesome[.]css">.*\n','',s)
+ assert 'noindex, nofollow, noarchive' in s
+ return s
+spells=json.loads((UP/"data/spells/spells-xphb.json").read_text(encoding="utf-8"))["spell"]
+assert len(spells)==339 and all(x.get("srd52") is True and x.get("nameZh") for x in spells)
+# Only the verified SRD spell tool is enabled in this preview; the local upstream remains intact.
+spell_html=html((UP/"spells.html").read_text(encoding="utf-8"))
+spell_html=spell_html.replace('<div class="view-col-group--cancer ve-h-100 mh-0">','<div class="container ve-py-1 ve-small" id="release-scope">5Rtool 開發預覽｜339 筆 SRD 5.2.1 法術・繁中名稱・正文逐步校訂。<a href="index.html#license">來源與授權</a></div>\n<div class="view-col-group--cancer ve-h-100 mh-0">',1)
+# Preserve native book/table view, but disable external integrations and unavailable content manager routes in preview.
+
+write("spells.html",spell_html)
+original=html((UP/"index.html").read_text(encoding="utf-8"))
+head=original.split("<body>",1)[0]
+head=re.sub(r'<script[^>]*src="[^"]+"[^>]*></script>','',head)
+head=head.replace("</head>",'<script type="module" src="js/styleswitch.js"></script>\n</head>')
+write("index.html",head+'''<body><div class="viewport-wrapper">
+<header class="page__header"><div class="container ve-flex-v-baseline"><h1 class="page__title page__title--home">5R<span>tool</span></h1><p class="page__subtitle">D&D 5R 繁體中文規則工具</p></div></header>
+<nav class="container page__nav"><ul class="nav nav-pills page__nav-inner"><li class="active"><a href="index.html">首頁</a></li><li><a href="spells.html">法術</a></li></ul></nav>
+<main class="container ve-py-3"><h2>規則工具・開發預覽</h2>
+<p>原版 5etools 查詢介面，優先導入 2024 SRD 5.2.1。現階段已提供 339 筆法術與繁中名稱；尚未校訂的正文明確顯示為英文原文。</p>
+<div class="ve-flex ve-flex-wrap ve-my-3"><a class="ve-btn ve-btn-default ve-p-3" href="spells.html">法術資料庫｜339 筆 →</a></div>
+<h3>後續功能</h3><p>怪物圖鑑、物品、職業與子職業、規則書、遭遇生成器、DM 帷幕與其他原版功能尚未開放。</p>
+<hr><section id="license"><h3>來源與授權</h3>
+<p>本工具為非官方專案，不受 Wizards of the Coast 贊助或認可。程式基於 5etools 2.41.4，保留 <a href="LICENSE-UPSTREAM.md">MIT 授權及原作者聲明</a>。</p>
+<p>This work includes material from the System Reference Document 5.2.1 (SRD 5.2.1) by Wizards of the Coast LLC, available at <a href="https://www.dndbeyond.com/srd">dndbeyond.com/srd</a>. The SRD 5.2.1 is licensed under <a href="https://creativecommons.org/licenses/by/4.0/legalcode">CC BY 4.0</a>. 本站調整語言、資料結構及呈現方式。</p>
+<p>SRD Markdown conversion: <a href="https://github.com/downfallx/dnd-5e-srd-markdown">downfallx/dnd-5e-srd-markdown</a>。Structured metadata cross-check: <a href="https://github.com/5e-bits/5e-database">5e-bits/5e-database</a>。Glyphicons Halflings via Bootstrap: <a href="https://glyphicons.com/">Glyphicons</a>。</p>
+<p>公開網站，不提供存取權限控制。noindex 只用於搜尋索引設定。未獲准公開的規則書資料不會部署。</p></section></main></div></body></html>''')
+# Exact runtime dependencies from the native spell page, including literal dynamic imports.
+queue=re.findall(r'<script[^>]+src="([^"]+)"',spell_html)
+queue.append("js/styleswitch.js")
+seen=set()
+while queue:
+ rel=queue.pop()
+ if rel in seen:continue
+ if not (rel.startswith(("js/","lib/")) or rel=="sw-injector.js"):continue
+ p=UP/rel
+ assert p.is_file(),rel
+ seen.add(rel);cp(rel)
+ if p.suffix==".js":
+  s=p.read_text(encoding="utf-8")
+  for imp in re.findall(r'(?:\bfrom\s*|\bimport\s*\(\s*|\bimport\s*)["\'](\.{1,2}/[^"\']+\.js)["\']',s):
+   path=(p.parent/imp).resolve()
+   if path.is_relative_to(UP):queue.append(path.relative_to(UP).as_posix())
+# Additional native libs with explicit bundled permissive notices; no unreviewed font packs.
+for rel in ("lib/localforage.js","lib/elasticlunr.js","lib/polylabel.js","lib/polylabel-LICENSE.txt","lib/tinyqueue.js","lib/tinyqueue-LICENSE.txt"):
+ cp(rel)
+# Navigation only links to available preview pages; do not make empty tools look complete.
+nav=OUT/"js/navigation.js";s=nav.read_text(encoding="utf-8")
+start=s.index('this._addElement_li({page: "index.html"')
+end=s.index('\n\t}',start)
+s=s[:start]+'''this._addElement_li({page: "index.html", aText: "首頁"});
+        this._addElement_li({page: "spells.html", aText: "法術"});
+        this._addElement_li({page: "index.html#license", aText: "來源與授權"});'''+s[end:]
+s=s.replace('NavBar._initAdventureBookElements().then(null);','// Preview only: unavailable categories are not mounted.')
+nav.write_text(s,encoding="utf-8")
+# Original search engine, Unicode-friendly trimming.
+p=OUT/"js/utils.js";s=p.read_text(encoding="utf-8")
+needle='if (!isRemoveStemmer) return;'
+patch='''const trimZh = token => token == null ? token : token.replace(/^[^\\p{L}\\p{N}]+|[^\\p{L}\\p{N}]+$/gu, "");
+        if (elasticSearch.pipeline.get().includes(elasticlunr.trimmer)) {
+            elasticlunr.Pipeline.registerFunction(trimZh, "5rtoolTrim");
+            elasticSearch.pipeline.after(elasticlunr.trimmer, trimZh);
+            elasticSearch.pipeline.remove(elasticlunr.trimmer);
+        }
+        '''
+assert needle in s
+p.write_text(s.replace(needle,patch+needle,1),encoding="utf-8")
+# Keep original CSS layout; avoid redistributing proprietary or unverified font/image assets.
+for rel in ("css/main.css","css/bootstrap.css","css/spells.css","css/index.css"):
+ s=(UP/rel).read_text(encoding="utf-8")
+ s=re.sub(r'@font-face\{[^{}]*\}',lambda m:m[0] if "glyphicons-halflings-regular" in m[0] else "",s)
+ s=re.sub(r'url\((?:"[^"]*"|\'[^\']*\'|[^)]*)\)',lambda m:m[0] if "glyphicons-halflings-regular" in m[0] else "none",s)
+ if rel=="css/main.css":s+='\nbutton[name=manage-content],button[name=manage-prerelease],button[name=manage-brew] { display:none !important; }\nbody { font-family: system-ui, "Microsoft JhengHei", sans-serif; }\n'
+ write(rel,s)
+cp("fonts/glyphicons-halflings-regular.woff2")
+write("sw-injector.js","// Preview: no service worker or external precache.\n")
+data("data/spells/spells-xphb.json",{"spell":spells})
+for rel,obj in {"data/spells/index.json":{"XPHB":"spells-xphb.json"},"data/spells/fluff-index.json":{},"data/generated/gendata-subclass-lookup.json":{},"data/generated/gendata-spell-source-lookup.json":{},"data/generated/gendata-tag-redirects.json":{},"data/generated/gendata-nav-adventure-book-index.json":{"book":[],"adventure":[]},"homebrew/index.json":{},"prerelease/index.json":{},"data/books.json":{"book":[]},"data/adventures.json":{"adventure":[]}}.items():data(rel,obj)
+def h(name):return urllib.parse.quote(name.lower(),safe="!'()*~-._")+"_xphb"
+index=[{"id":i,"c":2,"u":h(x["name"]),"s":0,"r2":1,"h":1,"n":x["nameZh"]+" "+x["name"]} for i,x in enumerate(spells)]
+data("search/index.json",{"x":index,"m":{"s":{"XPHB":0}}})
+for rel in ("search/index-alt-spell.json","search/index-item.json","search/index-partnered.json"):data(rel,{"x":[],"m":{}})
+for license_file in (ROOT/'licenses').glob('*.txt'):
+ write('licenses/'+license_file.name,license_file.read_text(encoding='utf8'))
+write("LICENSE-UPSTREAM.md",(UP/"LICENSE.md").read_text(encoding="utf-8"))
+write("robots.txt","User-agent: *\nAllow: /\n")
+write(".nojekyll","")
+write("release-info.json",json.dumps({"name":"5Rtool","status":"development-preview","upstream":PIN,"spellCount":339,"zhNames":339,"zhDescriptions":sum(x["translationStatus"]=="zh-TW" for x in spells)},ensure_ascii=False))
+# Fail closed on unexpected data, binary assets, HTML pages, or raw upstream history.
+files=[p for p in OUT.rglob("*") if p.is_file() and ".git" not in p.relative_to(OUT).parts]
+assert all(p.suffix!=".html" or p.name in {"index.html","spells.html"} for p in files)
+assert all(p.suffix not in {".woff2",".otf",".ttf",".png",".webp",".zip",".pdf"} or p.relative_to(OUT).as_posix()=="fonts/glyphicons-halflings-regular.woff2" for p in files)
+expected={"data/spells/spells-xphb.json","data/spells/index.json","data/spells/fluff-index.json","data/generated/gendata-subclass-lookup.json","data/generated/gendata-spell-source-lookup.json","data/generated/gendata-tag-redirects.json","data/generated/gendata-nav-adventure-book-index.json","data/books.json","data/adventures.json"}
+assert {p.relative_to(OUT).as_posix() for p in files if p.relative_to(OUT).as_posix().startswith("data/")}==expected
+files=[p for p in files if p.name!='release-manifest.json']
+write('release-manifest.json',json.dumps({p.relative_to(OUT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(files)},indent=2))
+print(json.dumps({"files":len(files),"size":sum(p.stat().st_size for p in files),"enabled":["index","spells"],"spells":len(spells),"zhDescriptions":sum(x["translationStatus"]=="zh-TW" for x in spells),"status":"LOCAL_PREVIEW"},ensure_ascii=False))

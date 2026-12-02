@@ -1,15 +1,18 @@
 # 5Rtool
 
-台灣繁體中文 D&D 5R 規則查詢工具。以 5etools 原版程式為基礎，獨立於既有創角網站。
+台灣繁體中文 D&D 5R 規則查詢工具。基於原版 5etools 2.41.4，獨立於既有創角網站。
 
-## 目前狀態
-本機候選版：53 個原版 HTML 頁面已套用語系、品牌及 noindex；法術原版介面以 3 筆 SRD 5.2.1 繁中樣本通過 Chrome DOM 載入驗證。其他功能、動態文字、規則資料完整性、發布授權與正式站驗收尚未完成。此庫不包含付費規則正文、原版完整資料庫或私有資料。GitHub Pages 正式發布須經過授權與功能驗證。
+## 開發預覽
+預定 GitHub Pages： https://linheng1230.github.io/5Rtool/ 。目前預覽範圍僅首頁與原版法術查詢；339 筆 SRD 5.2.1 法術、339 筆繁中名稱、17 筆繁中正文，其餘正文顯示英文來源與校訂狀態。全站 53 個原版 HTML 的初步語系／品牌／noindex 修改仍保留於本機上游工作區。其他原版功能尚未完成公開發布驗收。
 
 ## 建置
-將已鎖定的上游版本（59e39dfbedd660ddaa044eed05972fe52c1b1f0c）放在 `upstream-local/`（獨立本機 checkout，禁止推送到本庫）。執行 `python localize.py` 及 `python prepare_sample.py`，再執行本機瀏覽器檢查。不可直接發布上游 checkout。正式發布以獨立、明確允許的產物清單為準。
+1. 在隔離的 `upstream-local/` 準備 5etools 上游（`https://github.com/5etools-mirror-3/5etools-src`，鎖定 `59e39dfbedd660ddaa044eed05972fe52c1b1f0c`）。不得直接推送該 checkout。
+2. 執行 `python localize.py`、`python prepare_sample.py`、`python build_spells.py`、`python localize_runtime.py`、`python patch_search.py`、`python build_release.py`。
+3. 執行 `python qa_release.py` 驗證隔離的 release。QA 需要 Chrome 與 Python websocket-client。
+4. 只發布 `release/` 允許清單中的產物至獨立 gh-pages 分支；正式版需繼續完成翻譯、原版功能及驗收。重新建置應使用乾淨的鎖定上游與空的產物目錄，避免舊檔污染。
 
-## 授權與來源
-5etools 程式：保留上游 MIT 授權及 TheGiddyLimit 與貢獻者著作權聲明。規則樣本來自 System Reference Document 5.2.1（SRD 5.2.1），由 Wizards of the Coast LLC 發布，CC BY 4.0；本專案修改語言及呈現方式。來源：https://www.dndbeyond.com/srd 。授權：https://creativecommons.org/licenses/by/4.0/ 。非官方專案，未受 Wizards of the Coast 贊助或認可。
+## 正式來源與授權
+程式保留上游 MIT 授權及 TheGiddyLimit 與貢獻者著作權聲明。公開正文取自 System Reference Document 5.2.1（Wizards of the Coast LLC，CC BY 4.0），來源 https://www.dndbeyond.com/srd ，授權 https://creativecommons.org/licenses/by/4.0/legalcode 。Markdown 來源固定為 downfallx/dnd-5e-srd-markdown `1b4b99dcb786cdd1a2fb26f8acec1551191f1ca4`，結構化資料對照固定為 5e-bits/5e-database `a6212beb4b278917c2cff41c2b04c4ef4f3e0d6f`。名稱採現有創角站 canonical 術語（固定 commit `80f1a80ea92e5bd0009e0d49cbd07dc671d0b012`），僅重用名稱，不重發付費書庫翻譯。`spell-translations.json` 是本站以 SRD 為來源的正文校訂檔。第三方授權見 `licenses/`。非官方專案，未受 Wizards of the Coast 贊助或認可。
 
 ## 發布邊界
-公開站不是私有網站。noindex 僅減少搜尋索引，不代表存取控制或著作權授權。禁止將未獲准再散布的內容、原始資料庫、私人來源或其生成索引推上公開庫。既有創角網站不在本專案修改範圍。
+公開 GitHub Pages 並非私有網站。noindex 只減少搜尋索引，不代表存取控制。禁止將未獲准再散布的內容、原版完整規則資料庫、私人來源或其生成索引推上公開庫。原版未確認授權的圖片、字型與圖示包不發布。既有創角網站不在本專案修改範圍。

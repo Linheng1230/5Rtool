@@ -1,0 +1,96 @@
+from pathlib import Path
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+import threading,subprocess,tempfile,json,time,urllib.request,websocket,sys
+ROOT=Path(__file__).resolve().parent
+OUT=ROOT/"release"
+requests=[]
+class H(SimpleHTTPRequestHandler):
+ def __init__(self,*a,**kw):super().__init__(*a,directory=str(OUT),**kw)
+ def translate_path(self,path):
+  return super().translate_path(path[len("/5Rtool"):] if path.startswith("/5Rtool/") else "/__wrong_base_path__")
+ def log_message(self,fmt,*args):requests.append(fmt%args)
+server=None
+base=sys.argv[1].rstrip("/")+"/" if len(sys.argv)>1 else None
+if not base:
+ server=ThreadingHTTPServer(("127.0.0.1",0),H)
+ threading.Thread(target=server.serve_forever,daemon=True).start()
+ base=f"http://127.0.0.1:{server.server_port}/5Rtool/"
+result={"base":base,"checks":{}}
+checks=result["checks"]
+try:
+ with tempfile.TemporaryDirectory(prefix="5rtool-release-") as profile:
+  chrome=r"C:\Program Files\Google\Chrome\Application\chrome.exe"
+  p=subprocess.Popen([chrome,"--headless=new","--no-first-run","--disable-background-networking","--remote-debugging-port=0",f"--user-data-dir={profile}","about:blank"],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+  try:
+   portfile=Path(profile)/"DevToolsActivePort"
+   for i in range(100):
+    if portfile.exists():break
+    time.sleep(.1)
+   port=int(portfile.read_text().splitlines()[0])
+   tabs=json.load(urllib.request.urlopen(f"http://127.0.0.1:{port}/json/list",timeout=3))
+   ws=websocket.create_connection(next(t["webSocketDebuggerUrl"] for t in tabs if t["type"]=="page"),timeout=5,suppress_origin=True)
+   seq=0;errors=[];bad=[]
+   def call(method,params=None):
+    global seq
+    seq+=1;ident=seq
+    ws.send(json.dumps({"id":ident,"method":method,"params":params or {}}))
+    while True:
+     m=json.loads(ws.recv());event=m.get("method")
+     if event=="Runtime.exceptionThrown":errors.append(str(m["params"]["exceptionDetails"].get("exception",{}).get("description",""))[:450])
+     if event=="Network.responseReceived" and m["params"]["response"]["status"]>=400:bad.append([m["params"]["response"]["status"],m["params"]["response"]["url"]])
+     if m.get("id")==ident:return m
+   def ev(js):
+    r=call("Runtime.evaluate",{"expression":js,"returnByValue":True,"awaitPromise":True})
+    return r.get("result",{}).get("result",{}).get("value")
+   def wait(js,t=12):
+    end=time.monotonic()+t
+    while time.monotonic()<end:
+     if ev(js):return True
+     time.sleep(.3)
+    return False
+   call("Runtime.enable");call("Network.enable");call("Page.enable")
+   call("Emulation.setDeviceMetricsOverride",{"width":1440,"height":900,"deviceScaleFactor":1,"mobile":False})
+   call("Page.navigate",{"url":base})
+   checks["home"]=wait("document.title.includes('5Rtool') && !!document.querySelector('a[href=\"spells.html\"]')")
+   checks["homeNoindex"]=ev("document.querySelector('meta[name=robots]')?.content?.includes('noindex')") is True
+   ev("document.querySelector('a[href=\"spells.html\"]').click()")
+   checks["list339"]=wait("document.querySelectorAll('#listcontainer .ve-lst__row').length===339")
+   checks["spellNoindex"]=ev("document.querySelector('meta[name=robots]')?.content?.includes('noindex')") is True
+   checks["brand"]=ev("document.title.endsWith('5Rtool')") is True
+   result["initialRows"]=ev("document.querySelectorAll('#listcontainer .ve-lst__row').length")
+   result["initialBody"]=str(ev("document.body.innerText.slice(0,700)"))
+   for zh,en in [("火焰箭","Fire Bolt"),("療傷術","Cure Wounds"),("護盾術","Shield"),("奧術之手","Arcane Hand")]:
+    ev("(()=>{const x=document.querySelector('#lst__search');x.value='';x.dispatchEvent(new Event('input',{bubbles:true}));x.focus();})()")
+    call("Input.insertText",{"text":zh})
+    ok=wait("Array.from(document.querySelectorAll('#listcontainer .ve-lst__row a')).some(x=>x.innerText.includes("+json.dumps(zh)+")&&x.innerText.includes("+json.dumps(en)+"))",6)
+    count=ev("document.querySelectorAll('#listcontainer .ve-lst__row').length")
+    checks["search:"+en]=ok and count<339
+    ev("Array.from(document.querySelectorAll('#listcontainer .ve-lst__row a')).find(x=>x.innerText.includes("+json.dumps(en)+"))?.click()")
+    checks["detail:"+en]=wait("document.querySelector('.ve-stats__h-name')?.innerText.includes("+json.dumps(zh)+")",6)
+    if en=="Fire Bolt":checks["fireDamage"]=ev("document.body.innerText.includes('1d10')&&document.body.innerText.includes('施法時間')") is True
+    if en=="Shield":checks["shieldAC"]=ev("document.body.innerText.includes('AC')&&document.body.innerText.includes('+5')") is True
+    if en=="Arcane Hand":checks["englishFallbackLabel"]=ev("document.body.innerText.includes('繁中正文校訂中')") is True
+   ev("(()=>{let x=document.querySelector('#lst__search');x.value='';x.dispatchEvent(new Event('input',{bubbles:true}));})()")
+   checks["reset"]=wait("document.querySelectorAll('#listcontainer .ve-lst__row').length===339",5)
+   checks["filterButton"]=ev("Array.from(document.querySelectorAll('button')).some(b=>b.innerText.trim()==='篩選')") is True
+   checks["globalSearchPresent"]=ev("!!document.querySelector('input[placeholder=\"搜尋所有資料…\"]')") is True
+   if checks["globalSearchPresent"]:
+    ev("document.querySelector('input[placeholder=\"搜尋所有資料…\"]').focus()")
+    call("Input.insertText",{"text":"火焰箭"})
+    checks["globalSearchZh"]=wait("Array.from(document.querySelectorAll('a')).some(a=>a.href.includes('spells.html#fire%20bolt_xphb')&&a.innerText.includes('火焰箭'))",6)
+   result["errors"]=errors
+   result["badResponses"]=bad
+   ws.close()
+  finally:
+   p.terminate()
+   try:p.wait(timeout=5)
+   except subprocess.TimeoutExpired:p.kill();p.wait()
+except Exception as e:result["error"]=str(e)
+finally:
+ if server:server.shutdown();server.server_close()
+ result["missingPaths"]=[s for s in requests if " 404 " in s][-30:]
+ result["pass"]=bool(checks) and all(checks.values()) and not result.get("errors") and not result.get("badResponses") and not result.get("error")
+ path=ROOT/("qa-live-release.json" if len(sys.argv)>1 else "qa-local-release.json")
+ path.write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding="utf-8")
+ print(json.dumps(result,ensure_ascii=True))
+ sys.exit(0 if result["pass"] else 1)
