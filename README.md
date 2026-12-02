@@ -13,7 +13,17 @@
 ## 既有譯文批次整合
 先沿用已驗證的 canonical 術語／規則，再按共用來源索引檢索既有 Foundry 翻譯；僅確認缺漏才補譯。私人 2024 原生站採 `reuse_foundry_translations.py --source <唯讀來源目錄> --apply`、`render_foundry_references.py`、`patch_native_glossary_search.py`，驗證使用 `qa_foundry_projection.py` 與 `qa_foundry_reuse.py`。未校訂譯文獨立標示，不取代官方數值及原文。公開版與私人書庫仍分離。詳見 INTEGRATION.md。
 
-## 建置
+## 現行架構（2026-12-03 使用者確認）
+**停止逐頁重建；完整原生版是唯一功能施工基礎。** 既有兩個原生候選版（2024 2.28.1、2014 1.217.1）保持程式與資料版本配對。既有繁中覆蓋層批次重用，只有實際功能缺陷或確認缺漏才修復，不逐分類重新製作規則頁。
+
+- `python build_native_programs.py`：從完整本機原生候選批次產出 `private-data/native-programs/{edition}`，保留全部頁面、程式與本機必要資產，不包含規則 data、search、書庫圖片、DLC 索引或私人規則連結資料。
+- `native_preview_server.py`：同版程式從 program root 提供；原生 data/search/homebrew/prerelease、rule-links、圖片與共用卡片圖示從獨立來源路由讀取。僅 localhost，2014/2024 使用獨立來源與儲存空間；不將本機書庫暴露給 GitHub Pages。
+- `OPEN-5RTOOL-NATIVE.cmd`：沿用既有一鍵入口，自動同步程式投影後啟動；原始候選與書庫不刪除。
+- `python qa_native_programs.py`：全頁入口、來源隔離、資料讀回及雙版原生瀏覽器驗收。
+- 公開站現有 SRD 版保留；下一次整體發布以原生程式批次移植、依賴及授權核對為單位，而非按頁面／分類重建。尚未經審查的程式內嵌資料與本機素材不得直接推上公開站。公開程式與私人資料不共用瀏覽器 origin；無遠端讀取私人書庫的公開 API。
+
+## 舊 SRD 公開版維護（停止逐分類擴建）
+以下建置流程僅用於既有授權公開版本維護、重現與回歸，不作後續功能主施工基礎。
 1. 在隔離的 `upstream-local/` 準備 5etools 上游（`https://github.com/5etools-mirror-3/5etools-src`，鎖定 `59e39dfbedd660ddaa044eed05972fe52c1b1f0c`）。不得直接推送該 checkout。
 2. 執行 `python localize.py`、`python prepare_sample.py`、`python build_spells.py`、`python localize_runtime.py`、`python patch_search.py`、`python build_release.py`。
 3. 執行 `python qa_release.py` 驗證隔離的 release。QA 需要 Chrome 與 Python websocket-client。

@@ -1,3 +1,10 @@
+"""Maintain the existing public SRD release only.
+
+User-approved architecture pivot 2026-12-03: no new page-by-page/category
+reconstruction here. The full localized native runtime is the feature baseline
+(build_native_programs.py + native_preview_server.py). Any future public
+program batch must pass a separate rights and isolation review.
+"""
 from pathlib import Path
 import json,re,shutil,hashlib,urllib.parse,subprocess
 ROOT=Path(__file__).resolve().parent

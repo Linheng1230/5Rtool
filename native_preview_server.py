@@ -2,6 +2,7 @@ from pathlib import Path
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from urllib.parse import urlsplit,unquote
 import json,threading,subprocess,time,sys,html
+from build_native_programs import PROGRAMS,PROVIDER_DIRS,PROVIDER_FILES,build as build_programs
 ROOT=Path(__file__).resolve().parent
 PRIVATE=ROOT/"private-data"
 C=PRIVATE/"native-candidates"
@@ -12,6 +13,8 @@ PORTS={"5R_2024":17824,"5E_2014":17214}
 def url(ed):return f"http://127.0.0.1:{PORTS[ed]}/"
 def handler(ed):
  candidate=(C/ed).resolve()
+ program=(PROGRAMS/ed).resolve()
+ if not program.is_dir():build_programs()
  img=images[ed].resolve()
  class H(SimpleHTTPRequestHandler):
   def __init__(self,*a,**kw):super().__init__(*a,directory=str(candidate),**kw)
@@ -22,15 +25,35 @@ def handler(ed):
    if parts and parts[0]=="card-icons":
     root=(C/"5R_2024"/"card-icons").resolve()
     target=root.joinpath(*parts[1:]).resolve()
+   elif parts and parts[0]=="img":
+    root=img
+    target=root.joinpath(*parts).resolve()
+   elif parts and parts[0] in PROVIDER_DIRS:
+    root=(candidate/parts[0]).resolve()
+    target=root.joinpath(*parts[1:]).resolve()
+   elif len(parts)==1 and parts[0] in PROVIDER_FILES:
+    root=candidate
+    target=root.joinpath(*parts).resolve()
    else:
-    root=img if parts and parts[0]=="img" else candidate
+    root=program
     target=root.joinpath(*parts).resolve()
    if not target.is_relative_to(root):return str(candidate/"__denied__")
    return str(target)
+  def send_head(self):
+   expected=f"127.0.0.1:{self.server.server_port}"
+   if self.headers.get("Host")!=expected:
+    self.send_error(403,"Invalid local host");return None
+   origin=self.headers.get("Origin")
+   if origin and origin!="http://"+expected:
+    self.send_error(403,"Cross-origin access denied");return None
+   parts=[x for x in unquote(urlsplit(self.path).path).split("/") if x]
+   if parts and (parts[0] in PROVIDER_DIRS or parts[0] in PROVIDER_FILES) and self.headers.get("Sec-Fetch-Site")=="cross-site":
+    self.send_error(403,"Cross-site data access denied");return None
+   return super().send_head()
   def list_directory(self,path):self.send_error(403);return None
   def log_message(self,*a):pass
   def end_headers(self):
-   self.send_header("Content-Security-Policy","default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'self'")
+   self.send_header("Content-Security-Policy","default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; form-action 'none'; base-uri 'self'")
    self.send_header("X-Robots-Tag","noindex, nofollow, noarchive")
    self.send_header("Cache-Control","no-store")
    self.send_header("Referrer-Policy","no-referrer")
@@ -60,6 +83,7 @@ def make_switch():
    (r/"index.html").write_text(s,encoding="utf8")
 def serve():
  make_switch()
+ build_programs()
  servers=[]
  try:
   for ed,p in PORTS.items():
