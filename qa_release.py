@@ -78,6 +78,13 @@ try:
     ev("document.querySelector('input[placeholder=\"搜尋所有資料…\"]').focus()")
     call("Input.insertText",{"text":"火焰箭"})
     checks["globalSearchZh"]=wait("Array.from(document.querySelectorAll('a')).some(a=>a.href.includes('spells.html#fire%20bolt_xphb')&&a.innerText.includes('火焰箭'))",6)
+   # Version-aware cross-application identity links, including renamed SRD aliases.
+   for ident,dest,zh in [("fire-bolt","fire%20bolt_xphb","火焰箭"),("bigbys-hand","arcane%20hand_xphb","奧術之手"),("shield","shield_xphb","護盾術")]:
+    call("Page.navigate",{"url":base+"rules-link.html?edition=2024&kind=spell&id="+ident})
+    checks["ruleLink:"+ident]=wait("location.pathname.endsWith('/spells.html') && location.hash.toLowerCase()==="+json.dumps("#"+dest)+" && document.querySelector('.ve-stats__h-name')?.innerText.includes("+json.dumps(zh)+")")
+   for key,query,message in [("wrongEdition","edition=2014&kind=spell&id=fire-bolt","不支援"),("unavailable","edition=2024&kind=spell&id=arcane-vigor","沒有這筆"),("duplicate","edition=2024&kind=spell&id=shield&id=fire-bolt","格式錯誤"),("unsafe","edition=2024&kind=spell&id=%3Cscript%3E","格式錯誤")]:
+    call("Page.navigate",{"url":base+"rules-link.html?"+query})
+    checks["ruleLink:"+key]=wait("location.pathname.endsWith('/rules-link.html') && document.querySelector('#rule-link-status')?.textContent.includes("+json.dumps(message)+") && document.querySelector('#rule-link-target')?.hidden===true")
    result["errors"]=errors
    result["badResponses"]=bad
    ws.close()

@@ -5,6 +5,11 @@
 ## 開發預覽
 預定 GitHub Pages： https://linheng1230.github.io/5Rtool/ 。目前預覽範圍僅首頁與原版法術查詢；339 筆 SRD 5.2.1 法術、339 筆繁中名稱、17 筆繁中正文，其餘正文顯示英文來源與校訂狀態。全站 53 個原版 HTML 的初步語系／品牌／noindex 修改仍保留於本機上游工作區。其他原版功能尚未完成公開發布驗收。
 
+## 規則連結與私人版本
+公開法術連結：`rules-link.html?edition=2024&kind=spell&id=fire-bolt`，使用角色建立器的既有 ID 對應 339 筆 SRD；不支援的版次或資料會明確提示。完整契約及雙站規則來源優先序見 [INTEGRATION.md](INTEGRATION.md)。
+
+私人原生版本由本機 `OPEN-5RTOOL-NATIVE.cmd` 啟動，2024 與 2014 使用不同 localhost 連接埠；原始書庫、圖片及私人譯文不進公開 GitHub。公開站與創角網站共用 github.io origin，不開放未經隔離的原生 JSON 匯入。
+
 ## 建置
 1. 在隔離的 `upstream-local/` 準備 5etools 上游（`https://github.com/5etools-mirror-3/5etools-src`，鎖定 `59e39dfbedd660ddaa044eed05972fe52c1b1f0c`）。不得直接推送該 checkout。
 2. 執行 `python localize.py`、`python prepare_sample.py`、`python build_spells.py`、`python localize_runtime.py`、`python patch_search.py`、`python build_release.py`。

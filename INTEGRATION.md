@@ -34,5 +34,12 @@ Official descriptions: https://www.dndbeyond.com/sources/dnd/br-2024/spell-descr
 Aura of Vitality also appears in the 2024 class list: https://www.dndbeyond.com/sources/dnd/br-2024/character-classes
 Flaming Sphere's spell description is Conjuration; printed/list metadata may conflict. Preserve explicit source provenance and do not silently resolve unrelated fields. The creator owner must review current HEAD and canonical producer, then propagate and verify filters and calculations. 5Rtool retains native schools; 384 matching translation overlays remain candidates, 7 pending. Full body semantics remain unverified. The private detailed identity map is excluded from publishing.
 
+## Versioned spell link contract (v1)
+- Public consumer URL: `https://linheng1230.github.io/5Rtool/rules-link.html?edition=2024&kind=spell&id=fire-bolt`. The stable ID is the creator ID, not a translated name. `bigbys-hand` resolves to the licensed SRD name Arcane Hand.
+- Public resolver: 339 SRD 5.2.1 identities only, generated from a pinned canonical creator asset and the existing release allowlist. No mechanics, paid corpus, account information or character state are transferred.
+- Private 2024 native resolver: `http://127.0.0.1:17824/rules-link.html?edition=2024&kind=spell&id=fire-bolt` (requires the local launcher). 391 XPHB identities, never published. Generate locally with `python -c "import build_rule_links as b; b.write_page(*b.create_private())"`.
+- Unsupported edition, entity type, unknown ID or malformed/duplicate parameters fail closed with an explanation. Never silently redirect a 2014 or DLC request to 2024. Actual 2014 and DLC ID contracts remain pending.
+- Do not enable arbitrary native JSON imports on the public github.io origin: creator and 5Rtool share that origin and thus browser security/storage boundaries. Keep native packs isolated in the existing loopback origins unless a safe isolation design is verified.
+
 ## Next
-Coordinate reverse link and version-aware entity deep links, validate 2014 and DLC identities, continue localization and rights-reviewed local-data loading. No claim of complete shared runtime.
+Creator owner integrates the reverse link using the verified contract, then both sites verify real clicks. Continue shared glossary, 2014 and DLC identities, localization, and rights-reviewed data access. No claim of complete shared runtime.

@@ -37,6 +37,7 @@ write("index.html",head+'''<body><div class="viewport-wrapper">
 <main class="container ve-py-3"><h2>規則工具・開發預覽</h2>
 <p>原版 5etools 查詢介面，優先導入 2024 SRD 5.2.1。現階段已提供 339 筆法術與繁中名稱；尚未校訂的正文明確顯示為英文原文。</p>
 <div class="ve-flex ve-flex-wrap ve-my-3"><a class="ve-btn ve-btn-default ve-p-3" href="spells.html">法術資料庫｜339 筆 →</a></div>
+<p>可由角色建立器使用版本化法術識別碼開啟對應 SRD 規則。未提供的資料不會替換成其他版次。</p>
 <h3>後續功能</h3><p>怪物圖鑑、物品、職業與子職業、規則書、遭遇生成器、DM 帷幕與其他原版功能尚未開放。</p>
 <hr><section id="license"><h3>來源與授權</h3>
 <p>本工具為非官方專案，不受 Wizards of the Coast 贊助或認可。程式基於 5etools 2.41.4，保留 <a href="LICENSE-UPSTREAM.md">MIT 授權及原作者聲明</a>。</p>
@@ -104,9 +105,12 @@ write("LICENSE-UPSTREAM.md",(UP/"LICENSE.md").read_text(encoding="utf-8"))
 write("robots.txt","User-agent: *\nAllow: /\n")
 write(".nojekyll","")
 write("release-info.json",json.dumps({"name":"5Rtool","status":"development-preview","upstream":PIN,"spellCount":339,"zhNames":339,"zhDescriptions":sum(x["translationStatus"]=="zh-TW" for x in spells)},ensure_ascii=False))
+# Only the 339 publicly licensed spell identities are emitted.
+from build_rule_links import create, write_page
+write_page(OUT,create(spells))
 # Fail closed on unexpected data, binary assets, HTML pages, or raw upstream history.
 files=[p for p in OUT.rglob("*") if p.is_file() and ".git" not in p.relative_to(OUT).parts]
-assert all(p.suffix!=".html" or p.name in {"index.html","spells.html"} for p in files)
+assert all(p.suffix!=".html" or p.name in {"index.html","spells.html","rules-link.html"} for p in files)
 assert all(p.suffix not in {".woff2",".otf",".ttf",".png",".webp",".zip",".pdf"} or p.relative_to(OUT).as_posix()=="fonts/glyphicons-halflings-regular.woff2" for p in files)
 expected={"data/spells/spells-xphb.json","data/spells/index.json","data/spells/fluff-index.json","data/generated/gendata-subclass-lookup.json","data/generated/gendata-spell-source-lookup.json","data/generated/gendata-tag-redirects.json","data/generated/gendata-nav-adventure-book-index.json","data/books.json","data/adventures.json"}
 assert {p.relative_to(OUT).as_posix() for p in files if p.relative_to(OUT).as_posix().startswith("data/")}==expected
