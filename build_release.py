@@ -33,7 +33,7 @@ head=re.sub(r'<script[^>]*src="[^"]+"[^>]*></script>','',head)
 head=head.replace("</head>",'<script type="module" src="js/styleswitch.js"></script>\n</head>')
 write("index.html",head+'''<body><div class="viewport-wrapper">
 <header class="page__header"><div class="container ve-flex-v-baseline"><h1 class="page__title page__title--home">5R<span>tool</span></h1><p class="page__subtitle">D&D 5R 繁體中文規則工具</p></div></header>
-<nav class="container page__nav"><ul class="nav nav-pills page__nav-inner"><li class="active"><a href="index.html">首頁</a></li><li><a href="spells.html">法術</a></li></ul></nav>
+<nav class="container page__nav"><ul class="nav nav-pills page__nav-inner"><li class="active"><a href="index.html">首頁</a></li><li><a href="spells.html">法術</a></li><li><a href="https://linheng1230.github.io/TRPG_playercheet/" target="_blank" rel="noopener noreferrer">角色建立器</a></li></ul></nav>
 <main class="container ve-py-3"><h2>規則工具・開發預覽</h2>
 <p>原版 5etools 查詢介面，優先導入 2024 SRD 5.2.1。現階段已提供 339 筆法術與繁中名稱；尚未校訂的正文明確顯示為英文原文。</p>
 <div class="ve-flex ve-flex-wrap ve-my-3"><a class="ve-btn ve-btn-default ve-p-3" href="spells.html">法術資料庫｜339 筆 →</a></div>
