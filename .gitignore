@@ -1,0 +1,7 @@
+/upstream-local/
+/release/
+/private-data/
+/qa-local-result.json
+/__pycache__/
+*.log
+.env*
