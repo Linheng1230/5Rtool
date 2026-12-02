@@ -16,22 +16,25 @@ def html(text):
     for en,zh in labels.items():
         text=text.replace(">"+en+"<",">"+zh+"<")
     return text
-files=list(ROOT.glob("*.html"))
-for f in files:
-    write(f,html(f.read_text(encoding="utf-8")))
-nav=ROOT/"js/navigation.js"
-text=nav.read_text(encoding="utf-8")
-# Only UI labels; do not change internal category keys, links or stored IDs.
-for en,zh in labels.items():
-    text=re.sub(r'(\b(?:aText|html):\s*")'+re.escape(en)+r'(")',lambda m:m[1]+zh+m[2],text)
-    text=re.sub(r'(static _CAT_[A-Z_]+ = ")'+re.escape(en)+r'(")',lambda m:m[1]+zh+m[2],text)
-text=text.replace('btnShowHide.innerHTML = "Menu"','btnShowHide.innerHTML = "選單"')
-write(nav,text)
-manifest=ROOT/"manifest.webmanifest"
-data=json.loads(manifest.read_text(encoding="utf-8"))
-data.update(name="5Rtool",short_name="5Rtool",default_locale="zh-TW",lang="zh-Hant-TW",description="D&D 5R 玩家與 DM 的繁體中文規則工具")
-write(manifest,json.dumps(data,ensure_ascii=False,indent=2)+"\n")
-assert all(robots in f.read_text(encoding="utf-8") for f in files)
-assert all('lang="zh-Hant-TW"' in f.read_text(encoding="utf-8") for f in files)
-assert "aText: \"法術\"" in text
-print(json.dumps({"html":len(files),"noindex":len(files),"nav_labels":"patched","manifest":"5Rtool","status":"LOCAL_ONLY"},ensure_ascii=False))
+def main():
+    files=list(ROOT.glob("*.html"))
+    for f in files:
+        write(f,html(f.read_text(encoding="utf-8")))
+    nav=ROOT/"js/navigation.js"
+    text=nav.read_text(encoding="utf-8")
+    # Only UI labels; do not change internal category keys, links or stored IDs.
+    for en,zh in labels.items():
+        text=re.sub(r'(\b(?:aText|html):\s*")'+re.escape(en)+r'(")',lambda m:m[1]+zh+m[2],text)
+        text=re.sub(r'(static _CAT_[A-Z_]+ = ")'+re.escape(en)+r'(")',lambda m:m[1]+zh+m[2],text)
+    text=text.replace('btnShowHide.innerHTML = "Menu"','btnShowHide.innerHTML = "選單"')
+    write(nav,text)
+    manifest=ROOT/"manifest.webmanifest"
+    data=json.loads(manifest.read_text(encoding="utf-8"))
+    data.update(name="5Rtool",short_name="5Rtool",default_locale="zh-TW",lang="zh-Hant-TW",description="D&D 5R 玩家與 DM 的繁體中文規則工具")
+    write(manifest,json.dumps(data,ensure_ascii=False,indent=2)+"\n")
+    assert all(robots in f.read_text(encoding="utf-8") for f in files)
+    assert all('lang="zh-Hant-TW"' in f.read_text(encoding="utf-8") for f in files)
+    assert "aText: \"法術\"" in text
+    print(json.dumps({"html":len(files),"noindex":len(files),"nav_labels":"patched","manifest":"5Rtool","status":"LOCAL_ONLY"},ensure_ascii=False))
+
+if __name__=="__main__":main()

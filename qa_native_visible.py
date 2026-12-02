@@ -4,7 +4,7 @@ ROOT=Path(__file__).resolve().parent
 C=ROOT/"private-data/native-candidates"
 RUNTIME=Path(r"D:\Tools\zizi-ai-runtime")/"5rtool-native-visible"
 CHROME=r"C:\Program Files\Google\Chrome\Application\chrome.exe"
-def run(ports,headless):
+def run(ports,headless,source_roots=None,require_translation=True):
  profile=tempfile.TemporaryDirectory(prefix="native-qa-") if headless else None
  profile_path=Path(profile.name) if profile else RUNTIME/"user-profile"
  profile_path.mkdir(parents=True,exist_ok=True)
@@ -58,7 +58,7 @@ def run(ports,headless):
    # Native cover loads via the edition-specific image repository.
    cover=src.upper()+".webp"
    checks[ed+":cover"]=ev("new Promise(resolve=>{let img=new Image();img.onload=()=>resolve(img.naturalWidth>0);img.onerror=()=>resolve(false);img.src='img/covers/"+cover+"'})") is True
-   b=json.loads((C/ed/"data/book"/("book-"+src+".json")).read_text(encoding="utf8"))
+   b=json.loads(((Path(source_roots[ed]) if source_roots else C/ed)/"data/book"/("book-"+src+".json")).read_text(encoding="utf8"))
    checks[ed+":reader"]=nav(ed,"book.html#"+src+",0","document.querySelector('#pagecontent')?.innerText.length>100")
    fingerprints=[]
    for i,ch in enumerate(b["data"]):
@@ -73,7 +73,7 @@ def run(ports,headless):
    count=ev("Array.from(document.querySelectorAll('#listcontainer a')).filter(a=>a.getAttribute('href')?.toLowerCase().endsWith('_"+src+"')).length")
    report["counts"][ed+":spellCount"]=count
    checks[ed+":nativeSpellCount"]=count==n
-   if ed=="5R_2024":
+   if ed=="5R_2024" and require_translation:
     checks["2024:translatedBody"]=ev("document.querySelector('#pagecontent')?.innerText.includes('繁體中文規則') && document.querySelector('#pagecontent')?.innerText.includes('火焰箭')") is True
     checks["2024:englishOriginal"]=ev("Array.from(document.querySelectorAll('#pagecontent details')).some(d=>d.querySelector('summary')?.innerText.includes('英文原文'))") is True
     checks["2024:expandEnglishClick"]=click('#pagecontent details summary') and wait("!!document.querySelector('#pagecontent details[open]')")

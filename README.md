@@ -22,6 +22,12 @@
 - `python qa_native_programs.py`：全頁入口、來源隔離、資料讀回及雙版原生瀏覽器驗收。
 - 公開站現有 SRD 版保留；下一次整體發布以原生程式批次移植、依賴及授權核對為單位，而非按頁面／分類重建。尚未經審查的程式內嵌資料與本機素材不得直接推上公開站。公開程式與私人資料不共用瀏覽器 origin；無遠端讀取私人書庫的公開 API。
 
+## 玩家獨立本機啟動包
+[下載 Windows 啟動包](https://github.com/Linheng1230/5Rtool/releases/download/native-setup-v1.0.0/5Rtool-local-setup.zip)｜[安裝說明](PLAYER-SETUP.md)
+
+玩家自行選擇有權使用的既有原生資料夾；不必使用 GM 的 D 槽、專案目錄或瀏覽器資料。共用既有唯讀 HTTP 掛載邏輯，程式投影與私人資料分離。安裝包包含啟動源碼和經來源核對、保留授權的 Game-icons 圖示，不含規則書、原版書庫圖像或私人譯文。首次設定與後續啟動見 PLAYER-SETUP.md。原始來源的資料與已整合翻譯不覆寫。使用未翻譯原版時只套用既有介面繁中化。
+`package_player_setup.py` 產生明確允許清單的 ZIP；`qa_player_setup.py` 從 ZIP 解壓至乾淨目錄，分別使用原始雙版本及已整合繁中雙版本進行實際瀏覽器驗收。
+
 ## 舊 SRD 公開版維護（停止逐分類擴建）
 以下建置流程僅用於既有授權公開版本維護、重現與回歸，不作後續功能主施工基礎。
 1. 在隔離的 `upstream-local/` 準備 5etools 上游（`https://github.com/5etools-mirror-3/5etools-src`，鎖定 `59e39dfbedd660ddaa044eed05972fe52c1b1f0c`）。不得直接推送該 checkout。

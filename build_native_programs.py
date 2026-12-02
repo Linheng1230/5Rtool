@@ -19,8 +19,8 @@ ASSET_DIRS={"audio":{".opus"},"fonts":{".woff2",".otf",".ttf"},"icon":{".png"}}
 ROOT_SUFFIXES={".html",".svg",".png",".webmanifest",".xml"}
 ROOT_FILES={"LICENSE.md","sw-injector.js","sw-template.js","sw-injector-template.js"}
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
-def inventory(ed):
- src=NATIVE/ed;files=[]
+def inventory(ed,source=None):
+ src=Path(source) if source is not None else NATIVE/ed;files=[]
  for p in src.iterdir():
   if p.is_file() and (p.suffix in ROOT_SUFFIXES or p.name in ROOT_FILES):files.append(p)
  for d,ext in (CODE_DIRS|ASSET_DIRS).items():

@@ -11,11 +11,17 @@ HTML='''<section id="native-installation" class="ve-my-3 ve-p-3" style="border:1
 <p>保留原版規則書、怪物圖鑑、遭遇、戰利品、DM 帷幕與其他工具。既有繁中資料仍在整合中。</p>
 <p><strong>使用前請先啟動自己電腦的 5Rtool 本機版本。</strong> 此入口不會下載或讀取私人書庫，也不代表公開網站已提供完整規則書。尚未安裝的玩家仍可使用本站公開 SRD 資料。</p>
 <div class="ve-flex ve-flex-wrap"><a class="ve-btn ve-btn-default ve-p-2" href="http://127.0.0.1:17824/" target="_blank" rel="noopener noreferrer">開啟本機 2024（5R）</a><a class="ve-btn ve-btn-default ve-p-2" href="http://127.0.0.1:17214/" target="_blank" rel="noopener noreferrer">開啟本機 2014（5E）</a></div>
-<p class="ve-small">已安裝者：執行本機 OPEN-5RTOOL-NATIVE.cmd，再點選版本。<a href="https://github.com/Linheng1230/5Rtool#現行架構2026-12-03-使用者確認" target="_blank" rel="noopener noreferrer">專案與安裝架構說明</a></p>
+<p id="native-setup-download"><a class="ve-btn ve-btn-primary ve-p-2" href="https://github.com/Linheng1230/5Rtool/releases/download/native-setup-v1.0.0/5Rtool-local-setup.zip" target="_blank" rel="noopener noreferrer">下載 Windows 本機啟動包（約 4.2 MB）</a> <a href="https://github.com/Linheng1230/5Rtool/blob/main/PLAYER-SETUP.md" target="_blank" rel="noopener noreferrer">安裝說明</a></p>
+<p class="ve-small">需 Python 3.10 以上及自己有權使用的原生資料夾。解壓後執行 START-5RTOOL.cmd，首次選擇版次與來源；啟動包不含規則書或私人譯文。已設定 GM 本機版者仍可沿用 OPEN-5RTOOL-NATIVE.cmd。</p>
 </section>
 '''
 def add_entry(s):
- if 'id="native-installation"' in s:return s
+ if 'id="native-installation"' in s:
+  import re
+  pattern=r'<section id="native-installation"[^>]*>.*?</section>'
+  s,n=re.subn(pattern,lambda m:HTML.rstrip(),s,count=1,flags=re.S)
+  assert n==1
+  return s
  marker='<hr><section id="license">'
  assert s.count(marker)==1
  return s.replace(marker,HTML+marker,1)
