@@ -75,6 +75,7 @@ class NavBar {
 
 		this._addElement_li({page: "index.html", aText: "首頁"});
         this._addElement_li({page: "spells.html", aText: "法術"});
+        this._addElement_li({page: "backgrounds.html", aText: "背景"});
         this._addElement_li({page: "index.html#license", aText: "來源與授權"});
 	}
 
