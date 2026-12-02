@@ -41,5 +41,12 @@ Flaming Sphere's spell description is Conjuration; printed/list metadata may con
 - Unsupported edition, entity type, unknown ID or malformed/duplicate parameters fail closed with an explanation. Never silently redirect a 2014 or DLC request to 2024. Actual 2014 and DLC ID contracts remain pending.
 - Do not enable arbitrary native JSON imports on the public github.io origin: creator and 5Rtool share that origin and thus browser security/storage boundaries. Keep native packs isolated in the existing loopback origins unless a safe isolation design is verified.
 
+## Shared glossary projection (private 2024)
+- Verified live creator glossary and magic-item name assets against revision `78a7eaa7428bf0eb2567735b553afb0d3898295c`; reuse names only, with exact source/edition and class-qualified subclass matching. Local candidate only, no publication of commercial data or private translations.
+- Name overlays: 12/12 classes, 48/48 subclasses, 10/10 species, 16/16 backgrounds, 75/77 feats, 58/58 optional features, 9/123 PHB item records, 76/94 PHB base-item records and 435/584 DMG item records. The remaining records retain original names, not guessed translations. All native mechanical fields unchanged in the checked data arrays.
+- Native lists, detail headings, subclass buttons and search consume the projected labels. 1,130 original search-index entries have bilingual labels, including 391 spells; all 17,530 index identities and non-label fields remain unchanged.
+- Reproduce in the private candidate using `audit_shared_glossary.py`, `apply_shared_glossary.py`, `patch_native_glossary_search.py` and `qa_shared_glossary.py`. Inputs and reports remain under ignored private-data. Deterministic source mapping; no AI translation generated. The terminology projection is not an official translation or semantic validation of rules bodies.
+- Browser evidence: 25/25 targeted label/search/detail checks, 32/32 native dual-edition regression, 5/5 private resolver checks. No JS exceptions or HTTP 404 in those runs. 2014 data unchanged.
+
 ## Next
-Creator owner integrates the reverse link using the verified contract, then both sites verify real clicks. Continue shared glossary, 2014 and DLC identities, localization, and rights-reviewed data access. No claim of complete shared runtime.
+Creator owner integrates the reverse link using the verified contract, then both sites verify real clicks. Continue remaining item/feat labels, shared rule body provenance, 2014 and DLC identities, public licensed categories, and rights-reviewed data access. No claim of complete shared runtime.
