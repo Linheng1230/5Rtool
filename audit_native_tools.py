@@ -1,9 +1,9 @@
 """Smoke original local-only native UI routes; no execution of imported macros."""
 from pathlib import Path
-import json,subprocess,tempfile,time,urllib.request,websocket
+import json,subprocess,tempfile,time,urllib.request,websocket,os
 ROOT=Path(__file__).resolve().parent
 P=ROOT/"private-data"
-BASE="http://127.0.0.1:17824/"
+BASE=os.environ.get("FIVER_QA_BASE","http://127.0.0.1:17824/")
 pages=["tables","encountergen","lootgen","dmscreen","crcalculator","statgen","quickreference","maps","names","decks","actions","conditionsdiseases","variantrules","bastions","vehicles","objects","languages","deities","rewards","recipes","trapshazards","cultsboons","optionalfeatures","charcreationoptions","search","blocklist","makecards","converter","managebrew","makebrew"]
 with tempfile.TemporaryDirectory(prefix="5r-native-tools-") as prof:
  p=subprocess.Popen([r"C:\Program Files\Google\Chrome\Application\chrome.exe","--headless=new","--no-first-run","--disable-background-networking","--remote-debugging-port=0",f"--user-data-dir={prof}","--window-size=1440,950","about:blank"],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)

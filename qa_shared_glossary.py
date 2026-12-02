@@ -1,6 +1,6 @@
 from pathlib import Path
-import json,subprocess,tempfile,time,urllib.request,websocket
-R=Path(__file__).resolve().parent; P=R/"private-data"; C=P/"native-candidates/5R_2024"; BASE="http://127.0.0.1:17824/"
+import json,subprocess,tempfile,time,urllib.request,websocket,os
+R=Path(__file__).resolve().parent; P=R/"private-data"; C=P/"native-candidates/5R_2024"; BASE=os.environ.get("FIVER_QA_BASE","http://127.0.0.1:17824/")
 def rec(file,kind,name,source="XPHB"):
  d=json.loads((C/"data"/file).read_text(encoding="utf8"))
  return next(x for x in d[kind] if x["name"]==name and x["source"]==source)
