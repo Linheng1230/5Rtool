@@ -187,6 +187,8 @@ write("LICENSE-UPSTREAM.md",(UP/"LICENSE.md").read_text(encoding="utf-8"))
 write("robots.txt","User-agent: *\nAllow: /\n")
 write(".nojekyll","")
 write("release-info.json",json.dumps({"name":"5Rtool","status":"development-preview","upstream":PIN,"spellCount":339,"zhNames":339,"zhDescriptions":sum(x["translationStatus"]=="zh-TW" for x in spells),"backgroundCount":len(backgrounds),"speciesCount":len(species),"featCount":len(feats),"equipmentCount":len(equipment["baseitem"]),"magicItemCount":len(magic_items["item"])},ensure_ascii=False))
+from patch_public_native_entry import apply as add_native_entry
+add_native_entry(OUT)
 # Only the 339 publicly licensed spell identities are emitted.
 from build_rule_links import create, write_page
 write_page(OUT,create(spells))
