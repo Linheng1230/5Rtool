@@ -79,6 +79,8 @@ class NavBar {
         this._addElement_li({page: "races.html", aText: "物種"});
         this._addElement_li({page: "feats.html", aText: "專長"});
         this._addElement_li({page: "items.html", aText: "物品"});
+        this._addElement_li({page: "statgen.html", aText: "屬性生成器"});
+        this._addElement_li({page: "search.html", aText: "全站搜尋"});
         this._addElement_li({page: "index.html#license", aText: "來源與授權"});
 	}
 
