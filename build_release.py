@@ -95,14 +95,14 @@ s=s[:a]+s[b:]
 a=s.index("\t\ttry {",s.index("_handleHashChange ()"));b=s.index("\n\t}\n",a)
 s=s[:a]+"\t\treturn false; // Public preview does not import untrusted URL state."+s[b:]
 s=s.replace('StatGenPage._STORAGE_KEY_STATE = "state"','StatGenPage._STORAGE_KEY_STATE = "5rtool-srd-state-v1"')
-p.write_text(s,encoding="utf8")
+p.write_text(s,encoding="utf8",newline="\n")
 # Legacy TCE preview is not part of the public SRD; do not fetch or display it.
 p=OUT/"js/statgen/statgen-ui-comp-levelone-race.js";s=p.read_text(encoding="utf8")
 a=s.index("\t_getPtsTashas () {");b=s.index("\n\t}\n",a)
 s=s[:a]+'''\t_getPtsTashas () {
 		return {stgTashasControls: veT`<div class="ve-hidden"></div>`, dispTashas: veT`<div class="ve-hidden"></div>`};
 '''+s[b:]
-p.write_text(s,encoding="utf8")
+p.write_text(s,encoding="utf8",newline="\n")
 # Additional native libs with explicit bundled permissive notices; no unreviewed font packs.
 for rel in ("lib/localforage.js","lib/elasticlunr.js","lib/polylabel.js","lib/polylabel-LICENSE.txt","lib/tinyqueue.js","lib/tinyqueue-LICENSE.txt"):
  cp(rel)
