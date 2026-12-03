@@ -5,7 +5,7 @@ from pathlib import Path
 import json,sys,subprocess,os,time,urllib.request,socket
 R=Path(__file__).resolve().parent
 P=R/"private-data"
-OUT=P/"cloudflare-full-rules-release"
+OUT=Path(os.environ.get("QA_FULL_RULES_DIR",str(P/"cloudflare-full-rules-release")))
 proc=None;log=None
 live=len(sys.argv)>1
 base=sys.argv[1].rstrip("/")+"/" if live else "http://127.0.0.1:17942/"
