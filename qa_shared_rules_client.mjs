@@ -1,0 +1,41 @@
+import assert from "node:assert/strict";
+import fs from "node:fs/promises";
+import {fileURLToPath} from "node:url";
+import {loadSpellContract} from "./shared-rules-client.mjs";
+const path=new URL("./private-data/shared-rule-contract/",import.meta.url);
+const m=JSON.parse(await fs.readFile(new URL("manifest.json",path),"utf8"));
+const raw=await fs.readFile(new URL(m.file,path));
+const base=new URL("https://example.invalid/shared-rules/");
+const read=async url=>{assert.equal(url.href,new URL(m.file,base).href);return new Response(raw);};
+const source=await fetch("https://raw.githubusercontent.com/Linheng1230/TRPG_playercheet/"+m.creatorRevision+"/assets/data/spells-phb-2024.js");
+assert(source.ok);
+const s=await source.text();
+const start=s.indexOf("globalThis.SPELLS_2024_TUPLES=");
+assert(start>=0);
+const end=s.indexOf(";\n",start);
+assert(end>start);
+const rows=JSON.parse(s.slice(start+"globalThis.SPELLS_2024_TUPLES=".length,end));
+const sha=async x=>Buffer.from(await crypto.subtle.digest("SHA-256",x)).toString("hex");
+assert.equal(await sha(new TextEncoder().encode(s)),m.creatorTupleSha256);
+const [creator,reference]=await Promise.all([loadSpellContract(base,m.revision,read),loadSpellContract(base,m.revision,read)]);
+let matched=0,held=0,publicLinks=0;
+for(const row of rows){
+ const p=creator.projectTuple(row);
+ assert.deepEqual(p.tuple,row);
+ if(p.status==="review")held++;else matched++;
+ const rec=reference.get(row[0]);assert.deepEqual(rec,creator.get(row[0]));
+ assert.equal(rec.nameZh,row[3]);assert.equal(rec.level,row[4]);
+ const target=reference.ruleUrl("https://linheng1230.github.io/5Rtool/",row[0]);
+ if(target){publicLinks++;assert.equal(new URL(target).searchParams.get("id"),row[0]);}
+ assert(reference.ruleUrl("https://example.invalid/",row[0],{full:true}));
+ assert.equal(reference.get(row[0],"2014"),null);
+}
+assert.deepEqual([matched,held,publicLinks],[384,7,339]);
+assert.equal(reference.ruleUrl("https://example.invalid/","unknown"),null);
+assert.equal(reference.ruleUrl("https://example.invalid/","fire-bolt",{edition:"2014"}),null);
+await assert.rejects(()=>loadSpellContract(base,"not-pinned",read));
+await assert.rejects(()=>loadSpellContract(base,m.revision,async()=>new Response(raw.toString()+" ")),/revision mismatch/);
+assert.throws(()=>creator.projectTuple(["fire-bolt","x","Fake","Fake",0,"V"]),/identity mismatch/);
+const report={pass:true,records:rows.length,matched,held,publicLinks,sourceRevision:m.creatorRevision,revision:m.revision,negativeCases:5,creatorTupleExact:391};
+await fs.writeFile(new URL("./private-data/qa-shared-rule-contract.json",import.meta.url),JSON.stringify(report,null,2));
+console.log(JSON.stringify(report));

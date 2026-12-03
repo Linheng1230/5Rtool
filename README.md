@@ -1,5 +1,8 @@
 # 5Rtool
 
+## Cloudflare split deployment and shared rules (current)
+See [CLOUDFLARE-DEPLOY.md](CLOUDFLARE-DEPLOY.md). Two free static Pages candidates, 5946/18713 files, 23/23 local Wrangler HTTPS browser checks and 3/3 image readbacks. Full native candidate includes all existing 61 books/98 adventures; deployment requires actual Cloudflare login and separate asset scope. The shared spell identity/verified-field contract is revision-pinned and has no rule prose. Creator runtime migration remains an owner-coordinated task.
+
 ## Full reference-native target (current)
 User-approved target is the complete native 5etools website, all available DLC, Traditional Chinese, reference-site layout and one existing shared URL. Commercial rule data publication authorization is user-confirmed; individual artwork, fonts and third-party translations have separate scope. `apply_full_reference_home.py` restores reference-style native homepage on the matched full native source; `build_full_static_candidate.py` stages complete static program and rule data for actual Pages-subpath checks. `qa_full_reference_home.py` and `qa_full_static_candidate.py` retain evidence. 61 books/98 adventures in the current source, no claim of all future titles or full translation. Static candidate is not deployed: original image library exceeds Pages size limit and missing assets must be handled. No new player installer or origin.
 
