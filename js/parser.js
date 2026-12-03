@@ -4698,3 +4698,7 @@ Parser.SOURCE_JSON_TO_FULL["XPHB"] = "System Reference Document 5.2.1";
 
 Parser.SOURCE_JSON_TO_ABV["XDMG"] = "SRD 5.2.1";
 Parser.SOURCE_JSON_TO_FULL["XDMG"] = "System Reference Document 5.2.1";
+
+Parser.SOURCE_JSON_TO_ABV["SRD52"]="SRD 5.2.1";
+Parser.SOURCE_JSON_TO_FULL["SRD52"]="System Reference Document 5.2.1";
+Parser.SOURCE_JSON_TO_DATE["SRD52"]="2025-05-01";

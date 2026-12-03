@@ -81,6 +81,14 @@ class NavBar {
         this._addElement_li({page: "items.html", aText: "物品"});
         this._addElement_li({page: "statgen.html", aText: "屬性生成器"});
         this._addElement_li({page: "search.html", aText: "全站搜尋"});
+        this._addElement_li({page: "books.html", aText: "規則書"});
+        this._addElement_li({page: "classes.html", aText: "職業"});
+        this._addElement_li({page: "bestiary.html", aText: "怪物圖鑑／遭遇建構"});
+        this._addElement_li({page: "actions.html", aText: "動作"});
+        this._addElement_li({page: "conditionsdiseases.html", aText: "狀態與疾病"});
+        this._addElement_li({page: "variantrules.html", aText: "規則速查"});
+        this._addElement_li({page: "tables.html", aText: "擲骰表"});
+        this._addElement_li({page: "languages.html", aText: "語言"});
         this._addElement_li({page: "index.html#license", aText: "來源與授權"});
 	}
 
