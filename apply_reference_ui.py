@@ -76,6 +76,7 @@ for heading,links in groups:
 main+='<p>5Rtool 提供 2024 SRD 5.2.1 公開規則及原版工具，直接開啟網址即可使用。繁中名稱已依既有術語整合；部分正文仍為英文，完整商業規則書及 DLC 尚未收錄。</p>'
 s=s[:start]+main+s[end:]
 s=s.replace('content="A suite of tools for 5th Edition Dungeons &amp; Dragons players and Dungeon Masters."','content="D&D 5R 玩家與地下城主的繁體中文規則工具。"')
+s="\n".join(line.rstrip() for line in s.split("\n"))
 write("index.html",s)
 # Retain original entrypoint, offer the equivalent reference-style URL.
 write("5rtools.html",s)
