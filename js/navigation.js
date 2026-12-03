@@ -89,6 +89,7 @@ class NavBar {
         this._addElement_li({page: "variantrules.html", aText: "規則速查"});
         this._addElement_li({page: "tables.html", aText: "擲骰表"});
         this._addElement_li({page: "languages.html", aText: "語言"});
+        this._addElement_li({page: "optionalfeatures.html", aText: "職業能力"});
         this._addElement_li({page: "index.html#license", aText: "來源與授權"});
 	}
 
