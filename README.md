@@ -1,5 +1,11 @@
 # 5Rtool
 
+## Public native batch (SRD 5.2.1)
+
+The primary player entry is https://linheng1230.github.io/5Rtool/ . The public candidate adds native SRD book (16 chapters), 12 classes and 12 subclasses, 330 monsters and encounter builder, actions, conditions/diseases, rules glossary, tables and languages. Existing 339 spells and other released entities are retained byte-for-byte. No local setup or private file selection is needed for these public features. The dataset is SRD-only, not the full commercial books or DLC. Chinese name aliases are reused from existing project data; much of the English body text remains untranslated.
+
+Build with `python build_public_native_batch.py`; the output is `private-data/public-native-batch/`. The pinned inputs are upstream program 59e39df, previous public payload 25063c7, CC BY 4.0 hewnhero-srd d06d1da and pinned SRD Markdown. Local licensed source caches and existing name aliases are required for reproduction. Run `python qa_public_native_batch.py` against the candidate. Do not publish the private directory itself; copy only verified release-manifest entries to the dedicated gh-pages checkout. `build_release.py` is the historical baseline builder, not the new public batch deployment path. Full commercial books, unlicensed images, private translations, full DLC and remaining native features stay outside this release.
+
 台灣繁體中文 D&D 5R 規則查詢工具。基於原版 5etools 2.41.4，獨立於既有創角網站。
 
 ## 開發預覽
