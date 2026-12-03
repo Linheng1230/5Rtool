@@ -1,5 +1,8 @@
 # 5Rtool
 
+## Reference-style shared website
+Primary target: the layout and native workflows of https://5r.dndtools.top/5rtools.html in Taiwan Traditional Chinese, served from https://linheng1230.github.io/5Rtool/5rtools.html . No player installation or private mount. `apply_reference_ui.py` reuses the pinned public batch and original optional-feature page; 36 existing licensed optional features and canonical name aliases, plus direct player/tools/DM groups. The previous public data are retained. Full Chinese rule prose and the reference site's other non-public or unavailable categories remain incomplete. No copying third-party translations without redistribution permission.
+
 ## Public native batch (SRD 5.2.1)
 
 The primary player entry is https://linheng1230.github.io/5Rtool/ . The public candidate adds native SRD book (16 chapters), 12 classes and 12 subclasses, 330 monsters and encounter builder, actions, conditions/diseases, rules glossary, tables and languages. Existing 339 spells and other released entities are retained byte-for-byte. No local setup or private file selection is needed for these public features. The dataset is SRD-only, not the full commercial books or DLC. Chinese name aliases are reused from existing project data; much of the English body text remains untranslated.
