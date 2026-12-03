@@ -321,5 +321,8 @@
   "js/utils-dataloader/dereferencer/utils-dataloader-dereferencer-feats.js": "410dd6fb6c736c035dc7c4adf23a7ee82f17c8feb89a8b7d1c57b350149df055",
   "js/utils-dataloader/dereferencer/utils-dataloader-dereferencer-genericfeatures.js": "72a26be32b322fddba2a22c0f70a7d2577d4604c5a578e8aa10363b445f31518",
   "js/utils-dataloader/dereferencer/utils-dataloader-dereferencer-itementries.js": "11e181ab3b76f662cf8b24c330997a981f7f903dd550c972eb7d106eba66e66e",
-  "js/utils-dataloader/dereferencer/utils-dataloader-dereferencer-optionalfeatures.js": "bd8b5e3dad22e5f7fddfeb9dec2fe738a52743c9eb728a85565c6aca76afcd6d"
+  "js/utils-dataloader/dereferencer/utils-dataloader-dereferencer-optionalfeatures.js": "bd8b5e3dad22e5f7fddfeb9dec2fe738a52743c9eb728a85565c6aca76afcd6d",
+  "shared-rules/manifest.json": "90efd796f8c454652e4c8bc1be020e983081740a42e60dcd64a86b5b69c74d67",
+  "shared-rules/spells-2024.d37df2c505f816733560619cd817c26dea17ec409f8cae54e046d4c69804ad6b.json": "d37df2c505f816733560619cd817c26dea17ec409f8cae54e046d4c69804ad6b",
+  "shared-rules/client.mjs": "ab227b83955da21a0a3f4f6b64c5c62f8733e2bd52050111a49fc3c36c580c7d"
 }
