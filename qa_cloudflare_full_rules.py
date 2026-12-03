@@ -1,0 +1,58 @@
+"""Test the rights-scoped full native rules site with real Chrome.
+The explicit unavailable-art view is not an art, map, audio or PDF PASS.
+"""
+from pathlib import Path
+import json,sys,subprocess,os,time,urllib.request,socket
+R=Path(__file__).resolve().parent
+P=R/"private-data"
+OUT=P/"cloudflare-full-rules-release"
+proc=None;log=None
+live=len(sys.argv)>1
+base=sys.argv[1].rstrip("/")+"/" if live else "http://127.0.0.1:17942/"
+try:
+ if not live:
+  with socket.socket() as s:s.bind(("127.0.0.1",17942))
+  log=(P/"wrangler-full-rules-qa.log").open("wb")
+  proc=subprocess.Popen(["cmd.exe","/d","/c","npx.cmd","--offline","--yes","--package=wrangler@4.170.0","--","wrangler","pages","dev",str(OUT),"--ip","127.0.0.1","--port","17942"],cwd=R,stdout=log,stderr=subprocess.STDOUT,env=dict(os.environ,WRANGLER_SEND_METRICS="false"))
+  for i in range(90):
+   if proc.poll() is not None:raise RuntimeError("Wrangler exited")
+   try:
+    with urllib.request.urlopen(base+"release-info.json",timeout=3) as r:
+     if r.status==200:break
+   except OSError:time.sleep(.5)
+  else:raise RuntimeError("Wrangler not ready")
+ src=(R/"qa_release.py").read_text(encoding="utf8").replace('OUT=ROOT/"release"','OUT=ROOT/"private-data/cloudflare-full-rules-release"')
+ a=src.index('   call("Page.navigate",{"url":base})');b=src.index('   result["errors"]=errors',a)
+ n=r'''
+   def nav(path,expr,t=20):
+    call("Page.navigate",{"url":base+path})
+    p="/"+path.split("#")[0].split("?")[0]
+    choices=[p,p.removesuffix(".html")]
+    return wait("location.origin==="+json.dumps(base.rstrip("/"))+" && "+json.dumps(choices)+".includes(location.pathname)&&document.readyState==='complete'&&("+expr+")",t)
+   checks["home"]=nav("5rtools.html","!!document.querySelector('#reference-native-home') && !!document.querySelector('#publication-scope')")
+   checks["icons"]=ev("Array.from(document.querySelectorAll('#reference-native-home .home__icn-page')).filter(x=>x.getClientRects().length).every(x=>getComputedStyle(x,'::before').content!=='none'&&getComputedStyle(x).fontFamily.includes('Font Awesome 6 Free'))") is True
+   checks["books"]=nav("books.html","document.querySelectorAll('a[href^=\"book.html#\"]').length>=61")
+   checks["adventures"]=nav("adventures.html","document.querySelectorAll('a[href^=\"adventure.html#\"]').length>=98")
+   for code in ("xphb","xdmg","xmm","xge","tce","fraif","frhof","efa"):
+    checks["book:"+code]=nav("book.html#"+code+",0","document.querySelector('#pagecontent')?.innerText.length>100")
+   checks["spell391"]=nav("spells.html#fire%20bolt_xphb","document.querySelector('#pagecontent')?.innerText.includes('1d10') && Array.from(document.querySelectorAll('#listcontainer a')).filter(a=>a.getAttribute('href')?.toLowerCase().endsWith('_xphb')).length===391",25)
+   checks["loot"]=nav("lootgen.html","Array.from(document.querySelectorAll('button')).some(b=>b.innerText==='Roll Loot')")
+   checks["classes"]=nav("classes.html","document.body.innerText.includes('Fighter') && document.body.innerText.includes('Wizard')")
+   checks["monster"]=nav("bestiary.html#aboleth_xmm","document.querySelector('#pagecontent')?.innerText.includes('Aboleth')")
+   checks["placeholder"]=ev("new Promise(ok=>{const i=new Image;i.onload=()=>ok(i.naturalWidth>0);i.onerror=()=>ok(false);i.src='img/covers/XPHB.webp'})") is True
+   checks["allRuleLinks"]=ev("fetch('rule-links.json').then(r=>r.json()).then(m=>Object.keys(m.entries).length===391)") is True
+   call("Page.navigate",{"url":base+"rules-link.html?edition=2024&kind=spell&id=fire-bolt"})
+   checks["nativeResolver"]=wait("location.hash.toLowerCase()==='#fire%20bolt_xphb' && document.querySelector('#pagecontent')?.innerText.includes('1d10')",20)
+   checks["sharedContract"]=ev("fetch('shared-rules/manifest.json').then(r=>r.json()).then(async m=>{const c=await (await import('./shared-rules/client.mjs')).loadSpellContract(new URL('shared-rules/',location.href),m.revision);return c.get('fire-bolt')?.source==='XPHB'})") is True
+   checks["mediaHold"]=nav("asset-unavailable.html","document.body.innerText.includes('素材尚未發布')")
+   result["assetScope"]="Original artwork, maps, PDF, audio and third-party reference overlays held; not tested as available."
+'''
+ src=src[:a]+n+src[b:]
+ target="private-data/qa-cloudflare-full-rules-"+("live" if live else "local")+".json"
+ src=src.replace('"qa-live-release.json" if len(sys.argv)>1 else "qa-local-release.json"',repr(target))
+ sys.argv=[str(R/"qa_release.py"),base]
+ exec(compile(src,str(R/"qa_release.py"),"exec"),{"__file__":str(R/"qa_release.py"),"__name__":"__main__"})
+finally:
+ if proc and proc.poll() is None:
+  subprocess.run(["taskkill","/PID",str(proc.pid),"/T","/F"],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);proc.wait(timeout=10)
+ if log:log.close()

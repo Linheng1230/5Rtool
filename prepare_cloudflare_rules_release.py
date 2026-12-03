@@ -1,0 +1,138 @@
+"""Full native rules release, scoped to user-approved rule data and open software.
+The original art/audio/PDF/Pro font library stays local. No third-party reference
+bodies are published merely because a source archive contains them.
+"""
+from pathlib import Path
+import hashlib,json,re,shutil,tarfile
+from collections import Counter
+R=Path(__file__).resolve().parent
+P=R/"private-data"
+SRC=P/"cloudflare-main-candidate"
+OUT=P/"cloudflare-full-rules-release"
+ASSETS=P/"cloudflare-assets-candidate"
+FA=P/"fortawesome-fontawesome-free-6.7.2.tgz"
+BS=P/"bootstrap-3.4.1.tgz"
+def sha(b):return hashlib.sha256(b).hexdigest()
+def write(k,v):
+ p=OUT/k;p.parent.mkdir(parents=True,exist_ok=True)
+ p.write_bytes(v if isinstance(v,bytes) else v.encode("utf8"))
+def read(k):return (SRC/k).read_text(encoding="utf-8-sig")
+def obj(k):return json.loads(read(k))
+assert sha(FA.read_bytes())=="794284b4ac7f3e30825bbeea1a073f542c45dff83f8146625f600f1015c9d52b"
+assert sha(BS.read_bytes())=="990c17dbc1560f3262b6a5404c6ed01ff5a58487b8f553663a284c37fb8ec5cc"
+assert "MIT License" in read("LICENSE.md")
+assert "Font Awesome Pro" in read("css/fontawesome.css")
+m=obj("release-manifest.json")
+assert all(sha((SRC/k).read_bytes())==h for k,h in m.items())
+assert not OUT.exists(), "Use a fresh output, or inspect/rebuild the existing exact candidate"
+OUT.mkdir()
+held=Counter();overlays=Counter();data_counts=Counter()
+foundry_refs={"foundryReferenceZh","foundryReferenceSource","foundryLabelSource","foundryActorReferences","foundryClassReferences","foundryTableReference","foundryBookReferences"}
+def clean(v):
+ if isinstance(v,dict):
+  out={}
+  for k,x in v.items():
+   if k in foundry_refs:overlays[k]+=1;continue
+   out[k]=clean(x)
+  return out
+ if isinstance(v,list):return [clean(x) for x in v]
+ return v
+# Keep native data and identity schema, not original commercial artwork, audio,
+# proprietary fonts, or other unreviewed binary media. Reuse public creator text.
+for k,h in m.items():
+ p=Path(k)
+ if k in {"_headers","_redirects","release-info.json","css/fontawesome.css","404.html"}:continue
+ if k.startswith(("fonts/","audio/","icon/","card-icons/")) or p.suffix.lower() in {".png",".svg",".webp",".gif",".ico",".woff2",".woff",".otf",".ttf",".opus",".pdf"}:
+  held[k.split("/")[0]]+=1;continue
+ if p.suffix.lower() not in {".html",".js",".mjs",".css",".json",".txt",".md",".xml",".webmanifest"} and k!=".nojekyll":raise ValueError(k)
+ if k.startswith("data/") and p.suffix==".json":
+  raw=obj(k);v=clean(raw);data_counts["files"]+=1
+  if v!=raw:
+   write(k,json.dumps(v,ensure_ascii=False,separators=(",",":")));data_counts["reference_overlay_filtered"]+=1
+  else:write(k,(SRC/k).read_bytes())
+ else:write(k,(SRC/k).read_bytes())
+# Public upstream licenses from the already-reviewed release; original MIT
+# and Ace/polylabel/tinyqueue notices remain present.
+for p in (R/"release/licenses").glob("*.txt"):write("licenses/"+p.name,p.read_bytes())
+# Native bundled third party libraries carry their original open-source notices;
+# retain supplemental license notices for the known upstream projects.
+for n in ("peerjs","lzma"):
+ f=P/("license-"+n+".txt")
+ assert f.is_file() and "Permission is hereby granted" in f.read_text(encoding="utf8"),n
+ write("licenses/"+n+".txt",f.read_bytes())
+with tarfile.open(FA) as t:
+ def get(n):return t.extractfile("package/"+n).read()
+ css=get("css/all.min.css").decode("utf8").replace("../webfonts/","../fonts/fontawesome-free/")
+ write("licenses/fontawesome-free.txt",get("LICENSE.txt"))
+ for n in t.getnames():
+  if n.startswith("package/webfonts/") and n.endswith((".woff2",".ttf")):write("fonts/fontawesome-free/"+Path(n).name,t.extractfile(n).read())
+ # Pro-only styles use the Free solid family, unavailable icons use honest
+ # generic fallbacks rather than loading unlicensed Pro glyphs.
+ classes=set(re.findall(r"\.((?:fa-)[a-z0-9-]+)(?=[,{])",css))
+ original_names=set()
+ for sel in re.findall(r"([^{}]+)\{--fa:[^{}]+\}",read("css/fontawesome.css")):
+  original_names.update(re.findall(r"\.(fa-[a-z0-9-]+)",sel))
+ used=set()
+ for f in OUT.rglob("*"):
+  if f.is_file() and f.suffix in {".js",".html",".css"}:used.update(re.findall(r"\bfa-[a-z0-9-]+\b",f.read_text(encoding="utf-8-sig")))
+ missing=sorted((used & original_names)-classes)
+ mappings={"fa-paw-claws":"fa-paw","fa-users-crown":"fa-users","fa-treasure-chest":"fa-box-open","fa-staff":"fa-wand-sparkles","fa-scroll-old":"fa-scroll","fa-hand-holding-magic":"fa-wand-magic","fa-quran":"fa-book-quran","fa-helmet-battle":"fa-helmet-safety","fa-fist-raised":"fa-hand-fist"}
+ fallback=[]
+ for icon in missing:
+  target=mappings.get(icon,"fa-circle-question")
+  match=re.search(r"[^{}]*\."+re.escape(target)+r"(?=[,{])[^{}]*\{--fa:([^}]+)\}",css)
+  if not match:match=re.search(r"\.fa-circle-question\{--fa:([^}]+)\}",css)
+  assert match,target
+  fallback.append("."+icon+"{--fa:"+match.group(1)+"}")
+ style=".fal,.fa-light,.fat,.fa-thin,.fad,.fa-duotone,.far,.fa-regular{font-family:'Font Awesome 6 Free'!important;font-weight:900!important;display:inline-block;font-style:normal;line-height:1;text-rendering:auto;-webkit-font-smoothing:antialiased}.fal::before,.fa-light::before,.fat::before,.fa-thin::before,.fad::before,.fa-duotone::before{content:var(--fa)}"
+ write("css/fontawesome.css",css+"\n"+style+"\n"+"".join(fallback))
+with tarfile.open(BS) as t:
+ raw=t.extractfile("package/fonts/glyphicons-halflings-regular.woff2").read()
+ assert raw==(SRC/"fonts/glyphicons-halflings-regular.woff2").read_bytes()
+ write("fonts/glyphicons-halflings-regular.woff2",raw)
+ write("licenses/bootstrap-glyphicons.txt",t.extractfile("package/LICENSE").read())
+# System fallback for fonts not in this publication scope; preserve other CSS.
+for k in ("css/main.css","css/bootstrap.css"):
+ s=(OUT/k).read_text(encoding="utf-8-sig")
+ s=re.sub(r"@font-face\{[^{}]+\}",lambda m:m[0] if "Glyphicons Halflings" in m[0] else "",s)
+ for font in ("Convergence","Roboto",'"Blambot Casual"'):s=s.replace("font-family:"+font,"font-family:system-ui")
+ write(k,s)
+s=(OUT/"css/bestiary.css").read_text(encoding="utf-8-sig")
+s=re.sub(r'url\(["\']?\.\./img/bestiary/stat-block-top-texture\.webp["\']?\)',"none",s)
+write("css/bestiary.css",s)
+# Generic site notice, not a substitute monster portrait or map.
+svg='<svg xmlns="http://www.w3.org/2000/svg" width="240" height="180" viewBox="0 0 240 180"><rect width="240" height="180" rx="4" fill="#eef0f2"/><text x="120" y="88" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#46535e">圖資尚未發布</text><text x="120" y="110" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#46535e">5Rtool</text></svg>'
+write("asset-unavailable.svg",svg)
+write("asset-unavailable.html",'<!doctype html><html lang="zh-Hant-TW"><meta charset="utf-8"><meta name="robots" content="noindex"><title>素材尚未發布</title><link rel="icon" href="data:,"><h1>素材尚未發布</h1><p>這個圖片、地圖、音效或原版 PDF 尚未確認個別發布範圍，原始檔案仍保留在本機書庫。</p><a href="/">返回 5Rtool</a></html>')
+write("404.html",'<!doctype html><meta charset="utf-8"><title>404</title><link rel="icon" href="data:,"><p>找不到指定資源。</p>')
+for f in OUT.rglob("*.html"):
+ if f.name in ("asset-unavailable.html","404.html"):continue
+ s=f.read_text(encoding="utf-8-sig")
+ s=re.sub(r'<link\b[^>]*\brel=["\'](?:icon|apple-touch-icon|mask-icon|manifest|search)["\'][^>]*>','',s,flags=re.I)
+ s=re.sub(r'<meta\b[^>]*\bname=["\']msapplication-config["\'][^>]*>','',s,flags=re.I)
+ s=s.replace("</head>",'<link rel="icon" href="data:,">\n</head>',1)
+ if f.name in ("index.html","5rtools.html","5etools.html"):
+  note='<div class="container ve-small ve-py-2" id="publication-scope">完整原生規則資料（2014／2024）。目前部分正文仍為英文；原版圖資、地圖、音效與 PDF 未發布，圖示使用開源免費版。<a href="books.html">規則書與擴充</a>｜<a href="adventures.html">冒險劇本</a>｜<a href="https://linheng1230.github.io/TRPG_playercheet/">角色建立器</a></div>'
+  s=s.replace("</header>","</header>"+note,1)
+ write(f.relative_to(OUT).as_posix(),s)
+# Known exceptional media routes must not be confused with readable images.
+pdfs=sorted(p.relative_to(ASSETS).as_posix() for p in ASSETS.rglob("*.pdf"))
+pdfs.append("img/pdf/XDMG/combined-tracking-sheets.pdf")
+redirects="".join("/"+k.replace(" ","%20")+" /asset-unavailable.html 302\n" for k in sorted(set(pdfs)))
+redirects+="/img/* /asset-unavailable.svg 302\n/audio/* /asset-unavailable.html 302\n/card-icons/* https://5rtool-tw-assets.pages.dev/card-icons/:splat 302\n"
+write("_redirects",redirects)
+write("_headers",read("_headers"))
+# Keep the full rule-links mapping and immutable shared revision unchanged.
+assert len(obj("rule-links.json")["entries"])==391
+books=json.loads((OUT/"data/books.json").read_text(encoding="utf8"))["book"]
+adv=json.loads((OUT/"data/adventures.json").read_text(encoding="utf8"))["adventure"]
+assert len(books)==61 and len(adv)==98
+info={"nativeVersion":"2.28.1","books":len(books),"adventures":len(adv),"scope":"user-authorized native rule data, open runtime, no commercial artwork/audio/PDF or Pro fonts; third-party reference bodies held","heldReferenceOverlays":dict(overlays),"fontAwesome":"Free 6.7.2","dataFiles":dict(data_counts),"fallbackIconClasses":len(fallback)}
+write("release-info.json",json.dumps(info,indent=2))
+files={p.relative_to(OUT).as_posix():sha(p.read_bytes()) for p in OUT.rglob("*") if p.is_file() and p.name!="release-manifest.json"}
+write("release-manifest.json",json.dumps(files,indent=2))
+assert not any(k.startswith(("audio/","fonts/languages/","fonts/fontawesome/","img/")) for k in files)
+assert len(files)+1<=20000 and max(p.stat().st_size for p in OUT.rglob("*") if p.is_file())<=25*1024**2
+report={"info":info,"files":len(files)+1,"heldAssetPaths":dict(held),"pdfRoutes":len(set(pdfs))}
+(P/"cloudflare-full-rules-release-report.json").write_text(json.dumps(report,indent=2),encoding="utf8")
+print(json.dumps(report,ensure_ascii=True),flush=True)
