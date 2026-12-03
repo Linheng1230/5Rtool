@@ -28,6 +28,9 @@
 玩家自行選擇有權使用的既有原生資料夾；不必使用 GM 的 D 槽、專案目錄或瀏覽器資料。共用既有唯讀 HTTP 掛載邏輯，程式投影與私人資料分離。安裝包包含啟動源碼和經來源核對、保留授權的 Game-icons 圖示，不含規則書、原版書庫圖像或私人譯文。首次設定與後續啟動見 PLAYER-SETUP.md。原始來源的資料與已整合翻譯不覆寫。使用未翻譯原版時只套用既有介面繁中化。
 `package_player_setup.py` 產生明確允許清單的 ZIP；`qa_player_setup.py` 從 ZIP 解壓至乾淨目錄，分別使用原始雙版本及已整合繁中雙版本進行實際瀏覽器驗收。
 
+## 純瀏覽器原生版（待正式獨立來源）
+[使用及部署契約](BROWSER-NATIVE.md)。已有原生來源的玩家可在支援 Service Worker 的瀏覽器直接選擇本機目錄，無需 Python，保留原版功能與既有翻譯，不上傳書庫。由 `build_browser_native.py` 產生七個純靜態載入檔案；`qa_browser_native.py` 以真實 Chrome 驗收。此候選不在目前共用的 GitHub Pages origin 開放私人掛載；須先核准專屬來源並完成正式 HTTPS 驗收。已發布的 SRD 網站與本機啟動包不受影響。
+
 ## 舊 SRD 公開版維護（停止逐分類擴建）
 以下建置流程僅用於既有授權公開版本維護、重現與回歸，不作後續功能主施工基礎。
 1. 在隔離的 `upstream-local/` 準備 5etools 上游（`https://github.com/5etools-mirror-3/5etools-src`，鎖定 `59e39dfbedd660ddaa044eed05972fe52c1b1f0c`）。不得直接推送該 checkout。
