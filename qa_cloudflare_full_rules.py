@@ -93,6 +93,15 @@ try:
    checks['Gnoll WarriorZh']=nav('bestiary.html#gnoll%20warrior_xmm','["撕裂", "骨弓", "暴走（每日1次）"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
    checks['DretchZh']=nav('bestiary.html#dretch_xmm','["撕裂", "惡臭雲（每日1次）"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
    checks['Magma MephitZh']=nav('bestiary.html#magma%20mephit_xmm','["死亡爆裂", "爪擊", "火焰吐息（重充6）"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['GhastZh']=nav('bestiary.html#ghast_xmm','["惡臭", "啃咬", "爪擊"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['ImpZh']=nav('bestiary.html#imp_xmm','["魔法抗性", "螫刺", "變形", "隱形術"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['QuasitZh']=nav('bestiary.html#quasit_xmm','["魔法抗性", "撕裂", "驚嚇（每日1次）", "變形", "隱形術"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['Ice MephitZh']=nav('bestiary.html#ice%20mephit_xmm','["死亡爆裂", "爪擊", "寒霜吐息（重充6）", "雲霧術（每日1次）"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['Dust MephitZh']=nav('bestiary.html#dust%20mephit_xmm','["死亡爆裂", "爪擊", "致盲吐息（重充6）", "睡眠術（每日1次）"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['Steam MephitZh']=nav('bestiary.html#steam%20mephit_xmm','["模糊形態", "死亡爆裂", "爪擊", "蒸汽吐息（重充6）"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['GargoyleZh']=nav('bestiary.html#gargoyle_xmm','["飛越", "多重攻擊", "爪擊"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['GrickZh']=nav('bestiary.html#grick_xmm','["多重攻擊", "喙擊", "觸手"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['WraithZh']=nav('bestiary.html#wraith_xmm','["無形移動", "日光敏感", "生命汲取", "創造惡靈"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
    checks["placeholder"]=ev("new Promise(ok=>{const i=new Image;i.onload=()=>ok(i.naturalWidth>0);i.onerror=()=>ok(false);i.src='img/covers/XPHB.webp'})") is True
    checks["allRuleLinks"]=ev("fetch('rule-links.json').then(r=>r.json()).then(m=>Object.keys(m.entries).length===391)") is True
    call("Page.navigate",{"url":base+"rules-link.html?edition=2024&kind=spell&id=fire-bolt"})

@@ -20,8 +20,8 @@ for (name,kind,ability),(_,summary) in NOTES.items():
         action[field][-1]=legacy_note
     elif original_action[field][-1]!=PREFIX+summary:
         action[field].pop()
-assert len(NOTES)==136
-assert len({name for name,_,_ in NOTES})==51
+assert len(NOTES)==170
+assert len({name for name,_,_ in NOTES})==60
 assert restored==original
 assert len(original["monster"])==503
 # Same-named 2014 entries present in fixtures would be untouched.
