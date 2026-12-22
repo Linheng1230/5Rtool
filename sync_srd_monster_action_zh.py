@@ -3,7 +3,7 @@
 Derived from System Reference Document 5.2.1 by Wizards of the Coast LLC, CC BY 4.0,
 https://www.dndbeyond.com/srd
 https://creativecommons.org/licenses/by/4.0/
-Source pages 259, 261–262, 272, 278–279, 287–288, 290, 293, 297, 299, 309, 312, 320–321, 326–327, 342–343, 345–347, 351–352, 354, 357–358, 364:
+Additional source pages 263, 271, 281, 289–290, 296, 302, 307, 312, 322, 329. Source pages 259, 261–262, 272, 278–279, 287–288, 290, 293, 297, 299, 309, 312, 320–321, 326–327, 342–343, 345–347, 351–352, 354, 357–358, 364:
 https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf
 Chinese summaries are original adaptations; original action name, English entries,
 roll tags, numeric fields and source identities are retained.
@@ -423,6 +423,138 @@ NOTES = {
     ("Warhorse", "action", "Hooves"):(
         "c4d22a0a20e24b34a65c0930c73e36b597f6347d51c64b78ed7a465fcaad6254",
         "馬蹄：近戰攻擊+6，觸及5呎；命中造成2d4+4（平均9）鈍擊傷害。若目標為大型或更小的生物，且戰馬命中前剛朝目標直線移動至少20呎，額外造成2d4（平均5）鈍擊傷害，並使目標陷入倒地。"
+    ),
+    ("Berserker", "trait", "Bloodied Frenzy"):(
+        "716771687f4279e5b45b699ee6ed953f092164beba05508965f93be64b060cf4",
+        "重傷狂怒：處於重傷（生命值不超過上限一半）時，攻擊檢定及豁免檢定均具有優勢。"
+    ),
+    ("Berserker", "action", "Greataxe"):(
+        "283db77261ad740c3a4cd7a4cd6acbabdc4d3ad3c3092c1e7d0a70addbb85388",
+        "巨斧：近戰攻擊+5，觸及5呎；命中造成1d12+3（平均9）揮砍傷害。"
+    ),
+    ("Bugbear Stalker", "trait", "Abduct"):(
+        "9a8e85d7e29366bb2c63defd488d603c0ca071a3d94bf854eea3365c9ab9040a",
+        "挾持：移動被此熊地精擒抱的生物時，不必額外消耗移動距離。"
+    ),
+    ("Bugbear Stalker", "action", "Multiattack"):(
+        "ad2156eed076b6cf530a6ea7f7c2b34e5cf4e86b816774c84d6534d10e0966b1",
+        "多重攻擊：標槍與晨星錘任意搭配，總共攻擊兩次。"
+    ),
+    ("Bugbear Stalker", "action", "Javelin"):(
+        "b66bca599f5e3a5a4de29785dc20331dead7070449c32ba8948d8f761c735e4d",
+        "標槍：近戰或遠程攻擊+5，觸及10呎或射程30/120呎；命中造成3d6+3（平均13）穿刺傷害。"
+    ),
+    ("Bugbear Stalker", "action", "Morningstar"):(
+        "48196b60b8ebacfe8e5c2cbd649522bccf2a6d5a53eab995dbe526524226d360",
+        "晨星錘：近戰攻擊+5，觸及10呎；命中造成2d8+3（平均12）穿刺傷害。若目標正被此熊地精擒抱，攻擊檢定具有優勢。"
+    ),
+    ("Bugbear Stalker", "bonus", "Quick Grapple"):(
+        "6c98a4aceadd2c8559f0d6b2b1eaa1ef5e5b2dbd1e1807fe9df18c8ca92cba23",
+        "快速擒抱：以附贈動作選定10呎內可見的一名中型或更小生物，進行敏捷豁免 DC13；失敗陷入擒抱（逃脫 DC13）。"
+    ),
+    ("Goblin Minion", "action", "Dagger"):(
+        "72a1b2f4f0d06270222bb3a353e554252273264ed445cb0f4bb172a5d66b2c1f",
+        "匕首：近戰或遠程攻擊+4，觸及5呎或射程20/60呎；命中造成1d4+2（平均4）穿刺傷害。"
+    ),
+    ("Goblin Minion", "bonus", "Nimble Escape"):(
+        "00bf2d03e41de493096f704803e1508d002630fab507b5479f849229ff94945c",
+        "靈活退避：以附贈動作執行撤離或躲藏動作，仍須符合該動作的條件。"
+    ),
+    ("Guard", "action", "Spear"):(
+        "84ae4215454b20b8a8902619962b743d7bbc19b0091543ccf28febdc570a7466",
+        "長矛：近戰或遠程攻擊+3，觸及5呎或射程20/60呎；命中造成1d6+1（平均4）穿刺傷害。"
+    ),
+    ("Guard Captain", "action", "Multiattack"):(
+        "b29420a7e1b0ea3a2de4f333659e9fdf28cbf85e176faf8d51da6d03c1fd0a40",
+        "多重攻擊：標槍與長劍任意搭配，總共攻擊兩次。"
+    ),
+    ("Guard Captain", "action", "Javelin"):(
+        "20373f353959d23be40422e3bf8c3c8e8ab0e234ca7c9e9da64c80fa79dc03e8",
+        "標槍：近戰或遠程攻擊+6，觸及5呎或射程30/120呎；命中造成3d6+4（平均14）穿刺傷害。"
+    ),
+    ("Guard Captain", "action", "Longsword"):(
+        "2309b44a48524c321a0649f7192fd5acfc8d25e5001b3629cd1531f8887a3eae",
+        "長劍：近戰攻擊+6，觸及5呎；命中造成2d10+4（平均15）揮砍傷害。"
+    ),
+    ("Scout", "action", "Multiattack"):(
+        "5a36c23a76d3f9eaaa033da7a23edeea5749009f7867f6a4183be8328afd1d74",
+        "多重攻擊：短劍和長弓任意搭配，總共攻擊兩次。"
+    ),
+    ("Scout", "action", "Shortsword"):(
+        "11953e043eb8d865e3573899def8cdd88774e9f68730cdd9bec11287e2778112",
+        "短劍：近戰攻擊+4，觸及5呎；命中造成1d6+2（平均5）穿刺傷害。"
+    ),
+    ("Scout", "action", "Longbow"):(
+        "9d3fcf574994cd7da0905a16f3e2c8b074d35fcc7f1b987a55afa41d7888f9d1",
+        "長弓：遠程攻擊+4，射程150/600呎；命中造成1d8+2（平均6）穿刺傷害。"
+    ),
+    ("Spy", "action", "Shortsword"):(
+        "8efb1840aa42356c5434572264f5fc7c174aeb85698bed683e2ebfa2db311117",
+        "短劍：近戰攻擊+4，觸及5呎；命中造成1d6+2（平均5）穿刺傷害及2d6（平均7）毒素傷害。"
+    ),
+    ("Spy", "action", "Hand Crossbow"):(
+        "fb2ffb90c30f516915a14e3549fb1eb317c5e5644bd107bf5df43f26e22a5a0d",
+        "手弩：遠程攻擊+4，射程30/120呎；命中造成1d6+2（平均5）穿刺傷害及2d6（平均7）毒素傷害。"
+    ),
+    ("Spy", "bonus", "Cunning Action"):(
+        "63de44ea167ff3551a6b3abda9219403b118e556c0227edfaab998f6a93938ca",
+        "靈巧動作：以附贈動作執行疾走、撤離或躲藏動作之一，仍須符合該動作條件。"
+    ),
+    ("Knight", "action", "Multiattack"):(
+        "a63ffb2e54b35a6e9f0df0c2341d5eaced94fde402aed36c1edaf5cab068dc8f",
+        "多重攻擊：巨劍與重弩任意搭配，總共攻擊兩次。"
+    ),
+    ("Knight", "action", "Greatsword"):(
+        "e8e51c5a4f418c9c27496030ad8fa6f9b3c0937452c50b7ee77d72cb51bc741f",
+        "巨劍：近戰攻擊+5，觸及5呎；命中造成2d6+3（平均10）揮砍傷害及1d8（平均4）光耀傷害。"
+    ),
+    ("Knight", "action", "Heavy Crossbow"):(
+        "4399fd9aff38fcd60119eef774fbdf4dc3c4ea95e07683af5a57408284f2be57",
+        "重弩：遠程攻擊+2，射程100/400呎；命中造成2d10（平均11）穿刺傷害及1d8（平均4）光耀傷害。"
+    ),
+    ("Knight", "reaction", "Parry"):(
+        "5fafe170a5f1b4ba4b05a3ff51d37889afdf1a282f6f777ba75a8adeb3f5a9f3",
+        "格擋：手持武器時遭近戰攻擊檢定命中，可用反應使自身對本次攻擊的AC提高2，可能使該攻擊未命中。"
+    ),
+    ("Ogre", "action", "Greatclub"):(
+        "a9e8277ef11444b29e12eb5cb882707e6f8ca3b774f263161e9b39ac502b50eb",
+        "巨棒：近戰攻擊+6，觸及5呎；命中造成2d8+4（平均13）鈍擊傷害。"
+    ),
+    ("Ogre", "action", "Javelin"):(
+        "93cc92ac52294551ff680c3e48c02016205056428bd337ee5fd546d569c244fb",
+        "標槍：近戰或遠程攻擊+6，觸及5呎或射程30/120呎；命中造成2d6+4（平均11）穿刺傷害。"
+    ),
+    ("Gnoll Warrior", "action", "Rend"):(
+        "11953e043eb8d865e3573899def8cdd88774e9f68730cdd9bec11287e2778112",
+        "撕裂：近戰攻擊+4，觸及5呎；命中造成1d6+2（平均5）穿刺傷害。"
+    ),
+    ("Gnoll Warrior", "action", "Bone Bow"):(
+        "e644f82259263ea1eb3e0a15cc8f285eccbad9e70dea5516e5e7ba6be00d2218",
+        "骨弓：遠程攻擊+3，射程150/600呎；命中造成1d10+1（平均6）穿刺傷害。"
+    ),
+    ("Gnoll Warrior", "bonus", "Rampage (1/Day)"):(
+        "67f57c1e138ce42f483057e9ded5549093e40c96dc48da75156a4f30d5bb363c",
+        "暴走（每日1次）：對原本已處於重傷的生物造成傷害後，立即以附贈動作移動不超過自身速度的一半，再進行一次撕裂攻擊。"
+    ),
+    ("Dretch", "action", "Rend"):(
+        "3cae3bb781f473a8aec997d06dcf08cac0fee77619418bd2ca7852a661df1b9d",
+        "撕裂：近戰攻擊+3，觸及5呎；命中造成1d6+1（平均4）揮砍傷害。"
+    ),
+    ("Dretch", "action", "Fetid Cloud (1/Day)"):(
+        "72905d84688a7ae6f204d097a0e9021b76223e1205f0b62998a812d1b8966212",
+        "惡臭雲（每日1次）：自身周圍10呎光環範圍內每名生物進行體質豁免 DC11。失敗陷入中毒直到其下回合結束；中毒期間，目標自己的回合只能採取動作或附贈動作之一，且不能採取反應。"
+    ),
+    ("Magma Mephit", "trait", "Death Burst"):(
+        "99a2e318bc5d1fef55bb824f0b3cd896acb718a080eff1fb4617f00fce8d6ba3",
+        "死亡爆裂：死亡時爆炸，周圍5呎光環範圍內每名生物進行敏捷豁免 DC11；失敗受到2d6（平均7）火焰傷害，成功傷害減半。"
+    ),
+    ("Magma Mephit", "action", "Claw"):(
+        "5e2ab12081152657b9b7dd1ed57b6c0a4329e08d122ad6f836f1cf3fb0deed1b",
+        "爪擊：近戰攻擊+3，觸及5呎；命中造成1d4+1（平均3）揮砍傷害及1d6（平均3）火焰傷害。"
+    ),
+    ("Magma Mephit", "action", "Fire Breath {@recharge}"):(
+        "3a7ae0fa94d2717f29397b3c5fa4f0383de46b1a64f1d9cbfe8a44c92896016f",
+        "火焰吐息（重充6）：15呎錐形範圍內每名生物進行敏捷豁免 DC11，失敗受到2d6（平均7）火焰傷害，成功傷害減半。"
     ),
 }
 PREFIX = "繁中速查（SRD 5.2.1）｜"
