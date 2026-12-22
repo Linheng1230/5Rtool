@@ -5,6 +5,7 @@ bodies are published merely because a source archive contains them.
 from pathlib import Path
 import hashlib,json,re,shutil,tarfile
 from collections import Counter
+from sync_creator_spell_labels import project
 R=Path(__file__).resolve().parent
 P=R/"private-data"
 SRC=P/"cloudflare-main-candidate"
@@ -24,6 +25,7 @@ assert "MIT License" in read("LICENSE.md")
 assert "Font Awesome Pro" in read("css/fontawesome.css")
 m=obj("release-manifest.json")
 assert all(sha((SRC/k).read_bytes())==h for k,h in m.items())
+assert not any(marker in (SRC/k).read_bytes() for k in m if k.startswith('data/') and k.endswith('.json') for marker in (b'creatorNameZhSource', b'creatorActorReferences', b'creatorSpellcastingReferences', b'creatorReferenceSource', b'creatorReferenceZh')), 'Creator monster name/body projection is private pending publication/license review'
 assert not OUT.exists(), "Use a fresh output, or inspect/rebuild the existing exact candidate"
 OUT.mkdir()
 held=Counter();overlays=Counter();data_counts=Counter()
@@ -51,6 +53,16 @@ for k,h in m.items():
    write(k,json.dumps(v,ensure_ascii=False,separators=(",",":")));data_counts["reference_overlay_filtered"]+=1
   else:write(k,(SRC/k).read_bytes())
  else:write(k,(SRC/k).read_bytes())
+# Source-qualified display correction in the existing release projection.
+# All input hashes were verified above; the final manifest hashes the corrected output.
+spell_key="data/spells/spells-xphb.json"
+index_key="search/index.json"
+spell_data=json.loads((OUT/spell_key).read_text(encoding="utf-8-sig"))
+search_data=json.loads((OUT/index_key).read_text(encoding="utf-8-sig"))
+link_key="rule-links.json"
+link_data=json.loads((OUT/link_key).read_text(encoding="utf-8-sig"))
+for k,v in zip((spell_key,index_key,link_key),project(spell_data,search_data,link_data)):
+ write(k,json.dumps(v,ensure_ascii=False,separators=(",",":")))
 # Public upstream licenses from the already-reviewed release; original MIT
 # and Ace/polylabel/tinyqueue notices remain present.
 for p in (R/"release/licenses").glob("*.txt"):write("licenses/"+p.name,p.read_bytes())
@@ -122,7 +134,7 @@ redirects="".join("/"+k.replace(" ","%20")+" /asset-unavailable.html 302\n" for 
 redirects+="/img/* /asset-unavailable.svg 302\n/audio/* /asset-unavailable.html 302\n/card-icons/* https://5rtool-tw-assets.pages.dev/card-icons/:splat 302\n"
 write("_redirects",redirects)
 write("_headers",read("_headers"))
-# Keep the full rule-links mapping and immutable shared revision unchanged.
+# Keep rule-links IDs, hashes and immutable shared revision unchanged; the approved display label is normalized above.
 assert len(obj("rule-links.json")["entries"])==391
 books=json.loads((OUT/"data/books.json").read_text(encoding="utf8"))["book"]
 adv=json.loads((OUT/"data/adventures.json").read_text(encoding="utf8"))["adventure"]

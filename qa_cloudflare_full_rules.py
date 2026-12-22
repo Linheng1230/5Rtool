@@ -36,7 +36,9 @@ try:
    for code in ("xphb","xdmg","xmm","xge","tce","fraif","frhof","efa"):
     checks["book:"+code]=nav("book.html#"+code+",0","document.querySelector('#pagecontent')?.innerText.length>100")
    checks["spell391"]=nav("spells.html#fire%20bolt_xphb","document.querySelector('#pagecontent')?.innerText.includes('1d10') && Array.from(document.querySelectorAll('#listcontainer a')).filter(a=>a.getAttribute('href')?.toLowerCase().endsWith('_xphb')).length===391",25)
-   checks["loot"]=nav("lootgen.html","Array.from(document.querySelectorAll('button')).some(b=>b.innerText==='Roll Loot')")
+   checks['trueStrike']=nav('spells.html#true%20strike_xphb','document.body.innerText.includes("克敵機先")',25)
+   checks['thunderwave']=nav('spells.html#thunderwave_xphb','document.body.innerText.includes("起點位於立方體其中一面")',25)
+   checks["loot"]=nav("lootgen.html","Array.from(document.querySelectorAll('button')).some(b=>b.innerText==='擲骰產生戰利品')")
    checks["classes"]=nav("classes.html","document.body.innerText.includes('Fighter') && document.body.innerText.includes('Wizard')")
    checks["monster"]=nav("bestiary.html#aboleth_xmm","document.querySelector('#pagecontent')?.innerText.includes('Aboleth')")
    checks["placeholder"]=ev("new Promise(ok=>{const i=new Image;i.onload=()=>ok(i.naturalWidth>0);i.onerror=()=>ok(false);i.src='img/covers/XPHB.webp'})") is True
