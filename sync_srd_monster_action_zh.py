@@ -3,7 +3,7 @@
 Derived from System Reference Document 5.2.1 by Wizards of the Coast LLC, CC BY 4.0,
 https://www.dndbeyond.com/srd
 https://creativecommons.org/licenses/by/4.0/
-Source pages 259, 261–262, 272, 278–279, 287–288, 290, 293, 297, 299, 309, 312, 320–321, 326–327, 342–343, 364:
+Source pages 259, 261–262, 272, 278–279, 287–288, 290, 293, 297, 299, 309, 312, 320–321, 326–327, 342–343, 345–347, 351–352, 354, 357–358, 364:
 https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf
 Chinese summaries are original adaptations; original action name, English entries,
 roll tags, numeric fields and source identities are retained.
@@ -206,11 +206,11 @@ NOTES = {
     ),
     ("Ankheg", "action", "Bite"):(
         "9b278cca46a07d4c375ac0b9835154669c92ea2cc0018efc1cc4fa0bcaf1c3bb",
-        "啃咬：近戰攻擊+5，觸及5呎；命中造成2d6+3（平均10）揮砍傷害及1d6（平均3）強酸傷害。若目標為大型或更小的生物，直接陷入擒抱（逃脫 DC13）。若目標已被這隻掘地蟲擒抱，該次攻擊檢定具有優勢。"
+        "啃咬：近戰攻擊+5，觸及5呎；命中造成2d6+3（平均10）揮砍傷害及1d6（平均3）酸蝕傷害。若目標為大型或更小的生物，直接陷入擒抱（逃脫 DC13）。若目標已被這隻掘地蟲擒抱，該次攻擊檢定具有優勢。"
     ),
     ("Ankheg", "action", "Acid Spray {@recharge}"):(
         "0f2cf324be3288bfcee960e2be3141824385c3b73f620a9b6bc9fd9d7c60b07d",
-        "酸液噴射（重充6）：30呎長、5呎寬的直線範圍內每名生物進行敏捷豁免 DC12；失敗受到4d6（平均14）強酸傷害，成功傷害減半。"
+        "酸液噴射（重充6）：30呎長、5呎寬的直線範圍內每名生物進行敏捷豁免 DC12；失敗受到4d6（平均14）酸蝕傷害，成功傷害減半。"
     ),
     ("Azer Sentinel", "trait", "Fire Aura"):(
         "b37dd9a9d86e2a5ed0fc1f053b5223206ede722f1fd0d565e33a479e7d9bdc3b",
@@ -234,7 +234,7 @@ NOTES = {
     ),
     ("Gelatinous Cube", "trait", "Ooze Cube"):(
         "502c1abef8bcad93a329935a877be3c3acf18137690cf92e7d47f0fffa87bc35",
-        "凝膠方塊：透明且充滿自身空間。其他生物可進入，但會觸發吞噬並以劣勢進行豁免。方塊可容納1名大型或最多4名中型／小型生物；其中生物具有全掩護。方塊5呎內的生物可用動作進行力量（運動）檢定 DC12，成功拉出一名生物或一件物品，拉出者受到3d6（平均10）強酸傷害。"
+        "凝膠方塊：透明且充滿自身空間。其他生物可進入，但會觸發吞噬並以劣勢進行豁免。方塊可容納1名大型或最多4名中型／小型生物；其中生物具有全掩護。方塊5呎內的生物可用動作進行力量（運動）檢定 DC12，成功拉出一名生物或一件物品，拉出者受到3d6（平均10）酸蝕傷害。"
     ),
     ("Gelatinous Cube", "trait", "Transparent"):(
         "9c154c7cdd999e390892cd74f0642778c252a47710e57e8c6a53cff08472e5fa",
@@ -242,11 +242,11 @@ NOTES = {
     ),
     ("Gelatinous Cube", "action", "Pseudopod"):(
         "2d6cfff3ad2eaab6c2fa19d1cad4bda5e27a3e1f65bdc7d0f99565521cb5130e",
-        "偽足：近戰攻擊+4，觸及5呎；命中造成3d6+2（平均12）強酸傷害。"
+        "偽足：近戰攻擊+4，觸及5呎；命中造成3d6+2（平均12）酸蝕傷害。"
     ),
     ("Gelatinous Cube", "action", "Engulf"):(
         "ca3c61e94fc2dfdcdcbc756335fb0f314bf580db0d5172baef1028832436ece5",
-        "吞噬：凝膠方塊可移動至其速度上限，不觸發藉機攻擊；有容納空間時可穿過大型或更小生物的空間。此次移動中首次被方塊進入空間的每名生物進行敏捷豁免 DC12。失敗受到3d6（平均10）強酸傷害並被吞噬；被吞噬期間窒息、束縛、不能施展有聲語成分的法術，且在方塊每回合開始時再受到3d6（平均10）強酸傷害，隨方塊移動。可用動作進行力量（運動）檢定 DC12，成功逃至最近未被佔據的空間。豁免成功傷害減半並移至方塊5呎內未被佔據的空間；若沒有空間，視為豁免失敗。"
+        "吞噬：凝膠方塊可移動至其速度上限，不觸發藉機攻擊；有容納空間時可穿過大型或更小生物的空間。此次移動中首次被方塊進入空間的每名生物進行敏捷豁免 DC12。失敗受到3d6（平均10）酸蝕傷害並被吞噬；被吞噬期間窒息、束縛、不能施展有聲語成分的法術，且在方塊每回合開始時再受到3d6（平均10）酸蝕傷害，隨方塊移動。可用動作進行力量（運動）檢定 DC12，成功逃至最近未被佔據的空間。豁免成功傷害減半並移至方塊5呎內未被佔據的空間；若沒有空間，視為豁免失敗。"
     ),
     ("Gray Ooze", "trait", "Amorphous"):(
         "a803261fc4b920878db632847e043278a98eaab543daf612f9f2107fd0fe9594",
@@ -258,7 +258,7 @@ NOTES = {
     ),
     ("Gray Ooze", "action", "Pseudopod"):(
         "f7a373f3c5fc5a6eef2cd9ccacce70d1abd726b15d189561d306aa77119cf56a",
-        "偽足：近戰攻擊+3，觸及5呎；命中造成2d8+1（平均10）強酸傷害。目標穿戴的非魔法護甲AC降低1，降至10即摧毀；尚未摧毀的護甲可用修補術（Mending）消除減值。"
+        "偽足：近戰攻擊+3，觸及5呎；命中造成2d8+1（平均10）酸蝕傷害。目標穿戴的非魔法護甲AC降低1，降至10即摧毀；尚未摧毀的護甲可用修補術（Mending）消除減值。"
     ),
     ("Mimic", "trait", "Adhesive (Object Form Only)"):(
         "782be6486039ae01c1d7db2d6e9ac4a42186a9fe900edaa6dc0c8029de431fa5",
@@ -266,11 +266,11 @@ NOTES = {
     ),
     ("Mimic", "action", "Bite"):(
         "4725bf78cdfb6a6641c8d04601c7191aa1080548a211be59949bc266d323bc71",
-        "啃咬：近戰攻擊+5，觸及5呎；命中造成1d8+3（平均7）穿刺傷害及1d8（平均4）強酸傷害。若目標被此擬身怪擒抱，該次攻擊具有優勢，且穿刺傷害改為2d8+3（平均12）。"
+        "啃咬：近戰攻擊+5，觸及5呎；命中造成1d8+3（平均7）穿刺傷害及1d8（平均4）酸蝕傷害。若目標被此擬身怪擒抱，該次攻擊具有優勢，且穿刺傷害改為2d8+3（平均12）。"
     ),
     ("Mimic", "action", "Pseudopod"):(
         "53fa711fed78137cd4e3d12665fca7d05bcbb9bac4504a4bc70796343efcd635",
-        "偽足：近戰攻擊+5，觸及5呎；命中造成1d8+3（平均7）鈍擊傷害及1d8（平均4）強酸傷害。大型或更小的目標陷入擒抱，逃脫 DC13；逃脫此擒抱的屬性檢定具有劣勢。"
+        "偽足：近戰攻擊+5，觸及5呎；命中造成1d8+3（平均7）鈍擊傷害及1d8（平均4）酸蝕傷害。大型或更小的目標陷入擒抱，逃脫 DC13；逃脫此擒抱的屬性檢定具有劣勢。"
     ),
     ("Mimic", "bonus", "Shape-Shift"):(
         "fcbd9e03edd32ff4189588997b8719d227d0822c312140fc6e632246781750d0",
@@ -286,11 +286,143 @@ NOTES = {
     ),
     ("Ochre Jelly", "action", "Pseudopod"):(
         "2d6cfff3ad2eaab6c2fa19d1cad4bda5e27a3e1f65bdc7d0f99565521cb5130e",
-        "偽足：近戰攻擊+4，觸及5呎；命中造成3d6+2（平均12）強酸傷害。"
+        "偽足：近戰攻擊+4，觸及5呎；命中造成3d6+2（平均12）酸蝕傷害。"
     ),
     ("Ochre Jelly", "reaction", "Split"):(
         "2544f20b165cd7f8a1ae6cab3f2ce04bb5abb0ff05172806ff068a101d9aab15",
         "分裂：赭果凍為大型或中型且生命值至少10時，若剛進入重傷（Bloodied，生命值不超過上限的一半）或成為閃電／揮砍傷害的對象，可用反應分成兩隻赭果凍。每隻比原本小一個體型、沿用原先攻順序；原本剩餘生命值平分給兩隻，分別向下取整。"
+    ),
+    ("Black Bear", "action", "Multiattack"):(
+        "27b18ee3379722911ec2271311d7ba39047651529e62f919cc11f13be7a2fad5",
+        "多重攻擊：進行兩次撕裂攻擊。"
+    ),
+    ("Black Bear", "action", "Rend"):(
+        "31b3f0be244946dc51213246f129bd155ff8ef3c1e576065a04ecc21abef7abd",
+        "撕裂：近戰攻擊+4，觸及5呎；命中造成1d6+2（平均5）揮砍傷害。"
+    ),
+    ("Brown Bear", "action", "Multiattack"):(
+        "86d79ab2710cd191a1c00a15a1ef0256259887bf80c4d178a1f5f2b062e152b3",
+        "多重攻擊：進行一次啃咬和一次爪擊。"
+    ),
+    ("Brown Bear", "action", "Bite"):(
+        "119152636a6492de63de7b3da1b2110ac76a7c140b655693cde28ab4d3530507",
+        "啃咬：近戰攻擊+5，觸及5呎；命中造成1d8+3（平均7）穿刺傷害。"
+    ),
+    ("Brown Bear", "action", "Claw"):(
+        "a338d7e2cae5f1cfea97dd69553d72764d4c440aadc07e459ed1c2f86977d1c6",
+        "爪擊：近戰攻擊+5，觸及5呎；命中造成1d4+3（平均5）揮砍傷害。若目標為大型或更小的生物，直接陷入倒地，不需再進行豁免。"
+    ),
+    ("Constrictor Snake", "action", "Bite"):(
+        "20d8b175770f13ba8f40f69e1571f6cfb69afc303a73cdc48ccc80f47f28de82",
+        "啃咬：近戰攻擊+4，觸及5呎；命中造成1d8+2（平均6）穿刺傷害。"
+    ),
+    ("Constrictor Snake", "action", "Constrict"):(
+        "4615905be0dd4a4b654523011b9067dbe06dd251efbd14e31bd298a445973bd2",
+        "纏繞：選擇5呎內可見的一名中型或更小生物，目標進行力量豁免 DC12。失敗受到3d4（平均7）鈍擊傷害並陷入擒抱（逃脫 DC12）。"
+    ),
+    ("Dire Wolf", "trait", "Pack Tactics"):(
+        "893e09b8b985a598191cb36d9f3999b0a2bf3d47624228f19b397518865148e7",
+        "集群戰術：若至少一名恐狼的盟友位於目標5呎內，而且該盟友未陷入失能，恐狼對該目標的攻擊檢定具有優勢。"
+    ),
+    ("Dire Wolf", "action", "Bite"):(
+        "c97fe0c47147f7758ac04b32747a7ac245bfafecde8e35382fe7e3b3a61a7ca1",
+        "啃咬：近戰攻擊+5，觸及5呎；命中造成1d10+3（平均8）穿刺傷害。若目標為大型或更小的生物，直接陷入倒地，不需再進行豁免。"
+    ),
+    ("Giant Frog", "trait", "Amphibious"):(
+        "693d51a393d1e0b1c06a0c32b3bfaa125ae5b35be54c3b35d0d9ead530ef0468",
+        "兩棲：可以在空氣中與水中呼吸。"
+    ),
+    ("Giant Frog", "trait", "Standing Leap"):(
+        "4b7a0d9d3dc7648c32ff4a4825d1be219f7051e6f0b4ded8b437257dd33194f0",
+        "立定跳躍：無論有沒有助跑，跳遠最多20呎、跳高最多10呎。"
+    ),
+    ("Giant Frog", "action", "Bite"):(
+        "efbaa4cedd56d5375f65b1b60c029922f6ae00a3594398d4c7331f92949abb2b",
+        "啃咬：近戰攻擊+3，觸及5呎；命中造成1d6+2（平均5）穿刺傷害。若目標為中型或更小的生物，陷入擒抱（逃脫 DC11）。"
+    ),
+    ("Giant Frog", "action", "Swallow"):(
+        "91037229bf60180b6f0b42ae5f4cd2ad297290a772603def1dd6f9fddd11ff67",
+        "吞嚥：吞下自己已擒抱的小型或更小目標；吞下後解除擒抱，但目標陷入目盲與束縛，對蛙身外的攻擊及效果具有全掩護。吞嚥期間無法啃咬；蛙死亡時，目標解除束縛，可消耗5呎移動力離開屍體並陷入倒地。蛙下回合結束時，目標受到2d4（平均5）酸蝕傷害；若未因此死亡，巨蛙將其吐出並使其倒地。"
+    ),
+    ("Giant Octopus", "trait", "Water Breathing"):(
+        "7d3bda3de97ec1fe37b61ebf3178167dcf4e381ae6b77558d9997cc731bf2a9f",
+        "水中呼吸：只能在水中呼吸；離開水時可以閉氣1小時。"
+    ),
+    ("Giant Octopus", "action", "Tentacles"):(
+        "97596cae3544db9ffa3a198a216d4f7d6422e90d6dfdfb447220646b21dc7aa7",
+        "觸手：近戰攻擊+5，觸及10呎；命中造成2d6+3（平均10）鈍擊傷害。中型或更小的目標被八支觸手共同擒抱（逃脫 DC13），擒抱期間亦被束縛。"
+    ),
+    ("Giant Octopus", "reaction", "Ink Cloud (1/Day)"):(
+        "7325242a1869e585a026c706347be3c966491de33929eb8b5780bd67345da28a",
+        "墨汁雲（每日1次）：在水下受到傷害時可用反應，噴出墨汁填滿以自己為中心、每邊長10呎的立方體，再移動不超過自身游泳速度的距離。該區域形成重度遮蔽，持續1分鐘或直到強勁水流等效果沖散墨汁。"
+    ),
+    ("Giant Spider", "trait", "Spider Climb"):(
+        "90ec836be94f47d6770ee04fa425402b7a5cf6d50945d1840e34347d1c1188be",
+        "蛛行：可攀爬艱難表面及沿天花板移動，不需進行屬性檢定。"
+    ),
+    ("Giant Spider", "trait", "Web Walker"):(
+        "e9af54f6db4fe0babbb56f0f26398daadb8f034253c7b410f7329eeb5731e709",
+        "蛛網行者：忽略蛛網造成的移動限制，並知道接觸同一張蛛網的所有其他生物位置。"
+    ),
+    ("Giant Spider", "action", "Bite"):(
+        "c0af5c3b72255c2d9e5074c8a910bf7a450348b3e68a39d7ddb9b29b33b4acac",
+        "啃咬：近戰攻擊+5，觸及5呎；命中造成1d8+3（平均7）穿刺傷害及2d6（平均7）毒素傷害。"
+    ),
+    ("Giant Spider", "action", "Web {@recharge 5}"):(
+        "5b197323a28c9505868b062f5432c72bb1f59e478c4ef9873cc357fa0fd238bc",
+        "蛛網（重充5–6）：選擇60呎內可見的一名生物，目標進行敏捷豁免 DC13。失敗即被束縛，直到蛛網被摧毀（AC10、HP5、火焰易傷、免疫毒素及心靈傷害）。"
+    ),
+    ("Giant Toad", "trait", "Amphibious"):(
+        "a0c07d1806ae12be4a16d4843a6d144fea67b349887de9195301875ecdb5e821",
+        "兩棲：可以在空氣中與水中呼吸。"
+    ),
+    ("Giant Toad", "trait", "Standing Leap"):(
+        "64532f14747bb6a29a98339c36c0a7107842bc576a8bc16e43ca63464e2a7a5f",
+        "立定跳躍：無論有沒有助跑，跳遠最多20呎、跳高最多10呎。"
+    ),
+    ("Giant Toad", "action", "Bite"):(
+        "d2577a1d637ebbed62e8a786fdba78e61205f213e3005dd2215d81309ae38fa1",
+        "啃咬：近戰攻擊+4，觸及5呎；命中造成1d6+2（平均5）穿刺傷害及2d4（平均5）毒素傷害。若目標為中型或更小的生物，陷入擒抱（逃脫 DC12）。"
+    ),
+    ("Giant Toad", "action", "Swallow"):(
+        "6d35b6d513fb068c3a5c134ea57a5e43aab57556e24ad46c4963c0be19773574",
+        "吞嚥：吞下自己已擒抱的中型或更小目標；吞下後解除擒抱，但目標陷入目盲與束縛，對蟾蜍身外的攻擊及效果具有全掩護。蟾蜍每次自己回合結束時，目標受到3d6（平均10）酸蝕傷害。最多吞下一名目標，吞嚥期間不能啃咬。蟾蜍死亡時，目標解除束縛，可消耗5呎移動力離開屍體並陷入倒地。"
+    ),
+    ("Giant Venomous Snake", "action", "Bite"):(
+        "9f7c2e965e769090ae40166ff61efe91afba38ad188f313aaedb2b3242a7497f",
+        "啃咬：近戰攻擊+6，觸及10呎；命中造成1d4+4（平均6）穿刺傷害及1d8（平均4）毒素傷害，不需額外擲毒素豁免。"
+    ),
+    ("Lion", "trait", "Pack Tactics"):(
+        "6e7122bcf3ad5b3847b3bc4ed2ee6c4ff03ed7f12ca07f40a7c1184131cad8a3",
+        "集群戰術：若至少一名獅子的盟友位於目標5呎內，而且該盟友未陷入失能，獅子對該目標的攻擊檢定具有優勢。"
+    ),
+    ("Lion", "trait", "Running Leap"):(
+        "60f15e544a0264559938b2959fb52d3874cbfe3eb070852c778949e4aff5b2aa",
+        "助跑跳躍：助跑10呎後，跳遠最多25呎。"
+    ),
+    ("Lion", "action", "Multiattack"):(
+        "0e1baf45170534efeb40867414975e28169e9569a8cb23f57a8c8376a6c017c4",
+        "多重攻擊：通常進行兩次撕裂攻擊，也可用一次咆哮替換其中一次攻擊。"
+    ),
+    ("Lion", "action", "Rend"):(
+        "6f5ca28da6e8504862afca529039f1ee1ea211d35a97dd756d020ae75880c5c4",
+        "撕裂：近戰攻擊+5，觸及5呎；命中造成1d8+3（平均7）揮砍傷害。"
+    ),
+    ("Lion", "action", "Roar"):(
+        "a860a426741102d338b151916f2a286c17c613ea574b35d998d0b5dc30c1d145",
+        "咆哮：15呎內選定一名生物，目標進行感知豁免 DC11；失敗陷入恐懼（Frightened），直到獅子下回合開始。"
+    ),
+    ("Panther", "action", "Rend"):(
+        "95918267d820b9008c0e888c1ac77d6fe5a5f46084ad674a83af3c9708e3a863",
+        "撕裂：近戰攻擊+5，觸及5呎；命中造成1d6+3（平均6）揮砍傷害。"
+    ),
+    ("Panther", "bonus", "Nimble Escape"):(
+        "042a54db32d1aa09812dadbf64eff94e687e75d264b0b254b5db18ada63f7efd",
+        "靈活退避：以附贈動作執行撤離或躲藏動作，仍須符合該動作的條件。"
+    ),
+    ("Warhorse", "action", "Hooves"):(
+        "c4d22a0a20e24b34a65c0930c73e36b597f6347d51c64b78ed7a465fcaad6254",
+        "馬蹄：近戰攻擊+6，觸及5呎；命中造成2d4+4（平均9）鈍擊傷害。若目標為大型或更小的生物，且戰馬命中前剛朝目標直線移動至少20呎，額外造成2d4（平均5）鈍擊傷害，並使目標陷入倒地。"
     ),
 }
 PREFIX = "繁中速查（SRD 5.2.1）｜"
@@ -310,8 +442,12 @@ def project_monsters(data):
             # For spellcasting, pin the whole record, including slots and usage counts.
             return digest({**action,field:native} if kind=="spellcasting" else native)
         note=PREFIX+summary
-        if entries and entries[-1]==note:
+        # Match the entire prior note, not a partial string. Canonical creator
+        # damage-semantic-5r.js and resistance-reference-5r.js label Acid 酸蝕.
+        legacy_note = note.replace("酸蝕傷害","強酸傷害")
+        if entries and entries[-1] in (note,legacy_note):
             assert source_digest(entries[:-1])==pin,(name,ability,"upstream prose changed")
+            entries[-1]=note
         else:
             assert source_digest(entries)==pin,(name,ability,"upstream prose changed")
             entries.append(note)
