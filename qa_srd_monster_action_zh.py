@@ -15,10 +15,13 @@ for (name,kind,ability),(_,summary) in NOTES.items():
     original_action=next(a for a in original_row[kind] if a["name"]==ability)
     field="headerEntries" if kind=="spellcasting" else "entries"
     assert action[field][-1]==PREFIX+summary
-    if original_action[field][-1]!=PREFIX+summary:
+    legacy_note=(PREFIX+summary).replace("酸蝕傷害","強酸傷害")
+    if original_action[field][-1]==legacy_note and legacy_note!=PREFIX+summary:
+        action[field][-1]=legacy_note
+    elif original_action[field][-1]!=PREFIX+summary:
         action[field].pop()
-assert len(NOTES)==70
-assert len({name for name,_,_ in NOTES})==27
+assert len(NOTES)==103
+assert len({name for name,_,_ in NOTES})==39
 assert restored==original
 assert len(original["monster"])==503
 # Same-named 2014 entries present in fixtures would be untouched.
@@ -40,4 +43,9 @@ next(x for x in fanatic["spellcasting"] if x["name"]=="Spellcasting")["daily"]["
 try: project_monsters(spell_drift)
 except AssertionError: pass
 else: raise AssertionError("Changed spell list accepted")
+legacy_zh=copy.deepcopy(candidate)
+acid=next(x for x in legacy_zh["monster"] if x["name"]=="Ankheg" and x["source"]=="XMM")
+bite=next(x for x in acid["action"] if x["name"]=="Bite")
+bite["entries"][-1]=bite["entries"][-1].replace("酸蝕傷害","強酸傷害")
+assert project_monsters(legacy_zh)==candidate
 print(f"PASS: {len(NOTES)} abilities, {len(original['monster'])} exact source identities; English rule data preserved, legacy isolation, idempotency, stale-source refusal.")
