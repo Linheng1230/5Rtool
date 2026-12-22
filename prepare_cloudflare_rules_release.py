@@ -25,6 +25,7 @@ assert "MIT License" in read("LICENSE.md")
 assert "Font Awesome Pro" in read("css/fontawesome.css")
 m=obj("release-manifest.json")
 assert all(sha((SRC/k).read_bytes())==h for k,h in m.items())
+assert not any(marker in (SRC/k).read_bytes() for k in m if k.startswith('data/') and k.endswith('.json') for marker in (b'creatorNameZhSource', b'creatorActorReferences', b'creatorSpellcastingReferences', b'creatorReferenceSource', b'creatorReferenceZh')), 'Creator monster name/body projection is private pending publication/license review'
 assert not OUT.exists(), "Use a fresh output, or inspect/rebuild the existing exact candidate"
 OUT.mkdir()
 held=Counter();overlays=Counter();data_counts=Counter()
