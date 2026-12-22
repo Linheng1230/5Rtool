@@ -71,7 +71,8 @@ write(monster_key,json.dumps(project_monsters(monster_data),ensure_ascii=False,s
 write("licenses/srd-5.2.1-monster-zh.txt",ATTRIBUTION)
 # Public upstream licenses from the already-reviewed release; original MIT
 # and Ace/polylabel/tinyqueue notices remain present.
-for p in (R/"release/licenses").glob("*.txt"):write("licenses/"+p.name,p.read_bytes())
+# Tracked notices are LF-canonical; Windows autocrlf must not change release bytes.
+for p in (R/"release/licenses").glob("*.txt"):write("licenses/"+p.name,p.read_bytes().replace(b"\r\n",b"\n"))
 # Native bundled third party libraries carry their original open-source notices;
 # retain supplemental license notices for the known upstream projects.
 for n in ("peerjs","lzma"):
