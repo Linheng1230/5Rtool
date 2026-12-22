@@ -51,6 +51,15 @@ try:
    checks['hobgoblinCaptainZh']=nav('bestiary.html#hobgoblin%20captain_xmm',"['領導光環'].every(x=>document.querySelector('#pagecontent')?.innerText.includes('繁中速查（SRD 5.2.1）｜'+x))",25)
    checks['bugbearWarriorZh']=nav('bestiary.html#bugbear%20warrior_xmm',"['挾持', '抓捕', '輕錘'].every(x=>document.querySelector('#pagecontent')?.innerText.includes('繁中速查（SRD 5.2.1）｜'+x))",25)
    checks['zombieZh']=nav('bestiary.html#zombie_xmm',"['不死堅韌'].every(x=>document.querySelector('#pagecontent')?.innerText.includes('繁中速查（SRD 5.2.1）｜'+x))",25)
+   checks['BanditZh']=nav('bestiary.html#bandit_xmm','["彎刀", "輕弩"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['Bandit CaptainZh']=nav('bestiary.html#bandit%20captain_xmm','["多重攻擊", "彎刀", "手槍", "格擋"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['CultistZh']=nav('bestiary.html#cultist_xmm','["祭儀鐮刀"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['Cultist FanaticZh']=nav('bestiary.html#cultist%20fanatic_xmm','["契約之刃", "施法", "靈體武器（每日2次）"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['GhostZh']=nav('bestiary.html#ghost_xmm','["以太視覺", "無形移動", "多重攻擊", "枯萎之觸", "恐怖面容", "附身（重充6）", "以太化"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['GhoulZh']=nav('bestiary.html#ghoul_xmm','["多重攻擊", "啃咬", "爪擊"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['SkeletonZh']=nav('bestiary.html#skeleton_xmm','["短劍", "短弓"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['SpecterZh']=nav('bestiary.html#specter_xmm','["日光敏感", "生命汲取"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['WorgZh']=nav('bestiary.html#worg_xmm','["啃咬"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
    checks["placeholder"]=ev("new Promise(ok=>{const i=new Image;i.onload=()=>ok(i.naturalWidth>0);i.onerror=()=>ok(false);i.src='img/covers/XPHB.webp'})") is True
    checks["allRuleLinks"]=ev("fetch('rule-links.json').then(r=>r.json()).then(m=>Object.keys(m.entries).length===391)") is True
    call("Page.navigate",{"url":base+"rules-link.html?edition=2024&kind=spell&id=fire-bolt"})
