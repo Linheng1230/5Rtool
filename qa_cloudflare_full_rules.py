@@ -44,6 +44,13 @@ try:
    checks["harpyZh"]=nav("bestiary.html#harpy_xmm","document.querySelector('#pagecontent')?.innerText.includes('繁中速查（SRD 5.2.1）｜誘惑之歌')",25)
    checks["rustMonsterZh"]=nav("bestiary.html#rust%20monster_xmm","['觸鬚','摧毀金屬','反射觸鬚'].every(x=>document.querySelector('#pagecontent')?.innerText.includes('繁中速查（SRD 5.2.1）｜'+x))",25)
    checks["mummyZh"]=nav("bestiary.html#mummy_xmm","document.querySelector('#pagecontent')?.innerText.includes('繁中速查（SRD 5.2.1）｜腐朽之拳')",25)
+   checks['wolfZh']=nav('bestiary.html#wolf_xmm',"['集群戰術', '啃咬'].every(x=>document.querySelector('#pagecontent')?.innerText.includes('繁中速查（SRD 5.2.1）｜'+x))",25)
+   checks['goblinWarriorZh']=nav('bestiary.html#goblin%20warrior_xmm',"['彎刀', '短弓', '靈活退避'].every(x=>document.querySelector('#pagecontent')?.innerText.includes('繁中速查（SRD 5.2.1）｜'+x))",25)
+   checks['goblinBossZh']=nav('bestiary.html#goblin%20boss_xmm',"['多重攻擊', '轉移攻擊'].every(x=>document.querySelector('#pagecontent')?.innerText.includes('繁中速查（SRD 5.2.1）｜'+x))",25)
+   checks['hobgoblinWarriorZh']=nav('bestiary.html#hobgoblin%20warrior_xmm',"['集群戰術', '長劍', '長弓'].every(x=>document.querySelector('#pagecontent')?.innerText.includes('繁中速查（SRD 5.2.1）｜'+x))",25)
+   checks['hobgoblinCaptainZh']=nav('bestiary.html#hobgoblin%20captain_xmm',"['領導光環'].every(x=>document.querySelector('#pagecontent')?.innerText.includes('繁中速查（SRD 5.2.1）｜'+x))",25)
+   checks['bugbearWarriorZh']=nav('bestiary.html#bugbear%20warrior_xmm',"['挾持', '抓捕', '輕錘'].every(x=>document.querySelector('#pagecontent')?.innerText.includes('繁中速查（SRD 5.2.1）｜'+x))",25)
+   checks['zombieZh']=nav('bestiary.html#zombie_xmm',"['不死堅韌'].every(x=>document.querySelector('#pagecontent')?.innerText.includes('繁中速查（SRD 5.2.1）｜'+x))",25)
    checks["placeholder"]=ev("new Promise(ok=>{const i=new Image;i.onload=()=>ok(i.naturalWidth>0);i.onerror=()=>ok(false);i.src='img/covers/XPHB.webp'})") is True
    checks["allRuleLinks"]=ev("fetch('rule-links.json').then(r=>r.json()).then(m=>Object.keys(m.entries).length===391)") is True
    call("Page.navigate",{"url":base+"rules-link.html?edition=2024&kind=spell&id=fire-bolt"})

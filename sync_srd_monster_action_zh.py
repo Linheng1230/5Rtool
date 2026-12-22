@@ -3,7 +3,7 @@
 Derived from System Reference Document 5.2.1 by Wizards of the Coast LLC, CC BY 4.0,
 https://www.dndbeyond.com/srd
 https://creativecommons.org/licenses/by/4.0/
-Source pages 297, 309, 320–321:
+Source pages 272, 290, 297, 299, 309, 320–321, 343, 364:
 https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf
 Chinese summaries are original adaptations; original action name, English entries,
 roll tags, numeric fields and source identities are retained.
@@ -31,6 +31,66 @@ NOTES = {
     ("Rust Monster","reaction","Reflexive Antennae"):(
         "75dbdf9b11207310f3416fae0b9318687a71977c24140b00def9a8524d9a797d",
         "反射觸鬚：當攻擊檢定命中鏽蝕怪時，牠可用此反應再使用一次觸鬚能力；仍依觸鬚能力的目標與敏捷豁免限制處理。"
+    ),
+    ("Wolf", "trait", "Pack Tactics"):(
+        "8c59c3ca8859a20b8fbabda9c7cbaec5cadcaee251852ecca59789aaf0bc986a",
+        "集群戰術：若至少一名狼的盟友位於目標5呎內，而且該盟友未陷入失能，狼對這名目標的攻擊檢定具有優勢。"
+    ),
+    ("Wolf", "action", "Bite"):(
+        "f79356d19b8b99fda5fd3e8bcc3828358e6d06a51c5acb617e03c1694abc7511",
+        "啃咬：近戰攻擊+4，觸及5呎；命中造成1d6+2（平均5）穿刺傷害。若目標為中型或更小的生物，直接陷入倒地，不需再進行豁免。"
+    ),
+    ("Goblin Warrior", "action", "Scimitar"):(
+        "0e1f2482e91f21dd05d309b2a51e21fec17286cdfa4a0e6e2e015eba4dfaf689",
+        "彎刀：近戰攻擊+4，觸及5呎；命中造成1d6+2（平均5）揮砍傷害。若本次攻擊檢定具有優勢，額外造成1d4（平均2）揮砍傷害。"
+    ),
+    ("Goblin Warrior", "action", "Shortbow"):(
+        "ba4946807203e7cf8314bdca60d7a8ad88cc9d6ae7c16ae0d91a86a3ad7e6512",
+        "短弓：遠程攻擊+4，射程80/320呎；命中造成1d6+2（平均5）穿刺傷害。若本次攻擊檢定具有優勢，額外造成1d4（平均2）穿刺傷害。"
+    ),
+    ("Goblin Warrior", "bonus", "Nimble Escape"):(
+        "00bf2d03e41de493096f704803e1508d002630fab507b5479f849229ff94945c",
+        "靈活退避：以附贈動作執行撤離或躲藏動作，仍須符合該動作的條件。"
+    ),
+    ("Goblin Boss", "action", "Multiattack"):(
+        "02cf8f9b8251e7ca3a1cdc9e1783b13d35345e01f68f32573ae6ae618dfe640f",
+        "多重攻擊：一個動作共攻擊兩次，彎刀與短弓可任意搭配；總計兩次，不是每種武器各兩次。"
+    ),
+    ("Goblin Boss", "reaction", "Redirect Attack"):(
+        "6729991c55d19c741835c6d185e86c7eebbb98ae0d69939488fbf9661163fac5",
+        "轉移攻擊：當可見生物對地精頭目進行攻擊檢定時，牠可選擇自身5呎內一名小型或中型盟友。雙方互換位置，該盟友改為本次攻擊目標。"
+    ),
+    ("Hobgoblin Warrior", "trait", "Pack Tactics"):(
+        "882a6aee3f8c8b7cd8ab751fc67f7c10924b1dd6465e050620ede077eb879d3d",
+        "集群戰術：若至少一名大地精的盟友位於目標5呎內，而且該盟友未陷入失能，大地精對該目標的攻擊檢定具有優勢。"
+    ),
+    ("Hobgoblin Warrior", "action", "Longsword"):(
+        "9d29a7646a392365b033051f812b2a766deb4a3de0ef9ce2780277ab08f1af71",
+        "長劍：近戰攻擊+3，觸及5呎；命中造成2d10+1（平均12）揮砍傷害。使用此怪物卡的傷害骰，而非玩家長劍的基本傷害骰。"
+    ),
+    ("Hobgoblin Warrior", "action", "Longbow"):(
+        "60a27ff922e270ac1488def9112be0471d699d37535cb7158d9b87c7bd20dbb9",
+        "長弓：遠程攻擊+3，射程150/600呎；命中造成1d8+1（平均5）穿刺傷害及3d4（平均7）毒素傷害。"
+    ),
+    ("Hobgoblin Captain", "trait", "Aura of Authority"):(
+        "90fe53827fa9b3c3c9187400cc8e1587ea6566db201a7dbf6ed16884cd0003eb",
+        "領導光環：只要大地精長官未陷入失能，在牠周圍10呎光環範圍內，牠自己及盟友的攻擊檢定和豁免檢定均具有優勢。"
+    ),
+    ("Bugbear Warrior", "trait", "Abduct"):(
+        "9a8e85d7e29366bb2c63defd488d603c0ca071a3d94bf854eea3365c9ab9040a",
+        "挾持：移動被此熊地精擒抱的生物時，不必額外消耗移動距離。"
+    ),
+    ("Bugbear Warrior", "action", "Grab"):(
+        "9f1aed9745eae8db2b4987915daf801e424e37ede4b2faad91c71b51fca7c14d",
+        "抓捕：近戰攻擊+4，觸及10呎；命中造成2d6+2（平均9）鈍擊傷害。若目標為中型或更小的生物，直接陷入擒抱；逃脫 DC12。"
+    ),
+    ("Bugbear Warrior", "action", "Light Hammer"):(
+        "4640afc556a2380e8f42fad2ed228917613217292e49ff5d23144ff43e743d41",
+        "輕錘：近戰或遠程攻擊+4，觸及10呎或射程20/60呎；命中造成3d4+2（平均9）鈍擊傷害。若目標正被此熊地精擒抱，該次攻擊檢定具有優勢。"
+    ),
+    ("Zombie", "trait", "Undead Fortitude"):(
+        "b1137188667849787b697c988a55054463ec380b495d7119dc52349492db49a1",
+        "不死堅韌：因傷害降至0生命值時，若不是光耀傷害或重擊，進行體質豁免（DC＝5＋本次所受傷害）；成功時生命值改為1。光耀傷害或重擊則不能觸發此能力。"
     ),
 }
 PREFIX = "繁中速查（SRD 5.2.1）｜"
