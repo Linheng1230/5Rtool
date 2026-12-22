@@ -41,6 +41,9 @@ try:
    checks["loot"]=nav("lootgen.html","Array.from(document.querySelectorAll('button')).some(b=>b.innerText==='擲骰產生戰利品')")
    checks["classes"]=nav("classes.html","document.body.innerText.includes('Fighter') && document.body.innerText.includes('Wizard')")
    checks["monster"]=nav("bestiary.html#aboleth_xmm","document.querySelector('#pagecontent')?.innerText.includes('Aboleth')")
+   checks["harpyZh"]=nav("bestiary.html#harpy_xmm","document.querySelector('#pagecontent')?.innerText.includes('繁中速查（SRD 5.2.1）｜誘惑之歌')",25)
+   checks["rustMonsterZh"]=nav("bestiary.html#rust%20monster_xmm","['觸鬚','摧毀金屬','反射觸鬚'].every(x=>document.querySelector('#pagecontent')?.innerText.includes('繁中速查（SRD 5.2.1）｜'+x))",25)
+   checks["mummyZh"]=nav("bestiary.html#mummy_xmm","document.querySelector('#pagecontent')?.innerText.includes('繁中速查（SRD 5.2.1）｜腐朽之拳')",25)
    checks["placeholder"]=ev("new Promise(ok=>{const i=new Image;i.onload=()=>ok(i.naturalWidth>0);i.onerror=()=>ok(false);i.src='img/covers/XPHB.webp'})") is True
    checks["allRuleLinks"]=ev("fetch('rule-links.json').then(r=>r.json()).then(m=>Object.keys(m.entries).length===391)") is True
    call("Page.navigate",{"url":base+"rules-link.html?edition=2024&kind=spell&id=fire-bolt"})

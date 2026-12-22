@@ -6,6 +6,7 @@ from pathlib import Path
 import hashlib,json,re,shutil,tarfile
 from collections import Counter
 from sync_creator_spell_labels import project
+from sync_srd_monster_action_zh import project_monsters, ATTRIBUTION
 R=Path(__file__).resolve().parent
 P=R/"private-data"
 SRC=P/"cloudflare-main-candidate"
@@ -63,9 +64,15 @@ link_key="rule-links.json"
 link_data=json.loads((OUT/link_key).read_text(encoding="utf-8-sig"))
 for k,v in zip((spell_key,index_key,link_key),project(spell_data,search_data,link_data)):
  write(k,json.dumps(v,ensure_ascii=False,separators=(",",":")))
+# Native SRD-only bilingual notes; do not replace original action rules or import private bodies.
+monster_key="data/bestiary/bestiary-xmm.json"
+monster_data=json.loads((OUT/monster_key).read_text(encoding="utf-8-sig"))
+write(monster_key,json.dumps(project_monsters(monster_data),ensure_ascii=False,separators=(",",":")))
+write("licenses/srd-5.2.1-monster-zh.txt",ATTRIBUTION)
 # Public upstream licenses from the already-reviewed release; original MIT
 # and Ace/polylabel/tinyqueue notices remain present.
-for p in (R/"release/licenses").glob("*.txt"):write("licenses/"+p.name,p.read_bytes())
+# Tracked notices are LF-canonical; Windows autocrlf must not change release bytes.
+for p in (R/"release/licenses").glob("*.txt"):write("licenses/"+p.name,p.read_bytes().replace(b"\r\n",b"\n"))
 # Native bundled third party libraries carry their original open-source notices;
 # retain supplemental license notices for the known upstream projects.
 for n in ("peerjs","lzma"):
