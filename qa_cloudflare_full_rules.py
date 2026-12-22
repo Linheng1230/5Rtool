@@ -60,6 +60,14 @@ try:
    checks['SkeletonZh']=nav('bestiary.html#skeleton_xmm','["短劍", "短弓"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
    checks['SpecterZh']=nav('bestiary.html#specter_xmm','["日光敏感", "生命汲取"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
    checks['WorgZh']=nav('bestiary.html#worg_xmm','["啃咬"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['Animated ArmorZh']=nav('bestiary.html#animated%20armor_xmm','["多重攻擊", "猛擊"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['AnkhegZh']=nav('bestiary.html#ankheg_xmm','["掘隧道", "啃咬", "酸液噴射（重充6）"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['Azer SentinelZh']=nav('bestiary.html#azer%20sentinel_xmm','["火焰光環", "照明", "燃燒之錘"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['DarkmantleZh']=nav('bestiary.html#darkmantle_xmm','["壓碎", "黑暗光環（每日1次）"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['Gelatinous CubeZh']=nav('bestiary.html#gelatinous%20cube_xmm','["凝膠方塊", "透明", "偽足", "吞噬"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['Gray OozeZh']=nav('bestiary.html#gray%20ooze_xmm','["無定形", "腐蝕形態", "偽足"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['MimicZh']=nav('bestiary.html#mimic_xmm','["黏著（僅物品形態）", "啃咬", "偽足", "變形"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['Ochre JellyZh']=nav('bestiary.html#ochre%20jelly_xmm','["無定形", "蛛行", "偽足", "分裂"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
    checks["placeholder"]=ev("new Promise(ok=>{const i=new Image;i.onload=()=>ok(i.naturalWidth>0);i.onerror=()=>ok(false);i.src='img/covers/XPHB.webp'})") is True
    checks["allRuleLinks"]=ev("fetch('rule-links.json').then(r=>r.json()).then(m=>Object.keys(m.entries).length===391)") is True
    call("Page.navigate",{"url":base+"rules-link.html?edition=2024&kind=spell&id=fire-bolt"})

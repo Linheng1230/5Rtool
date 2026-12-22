@@ -3,7 +3,7 @@
 Derived from System Reference Document 5.2.1 by Wizards of the Coast LLC, CC BY 4.0,
 https://www.dndbeyond.com/srd
 https://creativecommons.org/licenses/by/4.0/
-Source pages 261–262, 272, 278, 287–288, 290, 297, 299, 309, 320–321, 326–327, 342–343, 364:
+Source pages 259, 261–262, 272, 278–279, 287–288, 290, 293, 297, 299, 309, 312, 320–321, 326–327, 342–343, 364:
 https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf
 Chinese summaries are original adaptations; original action name, English entries,
 roll tags, numeric fields and source identities are retained.
@@ -191,6 +191,106 @@ NOTES = {
     ("Worg", "action", "Bite"):(
         "988fc2d796da4e55d9f1bf59468ab417ef6e86606a87891cadf5f74e370d8832",
         "啃咬：近戰攻擊+5，觸及5呎；命中造成1d8+3（平均7）穿刺傷害。直到座狼下回合開始前，下一次對該目標的攻擊檢定具有優勢。只影響下一次攻擊，不是整輪所有攻擊。"
+    ),
+    ("Animated Armor", "action", "Multiattack"):(
+        "226709a29d220ffad75db3887233c561ec484be28e5b726df0f41a6bce10d282",
+        "多重攻擊：進行兩次猛擊攻擊。"
+    ),
+    ("Animated Armor", "action", "Slam"):(
+        "f0d7539856b762b005dee6be860c6c77724d70af421b95c39b4efca609511fa8",
+        "猛擊：近戰攻擊+4，觸及5呎；命中造成1d6+2（平均5）鈍擊傷害。"
+    ),
+    ("Ankheg", "trait", "Tunneler"):(
+        "2e0747aac2f0af9e00e3c8ad456272085b42cfdd43133b75ad74e081f5e94a76",
+        "掘隧道：可用一半掘穴速度穿過堅硬岩石，並在身後留下直徑10呎的隧道。"
+    ),
+    ("Ankheg", "action", "Bite"):(
+        "9b278cca46a07d4c375ac0b9835154669c92ea2cc0018efc1cc4fa0bcaf1c3bb",
+        "啃咬：近戰攻擊+5，觸及5呎；命中造成2d6+3（平均10）揮砍傷害及1d6（平均3）強酸傷害。若目標為大型或更小的生物，直接陷入擒抱（逃脫 DC13）。若目標已被這隻掘地蟲擒抱，該次攻擊檢定具有優勢。"
+    ),
+    ("Ankheg", "action", "Acid Spray {@recharge}"):(
+        "0f2cf324be3288bfcee960e2be3141824385c3b73f620a9b6bc9fd9d7c60b07d",
+        "酸液噴射（重充6）：30呎長、5呎寬的直線範圍內每名生物進行敏捷豁免 DC12；失敗受到4d6（平均14）強酸傷害，成功傷害減半。"
+    ),
+    ("Azer Sentinel", "trait", "Fire Aura"):(
+        "b37dd9a9d86e2a5ed0fc1f053b5223206ede722f1fd0d565e33a479e7d9bdc3b",
+        "火焰光環：火矮人哨兵每次自己回合結束時，若未陷入失能，其周圍5呎光環範圍內由牠選定的每名生物受到1d10（平均5）火焰傷害。不需豁免。"
+    ),
+    ("Azer Sentinel", "trait", "Illumination"):(
+        "92b2e1bf7b3865e4afcc38aff6a9950459a4c610866fb089cf249464a69485bc",
+        "照明：散發半徑10呎的明亮光照，向外再延伸10呎的微光光照。"
+    ),
+    ("Azer Sentinel", "action", "Burning Hammer"):(
+        "6d99b3d9f9277c9aee5abdd342cfc2e4b97f9a11bad84b4fd2fd8701235b4e36",
+        "燃燒之錘：近戰攻擊+5，觸及5呎；命中造成1d10+3（平均8）鈍擊傷害及1d6（平均3）火焰傷害。"
+    ),
+    ("Darkmantle", "action", "Crush"):(
+        "4db61b2b86e038dc459335b36a72befc89f1ef2049f6f76849f40a6d60708b53",
+        "壓碎：近戰攻擊+5，觸及5呎；命中造成1d6+3（平均6）鈍擊傷害並附著目標。若目標為中型或更小的生物，且本次攻擊具有優勢，暗幕魔獸會罩住目標，使其附著期間陷入目盲及窒息。附著期間牠只能攻擊該目標，且具有攻擊優勢；速度降至0且不受速度加值影響，跟隨目標移動。被附著者可用動作做力量（運動）檢定 DC13，成功卸下；暗幕魔獸也可在自己回合消耗5呎移動力主動脫離。"
+    ),
+    ("Darkmantle", "action", "Darkness Aura (1/Day)"):(
+        "2e6a6ede442e32cfb06070ad75d79c4041b5b2b4567d20249abea903826bc001",
+        "黑暗光環（每日1次）：暗幕魔獸周圍15呎光環範圍內形成魔法黑暗，需維持專注，最多10分鐘。黑暗視覺無法穿透，任何光源都無法照亮其中。"
+    ),
+    ("Gelatinous Cube", "trait", "Ooze Cube"):(
+        "502c1abef8bcad93a329935a877be3c3acf18137690cf92e7d47f0fffa87bc35",
+        "凝膠方塊：透明且充滿自身空間。其他生物可進入，但會觸發吞噬並以劣勢進行豁免。方塊可容納1名大型或最多4名中型／小型生物；其中生物具有全掩護。方塊5呎內的生物可用動作進行力量（運動）檢定 DC12，成功拉出一名生物或一件物品，拉出者受到3d6（平均10）強酸傷害。"
+    ),
+    ("Gelatinous Cube", "trait", "Transparent"):(
+        "9c154c7cdd999e390892cd74f0642778c252a47710e57e8c6a53cff08472e5fa",
+        "透明：若尚未目睹凝膠方塊移動或採取行動，即使它就在視線內，也必須成功通過感知（察覺）檢定 DC15 才能發現它。"
+    ),
+    ("Gelatinous Cube", "action", "Pseudopod"):(
+        "2d6cfff3ad2eaab6c2fa19d1cad4bda5e27a3e1f65bdc7d0f99565521cb5130e",
+        "偽足：近戰攻擊+4，觸及5呎；命中造成3d6+2（平均12）強酸傷害。"
+    ),
+    ("Gelatinous Cube", "action", "Engulf"):(
+        "ca3c61e94fc2dfdcdcbc756335fb0f314bf580db0d5172baef1028832436ece5",
+        "吞噬：凝膠方塊可移動至其速度上限，不觸發藉機攻擊；有容納空間時可穿過大型或更小生物的空間。此次移動中首次被方塊進入空間的每名生物進行敏捷豁免 DC12。失敗受到3d6（平均10）強酸傷害並被吞噬；被吞噬期間窒息、束縛、不能施展有聲語成分的法術，且在方塊每回合開始時再受到3d6（平均10）強酸傷害，隨方塊移動。可用動作進行力量（運動）檢定 DC12，成功逃至最近未被佔據的空間。豁免成功傷害減半並移至方塊5呎內未被佔據的空間；若沒有空間，視為豁免失敗。"
+    ),
+    ("Gray Ooze", "trait", "Amorphous"):(
+        "a803261fc4b920878db632847e043278a98eaab543daf612f9f2107fd0fe9594",
+        "無定形：可穿過狹至1吋的空間，不必額外消耗移動距離。"
+    ),
+    ("Gray Ooze", "trait", "Corrosive Form"):(
+        "2aabdaa6a205e68e6029dda6c76991e742a8736945fcfd330c8dda997e35d3b6",
+        "腐蝕形態：非魔法彈藥命中並造成傷害後即被摧毀；非魔法武器在造成傷害且接觸灰泥怪後，攻擊檢定累計−1（不是傷害減值），達−5即摧毀。尚未摧毀的武器可用修補術（Mending）消除減值。此外，牠可在1輪內腐蝕穿過2吋厚的非魔法金屬或木材。"
+    ),
+    ("Gray Ooze", "action", "Pseudopod"):(
+        "f7a373f3c5fc5a6eef2cd9ccacce70d1abd726b15d189561d306aa77119cf56a",
+        "偽足：近戰攻擊+3，觸及5呎；命中造成2d8+1（平均10）強酸傷害。目標穿戴的非魔法護甲AC降低1，降至10即摧毀；尚未摧毀的護甲可用修補術（Mending）消除減值。"
+    ),
+    ("Mimic", "trait", "Adhesive (Object Form Only)"):(
+        "782be6486039ae01c1d7db2d6e9ac4a42186a9fe900edaa6dc0c8029de431fa5",
+        "黏著（僅物品形態）：接觸擬身怪的任何東西都會被黏住，其中超大型（Huge）或更小的生物陷入擒抱，逃脫 DC13；逃脫此擒抱的屬性檢定具有劣勢。"
+    ),
+    ("Mimic", "action", "Bite"):(
+        "4725bf78cdfb6a6641c8d04601c7191aa1080548a211be59949bc266d323bc71",
+        "啃咬：近戰攻擊+5，觸及5呎；命中造成1d8+3（平均7）穿刺傷害及1d8（平均4）強酸傷害。若目標被此擬身怪擒抱，該次攻擊具有優勢，且穿刺傷害改為2d8+3（平均12）。"
+    ),
+    ("Mimic", "action", "Pseudopod"):(
+        "53fa711fed78137cd4e3d12665fca7d05bcbb9bac4504a4bc70796343efcd635",
+        "偽足：近戰攻擊+5，觸及5呎；命中造成1d8+3（平均7）鈍擊傷害及1d8（平均4）強酸傷害。大型或更小的目標陷入擒抱，逃脫 DC13；逃脫此擒抱的屬性檢定具有劣勢。"
+    ),
+    ("Mimic", "bonus", "Shape-Shift"):(
+        "fcbd9e03edd32ff4189588997b8719d227d0822c312140fc6e632246781750d0",
+        "變形：以附贈動作變成中型或小型物件的外觀，或恢復原本的團塊形態；數據不變，穿戴及攜帶的裝備也不變形。"
+    ),
+    ("Ochre Jelly", "trait", "Amorphous"):(
+        "19e3694a557bdfdc7ecb0a7e85d9f933a32153729ed5d3da86039d23c40a476c",
+        "無定形：可穿過狹至1吋的空間，不必額外消耗移動距離。"
+    ),
+    ("Ochre Jelly", "trait", "Spider Climb"):(
+        "93aef4fd409f6c4fd1dffb61f5bd36c16e07b2775b29e0115f028d438724b5e5",
+        "蛛行：可以攀爬艱難表面及倒掛在天花板上，不需進行屬性檢定。"
+    ),
+    ("Ochre Jelly", "action", "Pseudopod"):(
+        "2d6cfff3ad2eaab6c2fa19d1cad4bda5e27a3e1f65bdc7d0f99565521cb5130e",
+        "偽足：近戰攻擊+4，觸及5呎；命中造成3d6+2（平均12）強酸傷害。"
+    ),
+    ("Ochre Jelly", "reaction", "Split"):(
+        "2544f20b165cd7f8a1ae6cab3f2ce04bb5abb0ff05172806ff068a101d9aab15",
+        "分裂：赭果凍為大型或中型且生命值至少10時，若剛進入重傷（Bloodied，生命值不超過上限的一半）或成為閃電／揮砍傷害的對象，可用反應分成兩隻赭果凍。每隻比原本小一個體型、沿用原先攻順序；原本剩餘生命值平分給兩隻，分別向下取整。"
     ),
 }
 PREFIX = "繁中速查（SRD 5.2.1）｜"
