@@ -3,7 +3,7 @@
 Derived from System Reference Document 5.2.1 by Wizards of the Coast LLC, CC BY 4.0,
 https://www.dndbeyond.com/srd
 https://creativecommons.org/licenses/by/4.0/
-Additional source pages 263, 271, 281, 289–290, 296, 302, 307, 312, 322, 329. Source pages 259, 261–262, 272, 278–279, 287–288, 290, 293, 297, 299, 309, 312, 320–321, 326–327, 342–343, 345–347, 351–352, 354, 357–358, 364:
+Additional source pages 286–287, 295, 301, 307–308, 317, 343. Additional source pages 263, 271, 281, 289–290, 296, 302, 307, 312, 322, 329. Source pages 259, 261–262, 272, 278–279, 287–288, 290, 293, 297, 299, 309, 312, 320–321, 326–327, 342–343, 345–347, 351–352, 354, 357–358, 364:
 https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf
 Chinese summaries are original adaptations; original action name, English entries,
 roll tags, numeric fields and source identities are retained.
@@ -555,6 +555,142 @@ NOTES = {
     ("Magma Mephit", "action", "Fire Breath {@recharge}"):(
         "3a7ae0fa94d2717f29397b3c5fa4f0383de46b1a64f1d9cbfe8a44c92896016f",
         "火焰吐息（重充6）：15呎錐形範圍內每名生物進行敏捷豁免 DC11，失敗受到2d6（平均7）火焰傷害，成功傷害減半。"
+    ),
+    ("Ghast", "trait", "Stench"):(
+        "c6befa885fa47c8e56a907168b11a54aae31d5dbd854d264b06cfd720e68ea08",
+        "惡臭：任何在妖鬼周圍5呎光環內開始自己回合的生物進行體質豁免 DC10；失敗陷入中毒直到自己下回合開始，成功後24小時內免疫這隻妖鬼的惡臭。"
+    ),
+    ("Ghast", "action", "Bite"):(
+        "bd8b2af1dc66f748c23ad1d47aa9214dd070ba2d5b9109993089ec8ec1dfd4eb",
+        "啃咬：近戰攻擊+5，觸及5呎；命中造成1d8+3（平均7）穿刺傷害及2d8（平均9）暗蝕傷害。"
+    ),
+    ("Ghast", "action", "Claw"):(
+        "6608f58c6c7a8080a9058fbe6272accab1c21d4aa56b9a9e85088497ed8d2502",
+        "爪擊：近戰攻擊+5，觸及5呎；命中造成2d6+3（平均10）揮砍傷害。若目標不是不死生物，須進行體質豁免 DC10；失敗陷入麻痺直到目標下回合結束。"
+    ),
+    ("Imp", "trait", "Magic Resistance"):(
+        "3ace98118fcc22787c84a542865205df1796f5e1d0c65a547462b82eead9220a",
+        "魔法抗性：對抗法術及其他魔法效果的豁免檢定具有優勢。"
+    ),
+    ("Imp", "action", "Sting"):(
+        "c8dece9bef07767d8265d253e353c8d1d55269b3c962df0beadbd6ba58a0fa23",
+        "螫刺：近戰攻擊+5，觸及5呎；命中造成1d6+3（平均6）穿刺傷害及2d6（平均7）毒素傷害。"
+    ),
+    ("Imp", "action", "Shape-Shift"):(
+        "6466b5ca6403dd82b11ee6502e9359d3756d8c907e411a0919d19d7f38d7ba0a",
+        "變形：變成老鼠（速度20呎）、渡鴉（速度20呎、飛行60呎）或蜘蛛（速度20呎、攀爬20呎）的外觀，或恢復原形。除各形態速度外，數據不變，穿戴與攜帶的裝備不會變形。"
+    ),
+    ("Imp", "spellcasting", "Invisibility"):(
+        "87ecbb5cad8139b93ac60f4321b3e5d9525d6639477419a8475666eb8ef7dbb3",
+        "隱形術：以魅力對自己施展隱形術（Invisibility），不需任何施法成分。"
+    ),
+    ("Quasit", "trait", "Magic Resistance"):(
+        "d7f98e3373c1ccead5729b4ac707b7d13e2ee32c077e6cf339e3694fab4da9fc",
+        "魔法抗性：對抗法術及其他魔法效果的豁免檢定具有優勢。"
+    ),
+    ("Quasit", "action", "Rend"):(
+        "dd8ccabc8fa3d3cde561431219b68106e72122ab72244b98f9b3445747cbce7d",
+        "撕裂：近戰攻擊+5，觸及5呎；命中造成1d4+3（平均5）揮砍傷害，目標陷入中毒直到夸塞魔下回合開始。"
+    ),
+    ("Quasit", "action", "Scare (1/Day)"):(
+        "ffd4b8ec8bc7b27fd85280afb72e1c0a6101a7c01cf26d80719d19f744756e8a",
+        "驚嚇（每日1次）：選定20呎內一名生物，進行感知豁免 DC10；失敗陷入恐懼（Frightened）。目標每次自己回合結束時重擲豁免，成功解除；經過1分鐘後自動成功。"
+    ),
+    ("Quasit", "action", "Shape-Shift"):(
+        "c2606471a3f70c4b66d11e3d1207895efa9833941eea3736c6aa0fb5e422d3e9",
+        "變形：變成蝙蝠（速度10呎、飛行40呎）、蜈蚣（速度40呎、攀爬40呎）或蟾蜍（速度40呎、游泳40呎）的外觀，或恢復原形。除速度外數據不變，穿戴與攜帶的裝備不會變形。"
+    ),
+    ("Quasit", "spellcasting", "Invisibility"):(
+        "1923b3e0b6a4aeb1b6158d6e90383ed34177c57d93988855358f3662a01bc126",
+        "隱形術：以魅力對自己施展隱形術（Invisibility），不需任何施法成分。"
+    ),
+    ("Ice Mephit", "trait", "Death Burst"):(
+        "55d21e895e604c903406bbfd81bb24e14ba57eebe8f799ef8144ce7cd9622acf",
+        "死亡爆裂：死亡時爆炸，周圍5呎光環範圍內每名生物進行體質豁免 DC10；失敗受到2d4（平均5）寒冷傷害，成功傷害減半。"
+    ),
+    ("Ice Mephit", "action", "Claw"):(
+        "00157f7ce8b30e2bd81ba9148c7390a86d53f7a1e919ed43b501a60f9789638f",
+        "爪擊：近戰攻擊+3，觸及5呎；命中造成1d4+1（平均3）揮砍傷害及1d4（平均2）寒冷傷害。"
+    ),
+    ("Ice Mephit", "action", "Frost Breath {@recharge}"):(
+        "e0928b0fd5c63c2e20be094e484b8a366000833519c1be02d3cab5efa913e46e",
+        "寒霜吐息（重充6）：15呎錐形範圍內每名生物進行體質豁免 DC10；失敗受到3d4（平均7）寒冷傷害，成功傷害減半。"
+    ),
+    ("Ice Mephit", "spellcasting", "Fog Cloud (1/Day)"):(
+        "c07c244b686cb0d293db597d52b150df9a254ea8d6dae5df9193d07c12b61d8b",
+        "雲霧術（每日1次）：以魅力施展雲霧術（Fog Cloud），不需任何施法成分。"
+    ),
+    ("Dust Mephit", "trait", "Death Burst"):(
+        "23248b1e7cf2021f5016986b04b0a3d3b96a521776e05c4537636b036000b5c9",
+        "死亡爆裂：死亡時爆炸，周圍5呎光環範圍內每名生物進行敏捷豁免 DC10；失敗受到2d4（平均5）鈍擊傷害，成功傷害減半。"
+    ),
+    ("Dust Mephit", "action", "Claw"):(
+        "6c081f2bce65e879ae3cea090464d37a9361aca0c8434411b7e7a44cbd8e5e10",
+        "爪擊：近戰攻擊+4，觸及5呎；命中造成1d4+2（平均4）揮砍傷害。"
+    ),
+    ("Dust Mephit", "action", "Blinding Breath {@recharge}"):(
+        "c1ab18ea4b521a0c91325e79c4d8e017f00e57398e4c7ed5c1968c77334fc36b",
+        "致盲吐息（重充6）：15呎錐形範圍內每名生物進行敏捷豁免 DC10；失敗陷入目盲直到塵魔蝠下回合結束。"
+    ),
+    ("Dust Mephit", "spellcasting", "Sleep (1/Day)"):(
+        "1e82c3590e8130dd907158ae629a8d76849f9adf994e4da3690d90246cf59542",
+        "睡眠術（每日1次）：以魅力施展睡眠術（Sleep），不需任何施法成分，法術豁免 DC10。"
+    ),
+    ("Steam Mephit", "trait", "Blurred Form"):(
+        "87150843c530c92c525329e735205a215873c59e94cf9a30259f12cf8034f256",
+        "模糊形態：對蒸汽魔蝠的攻擊檢定具有劣勢，除非牠陷入失能。"
+    ),
+    ("Steam Mephit", "trait", "Death Burst"):(
+        "0891ba491484dd1ec3926a9395f89ab0f8fe9aad40bc1898c95fb0d4445eabe9",
+        "死亡爆裂：死亡時爆炸，周圍5呎光環範圍內每名生物進行敏捷豁免 DC10；失敗受到2d4（平均5）火焰傷害，成功傷害減半。"
+    ),
+    ("Steam Mephit", "action", "Claw"):(
+        "5d5c18bd8760400c1d966ee72aa283a5f42276a22f329176947f4b0575b2859c",
+        "爪擊：近戰攻擊+2，觸及5呎；命中造成1d4（平均2）揮砍傷害及1d4（平均2）火焰傷害。"
+    ),
+    ("Steam Mephit", "action", "Steam Breath {@recharge}"):(
+        "2ba640f42c1ae7fd826d44ebfad1bb17ed8ecf0c727bd38637af9ca67d9cf780",
+        "蒸汽吐息（重充6）：15呎錐形範圍內每名生物進行體質豁免 DC10；失敗受到2d4（平均5）火焰傷害，速度降低10呎直到蒸汽魔蝠下回合結束。成功只受到一半傷害。無論成敗，身處水下不會因此獲得此火焰傷害的抗性。"
+    ),
+    ("Gargoyle", "trait", "Flyby"):(
+        "7d630e805a4a5affa5b173bc5e7c17b4de740c7bc4b32f9ac730124dfab4c8ae",
+        "飛越：飛離敵人的觸及範圍時，不會觸發藉機攻擊。"
+    ),
+    ("Gargoyle", "action", "Multiattack"):(
+        "3e3a4b839897324bafa0167c40a4968634bbfec36aa843d3ea0fb4102ed4a415",
+        "多重攻擊：進行兩次爪擊攻擊。"
+    ),
+    ("Gargoyle", "action", "Claw"):(
+        "d3708be82f8c1c949597f3c38a8e1024ddcd7718b45ffb75934d22f42a03cff2",
+        "爪擊：近戰攻擊+4，觸及5呎；命中造成2d4+2（平均7）揮砍傷害。"
+    ),
+    ("Grick", "action", "Multiattack"):(
+        "a820933fab7f9f5dc05f5b3a2bf418139fd49ccc42ebdae4d44890362498dff0",
+        "多重攻擊：進行一次喙擊和一次觸手攻擊。"
+    ),
+    ("Grick", "action", "Beak"):(
+        "5d235767c3815ee3be838db980fba7e8bee4f6d153d320238c32b6611e94773e",
+        "喙擊：近戰攻擊+4，觸及5呎；命中造成2d6+2（平均9）穿刺傷害。"
+    ),
+    ("Grick", "action", "Tentacles"):(
+        "c344d8430a1131e7dbc3af8d902c09e011b1fcdc92ce2ba807f7ce4e27055bcb",
+        "觸手：近戰攻擊+4，觸及5呎；命中造成1d10+2（平均7）揮砍傷害。若目標為中型或更小生物，被四支觸手共同擒抱（逃脫 DC12）。"
+    ),
+    ("Wraith", "trait", "Incorporeal Movement"):(
+        "05b49a9afeb0334888e61f1c23f52277fa645057e7b8a6ad0449305a31278054",
+        "無形移動：可穿過其他生物與物件，將其視為困難地形；若在物件內結束自己的回合，受到1d10（平均5）力場傷害。"
+    ),
+    ("Wraith", "trait", "Sunlight Sensitivity"):(
+        "b56de834956903205a0b1897b9d60363ac4db0af3a9941543de931c617fdf709",
+        "日光敏感：身處日光時，屬性檢定及攻擊檢定均具有劣勢。"
+    ),
+    ("Wraith", "action", "Life Drain"):(
+        "91e1fd3f498c843731492720f485a1a138c14c7325ae0bf75d070be748d1115d",
+        "生命汲取：近戰攻擊+6，觸及5呎；命中造成4d8+3（平均21）暗蝕傷害。若目標是生物，其生命值上限降低等同實際受到的傷害。"
+    ),
+    ("Wraith", "action", "Create Specter"):(
+        "263b8bae3e3b6a3d04f6f2971a8be7ef880481661c221f438efb83eedffb1ed3",
+        "創造惡靈：選擇10呎內死亡不超過1分鐘的類人生物屍體。其靈魂以惡靈（Specter）形態出現在屍體空間或最近未被佔據的空間，受邪靈控制；最多同時控制7隻惡靈。"
     ),
 }
 PREFIX = "繁中速查（SRD 5.2.1）｜"
