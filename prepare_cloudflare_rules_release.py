@@ -91,6 +91,34 @@ monster_key="data/bestiary/bestiary-xmm.json"
 monster_data=json.loads((OUT/monster_key).read_text(encoding="utf-8-sig"))
 write(monster_key,json.dumps(project_monsters(monster_data),ensure_ascii=False,separators=(",",":")))
 write("licenses/srd-5.2.1-monster-zh.txt",ATTRIBUTION)
+# Localized legendary shared-pool header in the matched native renderer.
+# Derive the exact permitted names from the already-pinned 77 legendary action notes.
+from sync_srd_monster_action_zh import NOTES
+legend_zh_names=sorted({name for name,kind,_ in NOTES if kind=="legendary"})
+assert len(legend_zh_names)==30
+assert sum(kind=="legendary" for _,kind,_ in NOTES)==77
+def legend_replace_once(text, old, new):
+ assert text.count(old)==1, "Review changed native legendary renderer anchor"
+ return text.replace(old,new,1)
+legend_renderer_key="js/render.js"
+legend_renderer_bytes=(OUT/legend_renderer_key).read_bytes()
+assert sha(legend_renderer_bytes)=="907ba46c3de8f4a224939ee6a108046b3a6aa3d11aa994157bf1593406c635af", "Review changed native shared renderer"
+legend_renderer=legend_renderer_bytes.decode("utf-8")
+legend_predicate="\tstatic isSrdLegendaryZh (mon) {\n\t\treturn mon?.source === \"XMM\" && mon.srd52 === true && __VERIFIED_SRD_NAMES__.includes(mon.name)\n\t\t\t&& mon.legendary?.some(it => it.entries?.some(e => typeof e === \"string\" && e.startsWith(\"繁中速查（SRD 5.2.1）｜\"))) === true;\n\t}\n\n".replace("__VERIFIED_SRD_NAMES__",json.dumps(legend_zh_names,ensure_ascii=False,separators=(",",":")))
+legend_anchor="\tstatic getLegendaryActionIntroEntry (mon, {isUseDisplayName = false, styleHint = null} = {}) {"
+legend_renderer=legend_replace_once(legend_renderer,legend_anchor,legend_predicate+legend_anchor)
+legend_counts="\t\tconst legendaryActions = mon.legendaryActions || 3;\n\t\tconst legendaryActionsLair = mon.legendaryActionsLair || legendaryActions;"
+legend_renderer=legend_replace_once(legend_renderer,legend_counts,legend_counts+"\n\t\tif (Renderer.monster.isSrdLegendaryZh(mon)) {\n\t\t\tconst lair = legendaryActionsLair !== legendaryActions ? `（巢穴內 ${legendaryActionsLair} 次）` : \"\";\n\t\t\treturn {entries: [`{@note 傳奇動作次數：${legendaryActions} 次${lair}。其他生物回合結束後，可消耗 1 次使用下列一項動作；自身回合開始時全部恢復。失能或無法執行動作時不可使用。}`]};\n\t\t}")
+legend_compact="\t_getCommonHtmlParts_legendaryActions ({mon, renderer, entsLegendaryAction}) {\n\t\treturn Renderer.monster.getCompactRenderedStringSection({\n\t\t\tent: {...mon, legendary: entsLegendaryAction},\n\t\t\trenderer,\n\t\t\ttitle: \"Legendary Actions\",\n\t\t\tkey: \"legendary\","
+legend_renderer=legend_replace_once(legend_renderer,legend_compact,legend_compact.replace('title: "Legendary Actions"',"title: Renderer.monster.isSrdLegendaryZh(mon) ? \"傳奇動作\" : \"Legendary Actions\"",1))
+write(legend_renderer_key,legend_renderer)
+legend_full_key="js/render-bestiary.js"
+legend_full_bytes=(OUT/legend_full_key).read_bytes()
+assert sha(legend_full_bytes)=="97572461784afaf2822a71128ad95d442c965ffd4dde5e72ba116ca58f6feea7", "Review changed native full bestiary renderer"
+legend_full=legend_full_bytes.decode("utf-8")
+legend_full_anchor="\t_getCommonHtmlParts_legendaryActions ({mon, entsLegendaryAction}) {\n\t\tif (!entsLegendaryAction?.length) return \"\";\n\t\tconst ptHeader = Renderer.monster.getLegendaryActionIntro(mon, {styleHint: this._style});\n\t\treturn `${this._getRenderedSectionHeader({mon, title: \"Legendary Actions\", prop: \"legendary\"})}"
+legend_full=legend_replace_once(legend_full,legend_full_anchor,legend_full_anchor.replace('title: "Legendary Actions"',"title: Renderer.monster.isSrdLegendaryZh(mon) ? \"傳奇動作\" : \"Legendary Actions\"",1))
+write(legend_full_key,legend_full)
 # Public upstream licenses from the already-reviewed release; original MIT
 # and Ace/polylabel/tinyqueue notices remain present.
 # Tracked notices are LF-canonical; Windows autocrlf must not change release bytes.
