@@ -3,7 +3,7 @@
 Derived from System Reference Document 5.2.1 by Wizards of the Coast LLC, CC BY 4.0,
 https://www.dndbeyond.com/srd
 https://creativecommons.org/licenses/by/4.0/
-Additional source pages 264–272, 276–277, 291–295, 318–320, 324–326, 340–341. Additional source pages 260–261, 272–275, 277–278, 281, 289–290, 297, 300–301, 303–306, 311–313, 329, 333–335, 343–344. Additional source pages 259–260, 263–264, 266, 268–270, 275–276, 279, 285, 290–291, 293–294, 306–307, 318–319, 323–325, 339–340, 343. Additional source pages 298, 308, 316, 321, 327, 344, 346–357, 359–360, 363–364. Additional source pages 258–259, 265–266, 272–275, 280, 284, 288, 292–293, 296, 305–306, 311–314, 320, 323, 332, 337, 341–342, 353. Additional source pages 266, 275, 282, 284, 286, 295, 297, 302, 305, 313–314, 316, 321–323, 329, 336–337, 341. Additional source pages 262, 282–283, 284–285, 309, 313, 326, 333, 339, 342, 343–344. Additional source pages 286–287, 295, 301, 307–308, 317, 343. Additional source pages 263, 271, 281, 289–290, 296, 302, 307, 312, 322, 329. Source pages 259, 261–262, 272, 278–279, 287–288, 290, 293, 297, 299, 309, 312, 320–321, 326–327, 342–343, 345–347, 351–352, 354, 357–358, 364:
+Legendary action source pages 258, 264–272, 276–277, 291–295, 303–304, 309–310, 318–320, 324–328, 331–332, 334–336, 340–341. Additional source pages 279, 296–297, 301, 326–328, 331–332, 337–339. Additional source pages 278, 290, 297, 299–300, 308–309, 313, 320, 326–327, 329, 343–364. Additional source pages 258, 263, 280–281, 283, 302–305, 309–310, 315–321, 330, 333, 335–336. Additional source pages 261–263, 267–268, 272–273, 275, 283, 285–286, 289, 298–301, 304, 306–307, 310–311, 314–315, 330–331, 336. Additional source pages 264–272, 276–277, 291–295, 318–320, 324–326, 340–341. Additional source pages 260–261, 272–275, 277–278, 281, 289–290, 297, 300–301, 303–306, 311–313, 329, 333–335, 343–344. Additional source pages 259–260, 263–264, 266, 268–270, 275–276, 279, 285, 290–291, 293–294, 306–307, 318–319, 323–325, 339–340, 343. Additional source pages 298, 308, 316, 321, 327, 344, 346–357, 359–360, 363–364. Additional source pages 258–259, 265–266, 272–275, 280, 284, 288, 292–293, 296, 305–306, 311–314, 320, 323, 332, 337, 341–342, 353. Additional source pages 266, 275, 282, 284, 286, 295, 297, 302, 305, 313–314, 316, 321–323, 329, 336–337, 341. Additional source pages 262, 282–283, 284–285, 309, 313, 326, 333, 339, 342, 343–344. Additional source pages 286–287, 295, 301, 307–308, 317, 343. Additional source pages 263, 271, 281, 289–290, 296, 302, 307, 312, 322, 329. Source pages 259, 261–262, 272, 278–279, 287–288, 290, 293, 297, 299, 309, 312, 320–321, 326–327, 342–343, 345–347, 351–352, 354, 357–358, 364:
 https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf
 Chinese summaries are original adaptations; original action name, English entries,
 roll tags, numeric fields and source identities are retained.
@@ -3287,6 +3287,1998 @@ NOTES = {
     ("Ancient White Dragon", "action", "Cold Breath {@recharge 5}"):(
         "05150911e44fc57fd88af506790b12c6a4a8a4c69222502992ba429f3d7ce893",
         "寒冷吐息（充能5–6）：90呎錐形範圍內每名生物體質豁免DC22；失敗14d8（平均63）寒冷傷害，成功半傷。"
+    ),
+    ("Balor", "trait", "Death Throes"):(
+        "a46f87a7a13fa299df91d62c85af6197fc0f79e156c299209ee65932790147b0",
+        "死亡爆炸：死亡時自身30呎光環每名生物敏捷豁免DC20；失敗9d6（平均31）火焰及9d6（平均31）力場傷害，成功半傷。若在無底深淵之外死亡，立即於深淵某地恢復新身體及全部HP。"
+    ),
+    ("Balor", "trait", "Fire Aura"):(
+        "93cc386f38365f5c78279fb362ddc49ed65864d3853ccbc0736bfb387371a7d7",
+        "烈焰光環：自身每回合結束時，5呎光環每名生物受3d8（平均13）火焰傷害。"
+    ),
+    ("Balor", "trait", "Legendary Resistance (3/Day)"):(
+        "e3fda5bfe23462adddd25a083ae3f2bbe646a1ef8a5c6728af9b48f24c9cfffd",
+        "傳奇抗性（每天3次）：豁免失敗時可選擇改為成功。"
+    ),
+    ("Balor", "action", "Multiattack"):(
+        "a8053ce32542f188f28936d8525a6239fcd12649109f60cd6cd4ba24d3388c3c",
+        "多重攻擊：進行一次烈焰鞭與一次閃電劍攻擊。"
+    ),
+    ("Balor", "action", "Flame Whip"):(
+        "35ef684c8f961d5653ddf50717d1a71527aa7f12748b7b1b139326bd9b8c237a",
+        "烈焰鞭：近戰攻擊+14，觸及30呎；命中3d6+8（平均18）力場及5d6（平均17）火焰傷害。巨型或更小生物被直線拉近至多25呎並倒地。"
+    ),
+    ("Balor", "action", "Lightning Blade"):(
+        "a76d9002c0d424695adee2068859ec44eda7c1a38f4cc7d4ac11aa5e26609485",
+        "閃電劍：近戰攻擊+14，觸及10呎；命中3d8+8（平均21）力場及4d10（平均22）閃電傷害，目標不能用反應至魔怪下回合開始。"
+    ),
+    ("Balor", "bonus", "Teleport"):(
+        "6afdb794169705e13ba6f2f0cf263029b0cad38c9176faffd2885fdf4bee1842",
+        "傳送：自身或10呎內另一名自願惡魔傳送至多60呎，目的地須為自身可見且無生物占據的空間。"
+    ),
+    ("Barbed Devil", "trait", "Barbed Hide"):(
+        "5dd1df2d7d786a3ae4d6ad95fb15a0c806f8adb8c8114a382f5e3686f8135618",
+        "尖刺外皮：自身每回合開始時，對它擒抱或擒抱它的任何生物造成1d10（平均5）穿刺傷害。"
+    ),
+    ("Barbed Devil", "action", "Multiattack"):(
+        "a8cdfeb814675d6608e66516d337aef160aba8b387f5330627110cdc293769f4",
+        "多重攻擊：進行一次雙爪及一次尾擊，或兩次投擲火焰。"
+    ),
+    ("Barbed Devil", "action", "Claws"):(
+        "9bad95466b1a457094dba7686f6f0063df0747744598a5dde536116418d7f31b",
+        "雙爪：近戰攻擊+6，觸及5呎；命中2d6+3（平均10）穿刺傷害，大型或更小生物被雙爪擒抱（逃脫DC13）。"
+    ),
+    ("Barbed Devil", "action", "Tail"):(
+        "12f98ac03043645ae6b4ed23e83a6a7a6d681b1295f435f09a2f561d54302d09",
+        "尾擊：近戰攻擊+6，觸及10呎；命中2d10+3（平均14）揮砍傷害。"
+    ),
+    ("Barbed Devil", "action", "Hurl Flame"):(
+        "e3ff65cdfa46384808f68e1dd7e69806cf8d2f50b1b1925110e540537eb71198",
+        "投擲火焰：遠程攻擊+5，射程150呎；命中5d6（平均17）火焰傷害，未被穿戴或攜帶的可燃物開始燃燒。"
+    ),
+    ("Bearded Devil", "action", "Multiattack"):(
+        "7cefd8b66e9ab8931f0fbd97ac274d4ac234f3f8c89e63dab15b51c6d892fccd",
+        "多重攻擊：進行一次鬍鬚與一次地獄長刀攻擊。"
+    ),
+    ("Bearded Devil", "action", "Beard"):(
+        "c3321fc699b4b9aef829e226b0a5c91bab9f63dd63a3fa66f752c63201747af9",
+        "鬍鬚：近戰攻擊+5，觸及5呎；命中1d8+3（平均7）穿刺傷害，並中毒至魔鬼下回合開始；中毒期間不能回復HP。"
+    ),
+    ("Bearded Devil", "action", "Infernal Glaive"):(
+        "cc4407918a9016122ec17302f661cca3b6c79a10f93e6fd8f94fc8e92ad54108",
+        "地獄長刀：近戰攻擊+5，觸及10呎；命中1d10+3（平均8）揮砍傷害；生物若尚無地獄創傷須體質豁免DC12，失敗受創，每回合開始失去1d10（平均5）HP。創傷於1分鐘後、法術回復目標HP時，或目標或其5呎內生物用動作通過感知（醫藥）DC12止血時閉合。"
+    ),
+    ("Bone Devil", "action", "Multiattack"):(
+        "545de67a240c0b22ef9e69b79a135553fd3b24053b79d06d7686e758071b9c32",
+        "多重攻擊：進行兩次爪擊與一次地獄螫刺。"
+    ),
+    ("Bone Devil", "action", "Claw"):(
+        "bcecfba4f379eb176b74245569ff6c803ab6cacb13fccdc9cda0df28cf95e1cf",
+        "爪擊：近戰攻擊+8，觸及10呎；命中2d8+4（平均13）揮砍傷害。"
+    ),
+    ("Bone Devil", "action", "Infernal Sting"):(
+        "849015d565cd26b7c4d7d541ce2ba2f3f9a77f076d047d60a6ed2a555475ec86",
+        "地獄螫刺：近戰攻擊+8，觸及10呎；命中2d10+4（平均15）穿刺及4d8（平均18）毒素傷害，並中毒至魔鬼下回合開始；中毒時不能回復HP。"
+    ),
+    ("Chain Devil", "action", "Multiattack"):(
+        "4c3d3612d7540ef7de944a52ff3b65c0547a8c36965a103f8885d98d89dad0ec",
+        "多重攻擊：進行兩次鎖鏈攻擊並召喚地獄鎖鏈。"
+    ),
+    ("Chain Devil", "action", "Chain"):(
+        "0e53f506fe85cf29320f5e3404066a6d70d4ec3e84d1c538d8fecfea4f603080",
+        "鎖鏈：近戰攻擊+7，觸及10呎；命中2d6+4（平均11）揮砍傷害；大型或更小生物被兩條鎖鏈之一擒抱（逃脫DC14），期間束縛。"
+    ),
+    ("Chain Devil", "action", "Conjure Infernal Chain"):(
+        "7eee7d3543c5bb9b83e465c56c7c842e856121779fd9f807c702d73f2b4d562e",
+        "召喚地獄鎖鏈：60呎內一名可見生物敏捷豁免DC15；失敗2d4+4（平均9）火焰傷害，並束縛至魔鬼下回合結束（鎖鏈消失）；大型或更小生物直線被拉近至多30呎。成功則鎖鏈消失。"
+    ),
+    ("Chain Devil", "reaction", "Unnerving Gaze"):(
+        "cdfa149f2228022a4e90c13e43d7d3a278bda718938dafb9cdcd8c9040389efb",
+        "駭人凝視：一名相互可見的生物在魔鬼30呎內開始回合時，以反應令目標感知豁免DC15；失敗恐懼至該回合結束；成功後24小時免疫這名魔鬼的凝視。"
+    ),
+    ("Cloud Giant", "action", "Multiattack"):(
+        "968087e8cae5385f110fbf924e025472157b484502fad4fa925a9c4b871ef023",
+        "多重攻擊：進行兩次雷鳴錘或雷雲攻擊，可任意搭配，並可替換其中一次為施展 Fog Cloud。"
+    ),
+    ("Cloud Giant", "action", "Thunderous Mace"):(
+        "9f1a0a8857a24213bedb6e89a0cb0b4524f61ccf55a2734e7a366979211a4b06",
+        "雷鳴錘：近戰攻擊+12，觸及10呎；命中3d8+8（平均21）鈍擊及2d6（平均7）雷鳴傷害。"
+    ),
+    ("Cloud Giant", "action", "Thundercloud"):(
+        "209c97e853e4139574c3c5676a6a3b31c32d2f5c540c032fb57bc34b02f45361",
+        "雷雲：遠程攻擊+12，射程240呎；命中3d6+8（平均18）雷鳴傷害，目標失能至自己下回合結束。"
+    ),
+    ("Cloud Giant", "spellcasting", "Spellcasting"):(
+        "7daf4ed0721c727c1058d76f5126648d135d409eb9232bcc424bf2aa79b868e5",
+        "施法：以魅力（DC15）施法，不需材料成分；隨意 Detect Magic、Fog Cloud、Light；每天各1次 Control Weather、Gaseous Form、Telekinesis。"
+    ),
+    ("Cloud Giant", "spellcasting", "Misty Step"):(
+        "b36fce9a2784e6f66e3eed36889a65cbd6a750b9b47708f1e163ef7f48226a35",
+        "迷蹤步：附贈動作施展 Misty Step，沿用魅力施法。"
+    ),
+    ("Erinyes", "trait", "Magic Rope"):(
+        "bee9b20d7592a2f92bacfbff96a96bad288ef9085ca9eb7b04a1313ece66ea0c",
+        "魔法繩索：持有時可使用纏絞繩索。繩AC20、HP90、免疫毒素及心靈傷害；HP歸0、與魔鬼相距至少5呎達1小時、或魔鬼死亡，繩化為塵土。完成短休或長休可完全修復受損或摧毀的繩。"
+    ),
+    ("Erinyes", "action", "Multiattack"):(
+        "8ab3d79dd4a030595177f26d3bf1a60b8b7f060828f9a179569bf61a4013b428",
+        "多重攻擊：進行三次枯萎劍攻擊，並可使用纏絞繩索。"
+    ),
+    ("Erinyes", "action", "Withering Sword"):(
+        "f166fcaec9090a2937a98850dcaf5325f84cbcf3dd76f0eb5c9ba8421c55a847",
+        "枯萎劍：近戰攻擊+8，觸及5呎；命中2d8+4（平均13）揮砍及2d10（平均11）暗蝕傷害。"
+    ),
+    ("Erinyes", "action", "Entangling Rope (Requires Magic Rope)"):(
+        "9a1f9babfad14601febec512dee4774453827a6bfd1d4f7679cb34726c1f9183",
+        "纏絞繩索（需魔法繩索）：120呎內一名可見生物力量豁免DC16；失敗4d6（平均14）力場傷害並束縛，直到繩索摧毀、魔鬼用附贈動作釋放或再次使用此能力。"
+    ),
+    ("Erinyes", "reaction", "Parry"):(
+        "99356d16c17b587fd7b285c0fbba9320e548d3358e8b44e5e4398a27954c7291",
+        "格擋：持武器時被近戰攻擊檢定命中，用反應使對該次攻擊的AC+4，可能使其未命中。"
+    ),
+    ("Fire Giant", "action", "Multiattack"):(
+        "17694b5f5a2c0acf0ae2b59c2197ddbc425b231fb6bffffe93018dbf5749ef70",
+        "多重攻擊：進行兩次火焰劍或投錘攻擊，可任意搭配。"
+    ),
+    ("Fire Giant", "action", "Flame Sword"):(
+        "d1abe4a61614239a96aba9cf36e23c05b65c2ba7e8f40190c8e648d485538e16",
+        "火焰劍：近戰攻擊+11，觸及10呎；命中4d6+7（平均21）揮砍及3d6（平均10）火焰傷害。"
+    ),
+    ("Fire Giant", "action", "Hammer Throw"):(
+        "08c745c6a5afac5ca5244dfcacbf9e9531f0e575a7358a52952c85a2fc0c274e",
+        "投錘：遠程攻擊+11，射程60/240呎；命中3d10+7（平均23）鈍擊及1d8（平均4）火焰傷害，目標直線被推離至多15呎，且自己下回合結束前的下一次攻擊檢定具劣勢。"
+    ),
+    ("Frost Giant", "action", "Multiattack"):(
+        "a3df6d081d960c719349bd184db557ba37f65c49fb92624e1c0f1aedba4bb346",
+        "多重攻擊：進行兩次冰霜斧或巨弓攻擊，可任意搭配。"
+    ),
+    ("Frost Giant", "action", "Frost Axe"):(
+        "f91e2cbe8d856f66f9dfc3c93d8114b546e7d88b22495ee85af62dc7310996c4",
+        "冰霜斧：近戰攻擊+9，觸及10呎；命中2d12+6（平均19）揮砍及2d8（平均9）寒冷傷害。"
+    ),
+    ("Frost Giant", "action", "Great Bow"):(
+        "9521073c78bb6ab6618c15e40360fe2dad41ea7d680f1b163d1f3c2019184d49",
+        "巨弓：遠程攻擊+9，射程150/600呎；命中2d10+6（平均17）穿刺及2d6（平均7）寒冷傷害，目標速度減少10呎至自己下回合結束。"
+    ),
+    ("Frost Giant", "bonus", "War Cry {@recharge 5}"):(
+        "c59da11ac40b4f55a58e83e59bfde5318343a8cf4b4f58bbb3a86619749cede9",
+        "戰吼（充能5–6）：自身或選一名可看見或聽見巨人的生物，獲2d10+5（平均16）臨時HP，攻擊檢定具優勢至巨人下回合開始。"
+    ),
+    ("Glabrezu", "action", "Multiattack"):(
+        "49215b26589e260f29268b07bc7226248c8b030ead3cc40cb58de03b103ba656",
+        "多重攻擊：進行兩次鉗擊並使用猛擊或施法。"
+    ),
+    ("Glabrezu", "action", "Pincer"):(
+        "24c10a4f021763ac1da9db3ffcf05a4196dd62eacce17fb2cc043e2fa6820776",
+        "鉗擊：近戰攻擊+9，觸及10呎；命中2d10+5（平均16）揮砍傷害，中型或更小生物被兩鉗之一擒抱（逃脫DC15）。"
+    ),
+    ("Glabrezu", "action", "Pummel"):(
+        "c08ef431482dafaa914a98b3b253b8e83f0b03fe2aea072c055ad78449956e23",
+        "猛擊：一名被自身擒抱的生物敏捷豁免DC17；失敗3d6+5（平均15）鈍擊傷害，成功半傷。"
+    ),
+    ("Glabrezu", "spellcasting", "Spellcasting"):(
+        "3ee0c26c8515a129caafca0092d149aff44e25b3752cab3ab9c1595dc7e28a31",
+        "施法：以智力（DC16）施法，不需材料成分；隨意 Darkness、Detect Magic、Dispel Magic；每天各1次 Confusion、Fly、Power Word Stun。"
+    ),
+    ("Hezrou", "trait", "Stench"):(
+        "d03e4da258226c5252be5f4288a1c7c2a76156780e76da4873e4119d50560c74",
+        "惡臭：在自身10呎光環內開始回合的任何生物體質豁免DC16；失敗中毒至該生物下回合開始。"
+    ),
+    ("Hezrou", "action", "Multiattack"):(
+        "e723482d91c59ad8cbcbf22f97509fee034019b6e63352235e86756a15ce7f06",
+        "多重攻擊：進行三次撕裂。"
+    ),
+    ("Hezrou", "action", "Rend"):(
+        "e3ae52a4385bc7e67c2db7fd7e8b1f6051175be51fc9b9cf5aed14c337b2ba06",
+        "撕裂：近戰攻擊+7，觸及5呎；命中1d4+4（平均6）揮砍及2d8（平均9）毒素傷害。"
+    ),
+    ("Hezrou", "bonus", "Leap"):(
+        "71013b912cea700f8e33e9e7e3d991400ae66823748096b3cd3e520d5eca0c48",
+        "跳躍：花10呎移動力跳至多30呎。"
+    ),
+    ("Hill Giant", "action", "Multiattack"):(
+        "75d1cdd6fe80fcb6d0ddb5c88a7bb38bf5bf8b878a40918d1a28928db125f77c",
+        "多重攻擊：進行兩次樹幹重棒或投擲垃圾攻擊，可任意搭配。"
+    ),
+    ("Hill Giant", "action", "Tree Club"):(
+        "7f81b4a75005d97bc74fb3e45acb85d8a9ab998290d6f79cd07183a701e8f2fc",
+        "樹幹重棒：近戰攻擊+8，觸及10呎；命中3d8+5（平均18）鈍擊傷害，大型或更小生物倒地。"
+    ),
+    ("Hill Giant", "action", "Trash Lob"):(
+        "989b5ca9093d4366258612a8727257fd87051458c1b9b064e757296235502487",
+        "投擲垃圾：遠程攻擊+8，射程60/240呎；命中2d10+5（平均16）鈍擊傷害，目標中毒至自己下回合結束。"
+    ),
+    ("Horned Devil", "action", "Multiattack"):(
+        "2df786acb3a925fecf99e71508f1102ced1cc1786344a157aaf9d0b98bc5f9ed",
+        "多重攻擊：進行三次灼熱叉或投擲火焰攻擊，可任意搭配；可替換一次為地獄尾擊。"
+    ),
+    ("Horned Devil", "action", "Searing Fork"):(
+        "ede07691e76aacef3a2448f3159dfd898a26470fa3832d3fd366c5aa610d69f0",
+        "灼熱叉：近戰攻擊+10，觸及10呎；命中2d8+6（平均15）穿刺及2d8（平均9）火焰傷害。"
+    ),
+    ("Horned Devil", "action", "Hurl Flame"):(
+        "df25cf6a62719e00b39ac1579a58adcaeca2bcec19a08612eb0f3805f91f8a5e",
+        "投擲火焰：遠程攻擊+8，射程150呎；命中5d8+4（平均26）火焰傷害，未被穿戴或攜帶的可燃物開始燃燒。"
+    ),
+    ("Horned Devil", "action", "Infernal Tail"):(
+        "1e67321d5383db0d60b54ca3053db4c75bd222c7460e0be461ae9208367c5465",
+        "地獄尾擊：10呎內一名可見生物敏捷豁免DC17；失敗1d8+6（平均10）暗蝕傷害，若無地獄創傷則受創；每回合開始失去3d6（平均10）HP。創傷於1分鐘後、法術回復目標HP時、或目標或其5呎內生物用動作感知（醫藥）DC17成功止血時閉合。"
+    ),
+    ("Ice Devil", "action", "Multiattack"):(
+        "2a0fc0757ee4ce38cc837727db6828ce15bafcd309d2b7c7f4da8f852b4d56d6",
+        "多重攻擊：進行三次冰矛攻擊，其中一次可換尾擊。"
+    ),
+    ("Ice Devil", "action", "Ice Spear"):(
+        "2c48b817327a4fd8b65a137d9d71ed643c9db0ffa9c3b17a8d1d60f6627d2368",
+        "冰矛：近戰或遠程攻擊+10，觸及5呎或射程30/120呎；命中2d8+5（平均14）穿刺及3d6（平均10）寒冷傷害。至目標下回合結束前不能用附贈動作或反應，速度減少10呎，各回合只能移動或用一個動作其一。遠程攻擊後冰矛立即魔法返回。"
+    ),
+    ("Ice Devil", "action", "Tail"):(
+        "a304fa2ace19267b3e5bcfab1191fbd9078fb3778f8609b6412f6e75746b8880",
+        "尾擊：近戰攻擊+10，觸及10呎；命中3d6+5（平均15）鈍擊及4d8（平均18）寒冷傷害。"
+    ),
+    ("Ice Devil", "spellcasting", "Ice Wall {@recharge}"):(
+        "dea99781ad016802635afcaaa2cb7ce2b0c949f8f3b29fea651def7895b35132",
+        "冰牆（充能6）：以智力（DC17）施展 Wall of Ice（8環版），不需任何施法成分。"
+    ),
+    ("Lemure", "trait", "Hellish Restoration"):(
+        "4552a959bcd0db97222d98d9d9ae35c03638dc96b331c10fefd6eecdf798adf9",
+        "地獄復生：在九層地獄死亡時，1d10天後回滿HP復活；若被受 Bless 影響的生物殺死，或遺骸被灑上聖水，則不會復生。"
+    ),
+    ("Lemure", "action", "Vile Slime"):(
+        "028e229bc7f1e43dfbabff6652fb0a5e21eb375c03b1c2ae2680a77abf26cf0c",
+        "污穢黏液：近戰攻擊+2，觸及5呎；命中1d4（平均2）毒素傷害。"
+    ),
+    ("Marilith", "trait", "Reactive"):(
+        "97ac9a70d18b58397a9a63863e8ba9185e813fa7fcfbe55b2a5ac80a2a9bf773",
+        "多重反應：戰鬥中每個回合都可用一次反應。"
+    ),
+    ("Marilith", "action", "Multiattack"):(
+        "799c2983761401f465e01b95015fe85535858b14ae2323fc334bae8b05dca3f2",
+        "多重攻擊：進行六次契約劍攻擊並使用絞纏。"
+    ),
+    ("Marilith", "action", "Pact Blade"):(
+        "4dfb4435fc7ca68417ddd5072b7126c7568b488dd7b00a13e5987934d770f179",
+        "契約劍：近戰攻擊+10，觸及5呎；命中1d10+5（平均10）揮砍及2d6（平均7）暗蝕傷害。"
+    ),
+    ("Marilith", "action", "Constrict"):(
+        "01451d66986c1deef713b784351705ff40ecdadb91b87d33cc84507f3f00ac5a",
+        "絞纏：5呎內一名可見的中型或更小生物力量豁免DC17；失敗2d10+4（平均15）鈍擊傷害並擒抱（逃脫DC14），期間束縛。"
+    ),
+    ("Marilith", "bonus", "Teleport {@recharge 5}"):(
+        "2492d4a46620ef47b9af4151484c4c15093ed840f151482943a0260372343a33",
+        "傳送（充能5–6）：傳送至多120呎，到自身可見且無生物占據的空間。"
+    ),
+    ("Marilith", "reaction", "Parry"):(
+        "a7aaaadadea42514a1bdb57372d7c6e631c118e4004f87d4708dd0da983c15f1",
+        "格擋：持武器時被近戰攻擊檢定命中，用反應使對該次攻擊AC+5，可能使其未命中。"
+    ),
+    ("Nalfeshnee", "action", "Multiattack"):(
+        "738930d7a36bb9d1164e41a2723094e090a0c2ec97b536ea6cb11daa0914acb2",
+        "多重攻擊：進行三次撕裂攻擊。"
+    ),
+    ("Nalfeshnee", "action", "Rend"):(
+        "16c259dfd1e28d6ce4ae9dee4ca8b4a1b8c74e92fc3e63d71d9f2b892ca88a85",
+        "撕裂：近戰攻擊+10，觸及10呎；命中2d10+5（平均16）揮砍及2d10（平均11）力場傷害。"
+    ),
+    ("Nalfeshnee", "action", "Teleport"):(
+        "937d34fddf686fbb53e8259197b275716522a5bd632037756e420c7be890986a",
+        "傳送：傳送至多120呎，到自身可見且無生物占據的空間。"
+    ),
+    ("Nalfeshnee", "bonus", "Horror Nimbus {@recharge 5}"):(
+        "5e910a6aa547dfb3dd5cb9e013f624bc002430194457b62b6944a9625863384f",
+        "恐懼光環（充能5–6）：自身15呎光環範圍內每名生物感知豁免DC15；失敗8d6（平均28）心靈傷害並恐懼1分鐘，受到傷害或自己回合結束時惡魔不在視線內即提前解除；成功後24小時免疫此惡魔該能力。"
+    ),
+    ("Nalfeshnee", "reaction", "Pursuit"):(
+        "a9f55ab0eee17ac3f429deb9bc6678c742e7b4e718e84eca64ed6f9ec518a971",
+        "追擊：另一名可見生物在自身120呎內結束移動時，用反應傳送，目的地須為觸發者10呎內。"
+    ),
+    ("Pit Fiend", "trait", "Fear Aura"):(
+        "a71bef3ec7f3c8400fdbed744547caf6503cd9cffaf61eccb4953e1896aa18ca",
+        "恐懼光環：未失能時自身20呎光環持續；敵人在其中開始回合感知豁免DC21；失敗恐懼至自己下回合開始，成功後24小時免疫此魔鬼光環。"
+    ),
+    ("Pit Fiend", "trait", "Legendary Resistance (4/Day)"):(
+        "d533f4f8fa9490ea049e2c4c90e84262df1bf347eab38cf3fc88e44acb4b4d8f",
+        "傳奇抗性（每天4次）：豁免失敗時可選擇改為成功。"
+    ),
+    ("Pit Fiend", "action", "Multiattack"):(
+        "e96db4f5f654642b52e71c277e4a38e29453f6d71e1078f7ec073fee69e6b76b",
+        "多重攻擊：進行一次咬擊、兩次魔鬼爪擊及一次烈焰錘。"
+    ),
+    ("Pit Fiend", "action", "Bite"):(
+        "541248efb5afa53ca12f6343403a165d604cc0293817d68758dd8bed6b380d4d",
+        "咬擊：近戰攻擊+14，觸及10呎；命中3d6+8（平均18）穿刺傷害；生物須體質豁免DC21，失敗中毒。期間不能回復HP，每回合開始受6d6（平均21）毒素傷害；每回合結束重擲，成功解除，1分鐘後自動成功。"
+    ),
+    ("Pit Fiend", "action", "Devilish Claw"):(
+        "f2ced6791af79a6e327672c52601d1d0cfcc06cd7927add0299d5e0b52be385b",
+        "魔鬼爪擊：近戰攻擊+14，觸及10呎；命中4d8+8（平均26）暗蝕傷害。"
+    ),
+    ("Pit Fiend", "action", "Fiery Mace"):(
+        "38494eabe5b7858da6ed5746a399990ac70f38a963e8496870bbb33a589107d2",
+        "烈焰錘：近戰攻擊+14，觸及10呎；命中4d6+8（平均22）力場及6d6（平均21）火焰傷害。"
+    ),
+    ("Pit Fiend", "spellcasting", "Hellfire Spellcasting {@recharge 4}"):(
+        "ed8f2abb2702bc27dc9008639b12b6faa647f6534b520a22ebac48d1e52b73bd",
+        "地獄火施法（充能4–6）：以魅力（DC21）且無需材料成分施展兩次 Fireball（5環版），可將其中一次替換為 Hold Monster（7環版）或 Wall of Fire。"
+    ),
+    ("Stone Giant", "action", "Multiattack"):(
+        "2c5c129f56607c8841c4b0490e1c22a4adc3fab03537b296b72fcf3303485500",
+        "多重攻擊：進行兩次石棍或巨石攻擊，可任意搭配。"
+    ),
+    ("Stone Giant", "action", "Stone Club"):(
+        "1cfe0edcf9faa7a0fae818170d5fd1f901691fd612f23f8de21b24751f85087b",
+        "石棍：近戰攻擊+9，觸及15呎；命中3d10+6（平均22）鈍擊傷害。"
+    ),
+    ("Stone Giant", "action", "Boulder"):(
+        "aa4ac66d7d4ec5f32ce45c7971eafd2d5881396ff02f0ac3f1502f3b6792bbdd",
+        "巨石：遠程攻擊+9，射程60/240呎；命中2d8+6（平均15）鈍擊傷害，大型或更小生物倒地。"
+    ),
+    ("Stone Giant", "reaction", "Deflect Missile {@recharge 5}"):(
+        "876434da8872440d4adcefbefc29ca69eae2f96835e5ed301968544e89b2e0da",
+        "偏轉射擊（充能5–6）：被遠程攻擊命中並受鈍擊、穿刺或揮砍傷害時，以反應減少1d10+6（平均11）傷害；若減至0，可選60呎內一名可見生物，敏捷豁免DC17，失敗1d10+6（平均11）力場傷害。"
+    ),
+    ("Storm Giant", "trait", "Amphibious"):(
+        "de6afb4bec308a76f1c9aa6978b18f5b88ebe21bb3b2e8b01fdc426092fa477e",
+        "兩棲：可在空氣及水中呼吸。"
+    ),
+    ("Storm Giant", "action", "Multiattack"):(
+        "9faf5eb4ed093d2a68d248f111b871eecb963ae29559c198bb78c8bbfd182537",
+        "多重攻擊：進行兩次風暴劍或雷電攻擊，可任意搭配。"
+    ),
+    ("Storm Giant", "action", "Storm Sword"):(
+        "3e47900e8a8f7e81fda4101134f0f0448f0a706afa9c003e4d72766a2d516225",
+        "風暴劍：近戰攻擊+14，觸及10呎；命中4d6+9（平均23）揮砍及3d8（平均13）閃電傷害。"
+    ),
+    ("Storm Giant", "action", "Thunderbolt"):(
+        "413c3ea7ba57c49624a93f29a3cc30e12133ab69c731eaae0d68c0d1eef8c9f1",
+        "雷電：遠程攻擊+14，射程500呎；命中2d12+9（平均22）閃電傷害，目標目盲、耳聾至巨人下回合開始。"
+    ),
+    ("Storm Giant", "action", "Lightning Storm {@recharge 5}"):(
+        "a35ede635f391ff6f20e3cd4e38491989e1ffe3839ae6c73e2e7d1b4f30f69ac",
+        "雷電風暴（充能5–6）：選500呎內一個可見點，以該點為起始中心、半徑10呎高40呎圓柱區域內每名生物敏捷豁免DC18；失敗10d10（平均55）閃電傷害，成功半傷。"
+    ),
+    ("Storm Giant", "spellcasting", "Spellcasting"):(
+        "915de636e8da22bde2b909b7e9e354c1d1060c3bfb1d2f2b0b66cf509d4c8c9e",
+        "施法：以感知（DC18）施法，不需材料成分；隨意 Detect Magic、Light；每天1次 Control Weather。"
+    ),
+    ("Vrock", "action", "Multiattack"):(
+        "11f9a369409a4731fbf36a23474bf71fb7c79de09979f1adb8b5216e77f3cc29",
+        "多重攻擊：進行兩次撕碎攻擊。"
+    ),
+    ("Vrock", "action", "Shred"):(
+        "b48b068394bae610c511c251154275737283fc0a1881b533b9f1781028cf84de",
+        "撕碎：近戰攻擊+6，觸及5呎；命中2d6+3（平均10）穿刺及3d6（平均10）毒素傷害。"
+    ),
+    ("Vrock", "action", "Spores {@recharge}"):(
+        "b5d705fb1de4623bbffc38a4d32827d630d5895be579715d6bdba8a1fa9f4cc9",
+        "孢子（充能6）：自身20呎光環每名生物體質豁免DC15；失敗中毒，每回合結束重擲，成功解除。中毒時每回合開始受1d10（平均5）毒素傷害；將一瓶聖水澆在目標上可提前解除。"
+    ),
+    ("Vrock", "action", "Stunning Screech (1/Day)"):(
+        "96cbe3cf02e8f1602457ddbce60027e85639bf5607d1f1ab841db6ad2711d613",
+        "震懾尖嘯（每天1次）：自身20呎光環內每名生物體質豁免DC15，惡魔自動成功；失敗3d6（平均10）雷鳴傷害且震懾至怪物下回合結束。"
+    ),
+    ("Balor", "trait", "Magic Resistance"):(
+        "25c8a962a369ff474a3515fb34c58a690ddf2fc90aeda1aeae01a77395e8832a",
+        "魔法抗性：對抗法術及其他魔法效果的豁免具優勢。"
+    ),
+    ("Barbed Devil", "trait", "Diabolical Restoration"):(
+        "a80513b2c9e25779f87399f1dec24aca7c37f585ae46c173cbe4dc571e3f267d",
+        "魔鬼復生：在九層地獄之外死亡時，身體消失於硫磺煙霧中，立即於九層地獄某地重獲身體並回滿HP復活。"
+    ),
+    ("Barbed Devil", "trait", "Magic Resistance"):(
+        "5e395b474875a0ce6dcd4c5ef1e4fe20d2a55141993befc429caf95a9a5f6b0d",
+        "魔法抗性：對抗法術及其他魔法效果的豁免具優勢。"
+    ),
+    ("Bearded Devil", "trait", "Magic Resistance"):(
+        "5e395b474875a0ce6dcd4c5ef1e4fe20d2a55141993befc429caf95a9a5f6b0d",
+        "魔法抗性：對抗法術及其他魔法效果的豁免具優勢。"
+    ),
+    ("Bone Devil", "trait", "Diabolical Restoration"):(
+        "a80513b2c9e25779f87399f1dec24aca7c37f585ae46c173cbe4dc571e3f267d",
+        "魔鬼復生：在九層地獄之外死亡時，身體消失於硫磺煙霧中，立即於九層地獄某地重獲身體並回滿HP復活。"
+    ),
+    ("Bone Devil", "trait", "Magic Resistance"):(
+        "5e395b474875a0ce6dcd4c5ef1e4fe20d2a55141993befc429caf95a9a5f6b0d",
+        "魔法抗性：對抗法術及其他魔法效果的豁免具優勢。"
+    ),
+    ("Chain Devil", "trait", "Diabolical Restoration"):(
+        "a80513b2c9e25779f87399f1dec24aca7c37f585ae46c173cbe4dc571e3f267d",
+        "魔鬼復生：在九層地獄之外死亡時，身體消失於硫磺煙霧中，立即於九層地獄某地重獲身體並回滿HP復活。"
+    ),
+    ("Chain Devil", "trait", "Magic Resistance"):(
+        "5e395b474875a0ce6dcd4c5ef1e4fe20d2a55141993befc429caf95a9a5f6b0d",
+        "魔法抗性：對抗法術及其他魔法效果的豁免具優勢。"
+    ),
+    ("Erinyes", "trait", "Diabolical Restoration"):(
+        "4d871d66349ad83c52af3ebb75f778c493bcd0c3e07998dfab428dc69107a210",
+        "魔鬼復生：在九層地獄之外死亡時，身體消失於硫磺煙霧中，立即於九層地獄某地重獲身體並回滿HP復活。"
+    ),
+    ("Erinyes", "trait", "Magic Resistance"):(
+        "db197c3949ec483de9c01759946c5ca677da51e1523bae5618b503adde89cef4",
+        "魔法抗性：對抗法術及其他魔法效果的豁免具優勢。"
+    ),
+    ("Glabrezu", "trait", "Demonic Restoration"):(
+        "fe35c263fb5815579c3d44578db4d7c84a78d82011e344fe94d3e5e4fef3ff5a",
+        "惡魔復生：在無底深淵之外死亡時，身體化為膿液，立即於無底深淵某地重獲身體並回滿HP復活。"
+    ),
+    ("Glabrezu", "trait", "Magic Resistance"):(
+        "fe5e13046b233732aae47f56becbdd52e9e113e34ced984829dcc0c5bdf68e73",
+        "魔法抗性：對抗法術及其他魔法效果的豁免具優勢。"
+    ),
+    ("Hezrou", "trait", "Demonic Restoration"):(
+        "3a78db341e6477938af4befd20e95c19b7b5237449f956bab5840b957a1e5af2",
+        "惡魔復生：在無底深淵之外死亡時，身體化為膿液，立即於無底深淵某地重獲身體並回滿HP復活。"
+    ),
+    ("Hezrou", "trait", "Magic Resistance"):(
+        "bd292683ce3f497691419995bf3d366056ae9662c011813704d0b66f11681f2a",
+        "魔法抗性：對抗法術及其他魔法效果的豁免具優勢。"
+    ),
+    ("Horned Devil", "trait", "Diabolical Restoration"):(
+        "a80513b2c9e25779f87399f1dec24aca7c37f585ae46c173cbe4dc571e3f267d",
+        "魔鬼復生：在九層地獄之外死亡時，身體消失於硫磺煙霧中，立即於九層地獄某地重獲身體並回滿HP復活。"
+    ),
+    ("Horned Devil", "trait", "Magic Resistance"):(
+        "5e395b474875a0ce6dcd4c5ef1e4fe20d2a55141993befc429caf95a9a5f6b0d",
+        "魔法抗性：對抗法術及其他魔法效果的豁免具優勢。"
+    ),
+    ("Ice Devil", "trait", "Diabolical Restoration"):(
+        "a80513b2c9e25779f87399f1dec24aca7c37f585ae46c173cbe4dc571e3f267d",
+        "魔鬼復生：在九層地獄之外死亡時，身體消失於硫磺煙霧中，立即於九層地獄某地重獲身體並回滿HP復活。"
+    ),
+    ("Ice Devil", "trait", "Magic Resistance"):(
+        "5e395b474875a0ce6dcd4c5ef1e4fe20d2a55141993befc429caf95a9a5f6b0d",
+        "魔法抗性：對抗法術及其他魔法效果的豁免具優勢。"
+    ),
+    ("Marilith", "trait", "Demonic Restoration"):(
+        "bd642ba50ba231fff934617e40387b5b6241f7867532e42c3cd10cab1fe16a96",
+        "惡魔復生：在無底深淵之外死亡時，身體化為膿液，立即於無底深淵某地重獲身體並回滿HP復活。"
+    ),
+    ("Marilith", "trait", "Magic Resistance"):(
+        "de0d08be9e54dfad13db93366aba259e7745cc5d94391eaf953c8300b47d281a",
+        "魔法抗性：對抗法術及其他魔法效果的豁免具優勢。"
+    ),
+    ("Nalfeshnee", "trait", "Demonic Restoration"):(
+        "c11c62f7dd4c3cf95931771bb9c5c3147a1ddfd587dd93bd46055ee0965a84a2",
+        "惡魔復生：在無底深淵之外死亡時，身體化為膿液，立即於無底深淵某地重獲身體並回滿HP復活。"
+    ),
+    ("Nalfeshnee", "trait", "Magic Resistance"):(
+        "653bfc13b10b794ad5edd606580cce78c3a7c62a5d9888446146af6bc0eb6877",
+        "魔法抗性：對抗法術及其他魔法效果的豁免具優勢。"
+    ),
+    ("Pit Fiend", "trait", "Diabolical Restoration"):(
+        "5452e7bebb865249f971e459129153dcfd73c501ff261c23adf414fa35896ee7",
+        "魔鬼復生：在九層地獄之外死亡時，身體消失於硫磺煙霧中，立即於九層地獄某地重獲身體並回滿HP復活。"
+    ),
+    ("Pit Fiend", "trait", "Magic Resistance"):(
+        "149085857953e0dce269303640ae0bc0d3d2cf0ffee7f7293810c11e474a3a9e",
+        "魔法抗性：對抗法術及其他魔法效果的豁免具優勢。"
+    ),
+    ("Vrock", "trait", "Demonic Restoration"):(
+        "0332ab1a8f7b982e7d135259cebae7f9b5ca94eeba609394b9d30da1d5d9833c",
+        "惡魔復生：在無底深淵之外死亡時，身體化為膿液，立即於無底深淵某地重獲身體並回滿HP復活。"
+    ),
+    ("Vrock", "trait", "Magic Resistance"):(
+        "aaf87abb7519fef7a131bdd1542179b8e0f5d4ab9798737b2afa126e3780a76d",
+        "魔法抗性：對抗法術及其他魔法效果的豁免具優勢。"
+    ),
+    ("Aboleth", "trait", "Amphibious"):(
+        "9c4369b56eec44ea90238bcc767e253dcde62e8bb7edc4131ea4ec4058e6b39e",
+        "兩棲：可在空氣及水中呼吸。"
+    ),
+    ("Aboleth", "trait", "Eldritch Restoration"):(
+        "43d217b8193e075c6f4b92c2a0bfd9c179a4ca1741df6e7c884d9f4c21f93f0b",
+        "異界復生：遭摧毀後5d10天，於遙遠國度或GM選定另一處取得新身體並回滿HP復活。"
+    ),
+    ("Aboleth", "trait", "Legendary Resistance (3/Day, or 4/Day in Lair)"):(
+        "ba9a9afc53ad6ace82c28751e42f97533793b42ef1ac2fba94a09d49909a743e",
+        "傳奇抗性：每天3次，巢穴內每天4次；豁免失敗可改為成功。"
+    ),
+    ("Aboleth", "trait", "Mucus Cloud"):(
+        "f2437e2bd8b2a1b0c0b4b44cca7d64c26e4541a43d87ab899c0c321f501b5c34",
+        "黏液雲：在水下時，自身每回合結束，5呎光環內各生物體質豁免DC14；失敗受詛咒，皮膚變黏、可在空氣及水中呼吸，但只能在水下回復HP。離開水體每過10分鐘受1d12（平均6）酸蝕傷害，若期限前使皮膚保持濕潤則免傷。"
+    ),
+    ("Aboleth", "trait", "Probing Telepathy"):(
+        "381a165c5e0783ff2095a0e9242a14d3d7d95aa202170799c6d7d92ee766a9ce",
+        "心靈探測：能看見的生物與它心靈溝通時，它得知該生物最強烈的慾望。"
+    ),
+    ("Aboleth", "action", "Multiattack"):(
+        "33a6f7397d5028d9fdbdacdc652250c71b9ae0464227c80cdc60d75360bb16e5",
+        "多重攻擊：進行兩次觸手攻擊，並使用吞噬記憶或可用的支配心智。"
+    ),
+    ("Aboleth", "action", "Tentacle"):(
+        "f40df1e3919be14ecd692a9aa8cebc56b319af20bc2fae0fdd6bdd601d14e427",
+        "觸手：近戰攻擊+9，觸及15呎；命中2d6+5（平均12）鈍擊傷害；大型或更小生物被四條觸手之一擒抱（逃脫DC14）。"
+    ),
+    ("Aboleth", "action", "Consume Memories"):(
+        "9a060c4d8cd50dc92f76ba4725d42fe5a3d10106ee4cdeed6ac7663fc2b8ac91",
+        "吞噬記憶：30呎內一名被自身魅惑或擒抱的生物智力豁免DC16；失敗3d6（平均10）心靈傷害、成功半傷。若類人生物因該能力HP歸0，自身獲其記憶。"
+    ),
+    ("Aboleth", "action", "Dominate Mind (2/Day)"):(
+        "58adf179ef80db719accf4f7c9c6b4805355e51c974cd99b31d6f3353083395c",
+        "支配心智（每天2次）：30呎內一名可見生物感知豁免DC16；失敗魅惑至自身死亡或兩者處於不同位面。期間目標視它為盟友，60呎內受其控制，雙方不限距離可心靈溝通；目標每次受傷或遠離至少1英里滿24小時重擲，成功解除。"
+    ),
+    ("Behir", "action", "Multiattack"):(
+        "d8ce3af2158d39bd4b87e6d1cc67bc5a418f82dd410a49cfefd8ea24fa15860e",
+        "多重攻擊：進行一次咬擊並使用絞纏。"
+    ),
+    ("Behir", "action", "Bite"):(
+        "7c5c3ddd5febad3cdaff25e60776ff82a75c5ecc188ad65a84430697ddeca3f6",
+        "咬擊：近戰攻擊+10，觸及10呎；命中2d12+6（平均19）穿刺及2d10（平均11）閃電傷害。"
+    ),
+    ("Behir", "action", "Constrict"):(
+        "dc6bb2349065b8f388dde3cc5ef4a58978413812c528f194b5f938f1dee3dfe3",
+        "絞纏：5呎內一名可見的大型或更小生物力量豁免DC18；失敗5d8+6（平均28）鈍擊傷害並擒抱（逃脫DC16），期間束縛。"
+    ),
+    ("Behir", "action", "Lightning Breath {@recharge 5}"):(
+        "1cee970cf953837588612a07018d2482839ae8e9ab2b0f05f4a5855182a655be",
+        "閃電吐息（充能5–6）：長90呎寬5呎直線內各生物敏捷豁免DC16；失敗12d10（平均66）閃電傷害，成功半傷。"
+    ),
+    ("Behir", "bonus", "Swallow"):(
+        "043f0e4173333158f7734b44b606cf8a61a21dbcc6a75d61182a093d1bd78e8f",
+        "吞噬：一名被自身擒抱的大型或更小生物敏捷豁免DC18；失敗吞入並解除擒抱（最多一名），期間目盲及束縛、對外部攻擊及效果具全掩護；怪物每回合開始受困者受6d6（平均21）酸蝕傷害。單回合受體內生物至少30傷害時，怪物須於該回合結束體質豁免DC14，失敗吐出至10呎內並倒地；怪物死亡解除束縛，花15呎移動力可離開並倒地。"
+    ),
+    ("Djinni", "trait", "Elemental Restoration"):(
+        "a329f33aa7171e6196241e4d426e282175e0480c53ebb5eae6e715cec3663593",
+        "元素復生：在氣元素位面外死亡時化為霧，1d4天後在氣元素位面某地獲得新身體並回滿HP復活。"
+    ),
+    ("Djinni", "trait", "Magic Resistance"):(
+        "0688885bf2425c75bca843ee909542674a1f38d67740d17500109c816beeaef4",
+        "魔法抗性：對抗法術及其他魔法效果的豁免具優勢。"
+    ),
+    ("Djinni", "trait", "Wishes"):(
+        "9eb8ec21dcc8e2cec95a6028e40e8d7a250aaa76585fb4e84d5533bedf2f4383",
+        "許願：30%機率會 Wish；若會，只能替以自身能理解方式許願的非元素精靈（genie）生物施放，不承受法術造成的壓力；施放三次後365天不可再用。"
+    ),
+    ("Djinni", "action", "Multiattack"):(
+        "be32234e16234193d42afdc0f959426717d474596942303b12b587ca780342f6",
+        "多重攻擊：進行三次風暴刃或風暴彈攻擊，可任意搭配。"
+    ),
+    ("Djinni", "action", "Storm Blade"):(
+        "12f840cdb16003f87a04e77a9b05a3ba09406fcf4e6e717fd2dd2b2a32d39306",
+        "風暴刃：近戰攻擊+9，觸及5呎；命中2d6+5（平均12）揮砍及2d6（平均7）閃電傷害。"
+    ),
+    ("Djinni", "action", "Storm Bolt"):(
+        "cc321b6bd7c9066bdbc734b095430b5d8f2845d6c664652ccd338f91e3520adb",
+        "風暴彈：遠程攻擊+9，射程120呎；命中3d8（平均13）雷鳴傷害，大型或更小生物倒地。"
+    ),
+    ("Djinni", "action", "Create Whirlwind"):(
+        "0ef942f9b700a9de97b2548c8c18c9aa40b4d66fbe34d6fad312ff92ae22f3ef",
+        "創造旋風：120呎內選一可見點，形成以該點為中心、半徑20呎高60呎圓柱，持續至專注結束；自身每回合開始可移動旋風至多20呎。旋風進入生物空間或生物進入旋風時力量豁免DC17（每回合僅一次，自身免疫），失敗在旋風內束縛且隨風移動；受困者每回合開始受6d6（平均21）雷鳴傷害，每回合結束重擲，成功解除。"
+    ),
+    ("Djinni", "spellcasting", "Spellcasting"):(
+        "0222eb0ccd115d9a16cb7d9656d4dbc841317e34b10806b4a9d6bb47d09e0762",
+        "施法：以魅力（DC17）施法，不需材料；隨意 Detect Evil and Good、Detect Magic；每天各2次 Create Food and Water（可用酒代水）、Tongues、Wind Walk；每天各1次 Creation、Gaseous Form、Invisibility、Major Image、Plane Shift。"
+    ),
+    ("Dragon Turtle", "trait", "Amphibious"):(
+        "dbedd7007057387dbcfdd120949d9208f0ef051568e4a6e971afa00bd32e1523",
+        "兩棲：可在空氣及水中呼吸。"
+    ),
+    ("Dragon Turtle", "action", "Multiattack"):(
+        "41e09061befca8c764f92af291f980cb58458d49d38c1c5aba90c7b9c01513f8",
+        "多重攻擊：進行三次咬擊，其中一次可換尾擊。"
+    ),
+    ("Dragon Turtle", "action", "Bite"):(
+        "134591a1baab343568d35b87394d1c39952f9c26d9accaa77fd5b893259c2c87",
+        "咬擊：近戰攻擊+13，觸及15呎；命中3d10+7（平均23）穿刺及2d6（平均7）火焰傷害；水下不提供對此火焰傷害的抗性。"
+    ),
+    ("Dragon Turtle", "action", "Tail"):(
+        "7f64bc157a024e0fe63499c6a05a75511c50b2ddc9db0f0ae58635dc5d9fa1bc",
+        "尾擊：近戰攻擊+13，觸及15呎；命中2d10+7（平均18）鈍擊傷害，巨型或更小生物倒地。"
+    ),
+    ("Dragon Turtle", "action", "Steam Breath {@recharge 5}"):(
+        "f9bd9e6bc07f6608ec21c193409dc693e1010b5139b0cffc1a1c7ae60399da2a",
+        "蒸汽吐息（充能5–6）：60呎錐形範圍每名生物體質豁免DC19；失敗16d6（平均56）火焰傷害，成功半傷；水下不提供對此火焰傷害的抗性。"
+    ),
+    ("Efreeti", "trait", "Elemental Restoration"):(
+        "03351698d7dde3acbf3dbd06f86d6485b3bd7b50b95fc422d168b3b4f0c395ba",
+        "元素復生：在火元素位面外死亡時化為灰燼，1d4天後在火元素位面某地獲得新身體並回滿HP復活。"
+    ),
+    ("Efreeti", "trait", "Magic Resistance"):(
+        "4271528d68e736d9c8980b64efbaa302be2dd5ba6b3b438b8058757e1e2090de",
+        "魔法抗性：對抗法術及其他魔法效果的豁免具優勢。"
+    ),
+    ("Efreeti", "trait", "Wishes"):(
+        "bedb7ebde47aad54f0922bd8936a2e9301c6bab35f222e85f6fa0bb039b3c3a0",
+        "許願：30%機率會 Wish；若會，只能替以自身能理解方式許願的非元素精靈（genie）生物施放，不承受法術造成的壓力；施放三次後365天不可再用。"
+    ),
+    ("Efreeti", "action", "Multiattack"):(
+        "fa1f0822be15818cbcecf70aadec6ffef4d46fb5d76ed203f2a179803857ba75",
+        "多重攻擊：進行三次熾熱刃或投擲火焰攻擊，可任意搭配。"
+    ),
+    ("Efreeti", "action", "Heated Blade"):(
+        "6e7282a67b4f6fc721b659a217af75088d8524db583079aad0e497dea1d720f1",
+        "熾熱刃：近戰攻擊+10，觸及5呎；命中2d6+6（平均13）揮砍及2d12（平均13）火焰傷害。"
+    ),
+    ("Efreeti", "action", "Hurl Flame"):(
+        "17c6306e26830842075f53f9c450469f957d54f0407d0eb95ad21551f808b31c",
+        "投擲火焰：遠程攻擊+8，射程120呎；命中7d6（平均24）火焰傷害。"
+    ),
+    ("Efreeti", "spellcasting", "Spellcasting"):(
+        "d4a9a77ff5883e4588cdac3bce02999928d40b7e7ae3bc55ff5a8b506b0e7713",
+        "施法：以魅力（DC16）施法，不需材料；隨意 Detect Magic、Elementalism；每天各1次 Gaseous Form、Invisibility、Major Image、Plane Shift、Tongues、Wall of Fire（7環版）。"
+    ),
+    ("Iron Golem", "trait", "Fire Absorption"):(
+        "e343bb35dbeaf59a546bf7d5431a9561cb0b99b121a615959f780a2fab164838",
+        "火焰吸收：受到火焰傷害時回復等於該傷害量的HP。"
+    ),
+    ("Iron Golem", "trait", "Immutable Form"):(
+        "31775da3f79a8735d0e030c50cd5cc308fa3cac0e652c977e70090fa148e523e",
+        "不變形態：不能變形。"
+    ),
+    ("Iron Golem", "trait", "Magic Resistance"):(
+        "a4aa4a5402e70715c2135b9e02bef36b19df5cc2e493cb30cc8c76547ad6040b",
+        "魔法抗性：對抗法術及其他魔法效果的豁免具優勢。"
+    ),
+    ("Iron Golem", "action", "Multiattack"):(
+        "1bcdf59952ccbe3e3098cdbc96a8e9c3b09201e6a73dc51f652955e9e99ce0ab",
+        "多重攻擊：進行兩次刃臂或烈焰彈攻擊，可任意搭配。"
+    ),
+    ("Iron Golem", "action", "Bladed Arm"):(
+        "47512f03dbe8f9fe0b61478ecd8217e58c57538bf6933e5be75e4a7ebb84fa06",
+        "刃臂：近戰攻擊+12，觸及10呎；命中3d8+7（平均20）揮砍及3d6（平均10）火焰傷害。"
+    ),
+    ("Iron Golem", "action", "Fiery Bolt"):(
+        "e95c02b8fe559c6ecf1e2cdb6abb537adbbef0bc4abe652d1abf3578ff71f5cd",
+        "烈焰彈：遠程攻擊+10，射程120呎；命中8d8（平均36）火焰傷害。"
+    ),
+    ("Iron Golem", "action", "Poison Breath {@recharge}"):(
+        "d82aac6543e162d0df3ac93b722622acd6368547d32bc3ff5d2ad04109bddd97",
+        "毒素吐息（充能6）：60呎錐形範圍各生物體質豁免DC18；失敗10d10（平均55）毒素傷害，成功半傷。"
+    ),
+    ("Kraken", "trait", "Amphibious"):(
+        "2e93b5a4a212669a5076ffd4a78c5d563dc3002742e06664b16a4720baabce45",
+        "兩棲：可在空氣及水中呼吸。"
+    ),
+    ("Kraken", "trait", "Legendary Resistance (4/Day, or 5/Day in Lair)"):(
+        "04e3783cf1e6c0f4ee90daf091bcd24581132f299cfc6bf8649cd3e74edd77a9",
+        "傳奇抗性：每天4次，巢穴內每天5次；豁免失敗可改為成功。"
+    ),
+    ("Kraken", "trait", "Siege Monster"):(
+        "95d36c7422041da9af5a212fcc230e267318deed8b852663872a0a5c05b739c9",
+        "攻城巨獸：對物件及建築造成雙倍傷害。"
+    ),
+    ("Kraken", "action", "Multiattack"):(
+        "adfc9a60586235e468c0d3d15f67335169b34cadf2904a7399a055b242d4d8b4",
+        "多重攻擊：進行兩次觸手攻擊並使用拋擲、閃電打擊或吞噬其中一項。"
+    ),
+    ("Kraken", "action", "Tentacle"):(
+        "13970b97ebe0b5949e6355b7cb408a48a6485b6a1e7346fe1f49ce566060697b",
+        "觸手：近戰攻擊+17，觸及30呎；命中4d6+10（平均24）鈍擊傷害，目標被十條觸手之一擒抱（逃脫DC20），期間束縛。"
+    ),
+    ("Kraken", "action", "Fling"):(
+        "b3968703a0075f273aaeab8fd6fa9fbfcb051467e38a137ac483fb95985e8289",
+        "拋擲：將被自身擒抱的大型或更小生物扔至60呎內可見且非空中的空間。被扔者及目的地內每名生物敏捷豁免DC25；失敗4d8（平均18）鈍擊傷害並倒地，成功僅半傷。"
+    ),
+    ("Kraken", "action", "Lightning Strike"):(
+        "cc15159060503bb6b2cb478a0ca1b553035821cedaa28aec7b3452ef1e065064",
+        "閃電打擊：120呎內一名可見生物敏捷豁免DC23；失敗6d10（平均33）閃電傷害，成功半傷。"
+    ),
+    ("Kraken", "action", "Swallow"):(
+        "a9c833d116f82d9fae85956e8e268234d89727067ec4587dfba44a53b8401826",
+        "吞噬：一名被自身擒抱的生物敏捷豁免DC25；失敗3d8+10（平均23）穿刺傷害，大型或更小者吞入並解除擒抱（最多四名）。期間束縛、對外部攻擊及效果具全掩護，目標每回合開始受7d6（平均24）酸蝕傷害。單回合被體內生物造成至少50點傷害，怪物於該回合結束體質豁免DC25，失敗吐出所有受困者至10呎內並倒地。怪物死亡解除束縛，花15呎移動力可離開並倒地。"
+    ),
+    ("Lich", "trait", "Legendary Resistance (4/Day, or 5/Day in Lair)"):(
+        "62582f00750fdc0390440bb866aa70e345e88a340127c25024e513c53e3cba0f",
+        "傳奇抗性：每天4次，巢穴內每天5次；豁免失敗可改為成功。"
+    ),
+    ("Lich", "trait", "Spirit Jar"):(
+        "8bcccc1cb4384cb5376850a68491eac464cf3d040f8631ea7b13796da405d9e5",
+        "靈魂容器：遭摧毀時若仍有靈魂容器，1d10天後在巢穴內無生物占據的空間形成新身體並回滿HP復活。"
+    ),
+    ("Lich", "action", "Multiattack"):(
+        "52c23e8e37d5028d10760144661b6198528a3b44690822009960ab90b2a73294",
+        "多重攻擊：進行三次異界爆發或麻痺觸碰攻擊，可任意搭配。"
+    ),
+    ("Lich", "action", "Eldritch Burst"):(
+        "33f1ba57306e7ee2416288baecd1e8bb0280628a3d392e3946949bcf382b1c2b",
+        "異界爆發：近戰或遠程攻擊+12，觸及5呎或射程120呎；命中4d12+5（平均31）力場傷害。"
+    ),
+    ("Lich", "action", "Paralyzing Touch"):(
+        "7201b389427e83578677b60736c341848dd6ac392017e2c4dfab5f109348c3f4",
+        "麻痺觸碰：近戰攻擊+12，觸及5呎；命中3d6+5（平均15）寒冷傷害，並麻痺至巫妖下回合開始。"
+    ),
+    ("Lich", "spellcasting", "Spellcasting"):(
+        "d14c2f3290125a4bfbc5c89131ad9e0b0d27979e169b5f87b183a150795639bc",
+        "施法：以智力（DC20）施法；隨意 Detect Magic、Detect Thoughts、Dispel Magic、Fireball（5環版）、Invisibility、Lightning Bolt（5環版）、Mage Hand、Prestidigitation；每天各2次 Animate Dead、Dimension Door、Plane Shift；每天各1次 Chain Lightning、Finger of Death、Power Word Kill、Scrying。"
+    ),
+    ("Lich", "spellcasting", "Protective Magic"):(
+        "252e61e8436567e549a807c1305318b1b5ccd3d7868412a54dfd42d6c87dfed0",
+        "防護魔法：符合相應法術觸發條件時以反應施展 Counterspell 或 Shield，沿用智力施法。"
+    ),
+    ("Mummy Lord", "trait", "Legendary Resistance (3/Day, or 4/Day in Lair)"):(
+        "83cd4f1cd8319250b8dc66a33860a1fc085903ad22134bfca3301ff07b4bf039",
+        "傳奇抗性：每天3次，巢穴內每天4次；豁免失敗可改為成功。"
+    ),
+    ("Mummy Lord", "trait", "Magic Resistance"):(
+        "a306caa95c0afcc0cc35e19a1f5cfd733214bc6f32770f487ccbbbd00b5b86cd",
+        "魔法抗性：對抗法術及其他魔法效果的豁免具優勢。"
+    ),
+    ("Mummy Lord", "trait", "Undead Restoration"):(
+        "7638b8327c9b88387c213abe3641fcd9587af08618627e8c35148702cff160df",
+        "不死復生：遭摧毀時若心臟完好，24小時後於巢穴內無生物占據空間獲新身體並回滿HP復活。心臟為微型物件，AC17、HP10，免疫火焰以外所有傷害。"
+    ),
+    ("Mummy Lord", "action", "Multiattack"):(
+        "38b594a6893da399bcf1edf932c6d4411ec12ff0056c2152ec2ddc545762a79f",
+        "多重攻擊：使用一次腐朽之拳或引導負能量，並使用驚駭凝視。"
+    ),
+    ("Mummy Lord", "action", "Rotting Fist"):(
+        "3c16467bed3138ed5bbc614a2d59449243bd41a1672e10296cda910a54c97328",
+        "腐朽之拳：近戰攻擊+9，觸及5呎；命中2d10+4（平均15）鈍擊及3d6（平均10）暗蝕傷害；生物受詛咒，期間不能回復HP、長休無收益，每經過24小時HP上限減3d6（平均10）；因這次攻擊HP歸0即死亡化為塵土。"
+    ),
+    ("Mummy Lord", "action", "Channel Negative Energy"):(
+        "22b2e8762bdd27c36615ca2098d600fcbe3caac355961396d9e2ae43d8cadcbc",
+        "引導負能量：遠程攻擊+9，射程60呎；命中6d6+4（平均25）暗蝕傷害。"
+    ),
+    ("Mummy Lord", "action", "Dreadful Glare"):(
+        "f5148a4c4ecff0634508b8989a8d0f1aed3b4813c6b8db0561847a175c63e7d7",
+        "驚駭凝視：60呎內一名可見生物感知豁免DC17；失敗6d6+4（平均25）心靈傷害，並麻痺至木乃伊下回合結束。"
+    ),
+    ("Mummy Lord", "reaction", "Whirlwind of Sand"):(
+        "ce0a03721b098c70e1c5912fe628e1f2c9193f06b531457626dd4d525e383691",
+        "沙塵旋風：被攻擊檢定命中時，以反應使對該次攻擊AC+2，可能使其未命中，並傳送至60呎內可見且無生物占據空間；目的地5呎內選任意可見生物使其目盲至木乃伊下回合結束。"
+    ),
+    ("Mummy Lord", "spellcasting", "Spellcasting"):(
+        "5e2bf681f782965571c44ca2d85c4000b91913c04290f38c27ed877d50401387",
+        "施法：以感知（DC17、法術攻擊+9）施法，不需材料；隨意 Dispel Magic、Thaumaturgy；每天各1次 Animate Dead、Harm、Insect Plague（7環版）。"
+    ),
+    ("Planetar", "trait", "Divine Awareness"):(
+        "b8cfa163f4e2314fbb9a50c7d4a0f86f0fa11ea4693d939fc49f9ef079969d7d",
+        "神聖洞察：聽見謊言時能辨識。"
+    ),
+    ("Planetar", "trait", "Exalted Restoration"):(
+        "f19bdcdfafaa9b12adbdf536f4388a5d1f295f691e0d216d00f108334725b1ad",
+        "天界復生：在天堂山之外死亡，身體消失，立即於天堂山某地獲新身體並回滿HP復活。"
+    ),
+    ("Planetar", "trait", "Magic Resistance"):(
+        "bc00e48fc2e761c06d715dce5155442f19b2324b3e8e06b438189688c9fe7641",
+        "魔法抗性：對抗法術及其他魔法效果的豁免具優勢。"
+    ),
+    ("Planetar", "action", "Multiattack"):(
+        "6e30a226b1ec36d83bcf9d4167ea3fdcd036dc53398e0186082bb57af4b779f7",
+        "多重攻擊：進行三次光耀劍攻擊，或兩次神聖爆發。"
+    ),
+    ("Planetar", "action", "Radiant Sword"):(
+        "fc968f2192388f63897de393102930ab6b0936e76798b0f296d980ddaa785d39",
+        "光耀劍：近戰攻擊+12，觸及10呎；命中2d6+7（平均14）揮砍及4d8（平均18）光耀傷害。"
+    ),
+    ("Planetar", "action", "Holy Burst"):(
+        "638aa692e7454774e846b0fcafd38c18bad81fd0870eb6ec1a93459c7e3c4b80",
+        "神聖爆發：選120呎內一個可見點，以該點為中心半徑20呎球狀範圍內每名敵人敏捷豁免DC20；失敗7d6（平均24）光耀傷害，成功半傷。"
+    ),
+    ("Planetar", "spellcasting", "Spellcasting"):(
+        "0a99ae8e906cfbd83ab9d1c9e647085a5dd433ecf32ebd5f95cf3c6c78a9d78a",
+        "施法：以魅力（DC20）施法，不需材料；隨意 Detect Evil and Good；每天各1次 Commune、Control Weather、Dispel Evil and Good、Raise Dead。"
+    ),
+    ("Planetar", "spellcasting", "Divine Aid (2/Day)"):(
+        "28946bff1865757be9f24368820584d35750f28d8c3de95cf9c3cfdde8b0e3f3",
+        "神聖支援（每天共2次）：附贈動作施展 Cure Wounds、Invisibility、Lesser Restoration 或 Remove Curse，沿用魅力施法。"
+    ),
+    ("Purple Worm", "trait", "Tunneler"):(
+        "d1a207c008f09533bd0ccadf9f020d6b8f0d6945ae6aea7dfedc3719054c8e86",
+        "掘穴：可以一半掘穴速度穿過堅硬岩石，留下直徑10呎隧道。"
+    ),
+    ("Purple Worm", "action", "Multiattack"):(
+        "29979f317b4ac748920ff9e780f8a8990091ddef4d368a00037db405ed0b8c79",
+        "多重攻擊：進行一次咬擊與一次尾螫。"
+    ),
+    ("Purple Worm", "action", "Bite"):(
+        "ab9726ddd9954b7fdb45c0821f4fc25e0799e91de5c736351a1ff0e3f4e29870",
+        "咬擊：近戰攻擊+14，觸及10呎；命中3d8+9（平均22）穿刺傷害；大型或更小生物擒抱（逃脫DC19），期間束縛。"
+    ),
+    ("Purple Worm", "action", "Tail Stinger"):(
+        "4ed9c12a42ad1423f9c7de0fa8c95d007a7df4e4871adbbf91d735c5700412c8",
+        "尾螫：近戰攻擊+14，觸及10呎；命中2d6+9（平均16）穿刺及10d6（平均35）毒素傷害。"
+    ),
+    ("Purple Worm", "bonus", "Swallow"):(
+        "e54e377b47e4594ce760d8e5cb5bd5f38d565b3333edfac234ea62d43e78abe5",
+        "吞噬：一名被自身擒抱的大型或更小生物力量豁免DC19；失敗被吞入並解除擒抱（最多三名），期間目盲及束縛、對外部攻擊及效果具全掩護；蟲每回合開始受困者受5d6（平均17）酸蝕傷害。單回合被體內生物造成至少30傷害時，蟲於該回合結束體質豁免DC21，失敗吐出所有受困者至5呎內並倒地。蟲死亡解除束縛，花20呎移動力可離開並倒地。"
+    ),
+    ("Rakshasa", "trait", "Greater Magic Resistance"):(
+        "005249cebfe0aa29d4d303c3652e0a29c68d24bae138f6ffe97e04aaf9744170",
+        "高等魔法抗性：對法術及其他魔法效果豁免自動成功，法術攻擊檢定自動未命中；未經它允許，法術無法遠端觀察或偵測其思想、生物類型及陣營。"
+    ),
+    ("Rakshasa", "trait", "Fiendish Restoration"):(
+        "2af59ebf015bdd3f363fddb1b0b79785a4dd5a808eeb23368809f653729a9337",
+        "邪魔復生：在九層地獄之外死亡時身體化為膿液，立即於九層地獄某處獲新身體並回滿HP復活。"
+    ),
+    ("Rakshasa", "action", "Multiattack"):(
+        "2a1a2b55abb2ec21fab01168f164b4246770a47c92ef131d7eafbe18d49ca8d3",
+        "多重攻擊：進行三次詛咒觸碰。"
+    ),
+    ("Rakshasa", "action", "Cursed Touch"):(
+        "7e2fd2d6e4b639c5c3ad40efbc451e63f85bd3d6faa907e29750f5f3c619a1ce",
+        "詛咒觸碰：近戰攻擊+10，觸及5呎；命中2d6+5（平均12）揮砍及3d12（平均19）暗蝕傷害；生物受詛咒，期間短休與長休皆無收益。"
+    ),
+    ("Rakshasa", "action", "Baleful Command {@recharge 5}"):(
+        "10fefaccd254d4c1bea5f4a8d0b486117362097c49fa85e1ea7611fa1dcf1edd",
+        "惡意命令（充能5–6）：自身30呎光環內每名敵人感知豁免DC18；失敗8d6（平均28）心靈傷害，並恐懼及失能至羅剎下回合開始。"
+    ),
+    ("Rakshasa", "spellcasting", "Spellcasting"):(
+        "279862c28861062a4d49700fcf521d6074d6e9c0ffb7b02130f4df86bb650c56",
+        "施法：以魅力（DC18）施法，不需材料；隨意 Detect Magic、Detect Thoughts、Disguise Self、Mage Hand、Minor Illusion；每天各1次 Fly、Invisibility、Major Image、Plane Shift。"
+    ),
+    ("Remorhaz", "trait", "Heat Aura"):(
+        "7e6d5a2e546098a5d34cbd7c8340f9a23fab69e93d1088ec4cb78481748e16b2",
+        "高熱光環：自身每回合結束，5呎光環內每名生物受3d10（平均16）火焰傷害。"
+    ),
+    ("Remorhaz", "action", "Bite"):(
+        "42f4975cb6051a7da720776406758ef81ee0e8151bdcc74591c12374dac94a59",
+        "咬擊：近戰攻擊+11，觸及10呎；命中2d10+7（平均18）穿刺及4d6（平均14）火焰傷害；大型或更小生物被擒抱（逃脫DC17），期間束縛。"
+    ),
+    ("Remorhaz", "bonus", "Swallow"):(
+        "8825568c2993ea418be5f56289a8b9342353b84a16576e8c0f58755a92bd18ad",
+        "吞噬：一名被自身擒抱的大型或更小生物力量豁免DC19；失敗吞入並解除擒抱（最多兩名），期間目盲及束縛、對外部攻擊及效果具全掩護；怪物每回合開始受困者受3d6（平均10）酸蝕及3d6（平均10）火焰傷害。若單回合被體內生物造成至少30傷害，怪物於該回合結束體質豁免DC15，失敗吐出全體至5呎內並倒地。怪物死亡解除束縛，花15呎移動力離開並倒地。"
+    ),
+    ("Roc", "action", "Multiattack"):(
+        "f141e8cf1765a57976fb3365e695530f27db038a4ea1fa27d40a0488f31e4933",
+        "多重攻擊：進行兩次喙擊，其中一次可換利爪攻擊。"
+    ),
+    ("Roc", "action", "Beak"):(
+        "9398b77e5e695a23dc9bbbad85cee7cde8955ae475b49337951724be1db9cb61",
+        "喙擊：近戰攻擊+13，觸及10呎；命中3d12+9（平均28）穿刺傷害。"
+    ),
+    ("Roc", "action", "Talons"):(
+        "4284b62b063d2fee80fccf7dad5ce4230befd046257781546740b967a3331490",
+        "利爪：近戰攻擊+13，觸及5呎；命中4d6+9（平均23）揮砍傷害；巨型或更小生物被雙爪擒抱（逃脫DC19），期間束縛。"
+    ),
+    ("Roc", "bonus", "Swoop {@recharge 5}"):(
+        "52775bba7e035b2e024edfb30199b4193aa3774eb3da3661cad42571b3eac242",
+        "飛掠（充能5–6）：已擒抱生物時，可飛行至多飛行速度的一半且不引發藉機攻擊，然後放開該生物。"
+    ),
+    ("Salamander", "trait", "Fire Aura"):(
+        "c94b2844620b9172b7bdc1124c8d963fe2e92ff4babd6010b944ccf6d0f33a54",
+        "烈焰光環：自身每回合結束，對5呎光環內任選生物造成2d6（平均7）火焰傷害。"
+    ),
+    ("Salamander", "action", "Multiattack"):(
+        "f1f4254c8d09f13be02b8a87f9fe42e9fcc8a6e281656740b5de59a6350dc8de",
+        "多重攻擊：進行兩次烈焰矛攻擊，其中一次可換絞纏。"
+    ),
+    ("Salamander", "action", "Flame Spear"):(
+        "967712301dee9c7436e6ca06fd801549c274c9dac822b4af07b4bcf68148b657",
+        "烈焰矛：近戰或遠程攻擊+7，觸及5呎或射程20/60呎；命中2d8+4（平均13）穿刺及2d6（平均7）火焰傷害；遠程攻擊後矛立即魔法返回。"
+    ),
+    ("Salamander", "action", "Constrict"):(
+        "01cb8e59621924ceecc388326270b8090a98a88a97750163f2862ad959bcb56d",
+        "絞纏：10呎內一名可見的大型或更小生物力量豁免DC15；失敗2d6+4（平均11）鈍擊及2d6（平均7）火焰傷害，擒抱（逃脫DC14），期間束縛。"
+    ),
+    ("Stone Golem", "trait", "Immutable Form"):(
+        "31775da3f79a8735d0e030c50cd5cc308fa3cac0e652c977e70090fa148e523e",
+        "不變形態：不能變形。"
+    ),
+    ("Stone Golem", "trait", "Magic Resistance"):(
+        "a4aa4a5402e70715c2135b9e02bef36b19df5cc2e493cb30cc8c76547ad6040b",
+        "魔法抗性：對抗法術及其他魔法效果的豁免具優勢。"
+    ),
+    ("Stone Golem", "action", "Multiattack"):(
+        "5bbd1c15db22bc7fce1a971a504eb92d3207251e09483c6d332783ac919ec38d",
+        "多重攻擊：進行兩次重擊或力場彈攻擊，可任意搭配。"
+    ),
+    ("Stone Golem", "action", "Slam"):(
+        "3ee555ce9bdfac70e8f11f6cf0cdf7577f4bb2018595b4abf693f8f56092003d",
+        "重擊：近戰攻擊+10，觸及5呎；命中2d8+6（平均15）鈍擊及2d8（平均9）力場傷害。"
+    ),
+    ("Stone Golem", "action", "Force Bolt"):(
+        "af5cb7709e197247f8b0e5003a8cd0e96b3e2d4dbb66817d2ea5acd809707aa8",
+        "力場彈：遠程攻擊+9，射程120呎；命中4d10（平均22）力場傷害。"
+    ),
+    ("Stone Golem", "spellcasting", "Slow {@recharge 5}"):(
+        "bb3d46abc0defa4b51227ec5f3786651fa7f5c47419795273f2c28c0d410305c",
+        "遲緩（充能5–6）：附贈動作以體質（DC17）施展 Slow，不需任何施法成分。"
+    ),
+    ("Treant", "trait", "Siege Monster"):(
+        "8d9613ee8ff08b42fe543efc3b2dd9e56d9d1a972cf64d83bc00c3ea4831c9ba",
+        "攻城巨獸：對物件及建築造成雙倍傷害。"
+    ),
+    ("Treant", "action", "Multiattack"):(
+        "b7489fb40d92bde8634de999ef0554540a2601f63e37acc6d430eb9db8976f97",
+        "多重攻擊：進行兩次重擊。"
+    ),
+    ("Treant", "action", "Slam"):(
+        "70cd0d2c79c9c8a681751d1b0818ac6efb23f08cdebf7dde44f3a41c2b90a2eb",
+        "重擊：近戰攻擊+10，觸及5呎；命中3d6+6（平均16）鈍擊傷害。"
+    ),
+    ("Treant", "action", "Hail of Bark"):(
+        "63392f6a9ec821988595f5111c39a11328f2dfe6260b2dba3298bb6176e8257c",
+        "樹皮彈雨：遠程攻擊+10，射程180呎；命中4d10+6（平均28）穿刺傷害。"
+    ),
+    ("Treant", "action", "Animate Trees (1/Day)"):(
+        "3fd129385017609d1cd10f5e7500e8c7d6c110cb439112aae9fb4c683aedaaf4",
+        "活化樹木（每天1次）：活化60呎內最多兩棵可見樹木，沿用樹人數值卡但智力、魅力皆1，不能說話及使用本能力。與樹人同先攻、緊接其回合行動並服從命令。持續1天，或活化樹／樹人死亡或距樹人超過120呎時結束，若可能重新扎根。"
+    ),
+    ("Vampire", "trait", "Legendary Resistance (3/Day, or 4/Day in Lair)"):(
+        "aa6dc5765c362cb7060749cafea33b678446e2f3efa2f85563fdbb02c35667bd",
+        "傳奇抗性：每天3次，巢穴內每天4次；豁免失敗可改為成功。"
+    ),
+    ("Vampire", "trait", "Misty Escape"):(
+        "1237d3a8b6c09d217ee0c97a18832a4606b6aa780142d3c6d31ea2e3b7d9cfb5",
+        "霧化逃脫：休息地之外HP降至0時，無需動作以變形能力化霧，無法變形則摧毀。0HP霧形不能恢復吸血鬼形態，須2小時內到休息地否則摧毀；到達後恢復原形且麻痺至回復HP，待滿1小時回復1HP。"
+    ),
+    ("Vampire", "trait", "Spider Climb"):(
+        "4c69c3d1a129d7c8d627902afd1be599f9816b9d3d9fd3b4c411f5442ec5b2a7",
+        "蛛行：攀爬困難表面或天花板不需屬性檢定。"
+    ),
+    ("Vampire", "trait", "Vampire Weakness"):(
+        "bc9d589bcf0e3ee01cf61b7a8cdf739c3e0d68e006b4a85a0f53ff343374b66d",
+        "吸血鬼弱點：住處沒有住客邀請則不可進入；流水中結束回合受20酸蝕；在休息地失能時心臟被具穿刺傷害的武器刺入即麻痺至拔除（並非直接死亡）；日光中開始回合受20光耀，在日光中攻擊及屬性檢定具劣勢。"
+    ),
+    ("Vampire", "action", "Multiattack (Vampire Form Only)"):(
+        "636d19d009e80bff3441f1392fd4c673b6a4fdd1b491df03c74b961f9a3b81d0",
+        "多重攻擊（僅原形）：進行兩次墓穴打擊及咬擊。"
+    ),
+    ("Vampire", "action", "Grave Strike (Vampire Form Only)"):(
+        "c900c3ed7160373f8cf9efd01120dcf3544602a92fab308a0aed9da738ff7003",
+        "墓穴打擊（僅原形）：近戰攻擊+9，觸及5呎；命中1d8+4（平均8）鈍擊及2d6（平均7）暗蝕傷害，大型或更小生物被雙手之一擒抱（逃脫DC14）。"
+    ),
+    ("Vampire", "action", "Bite (Bat or Vampire Form Only)"):(
+        "32898863e4f5b29716023358ba65735672436f8cdcb0cf350e296cf498f5cb52",
+        "咬擊（蝙蝠或原形）：5呎內一名自願、被擒抱、失能或束縛生物體質豁免DC17；失敗1d4+4（平均6）穿刺及3d8（平均13）暗蝕傷害，HP上限減少等於實際暗蝕傷害，吸血鬼回復相同數值HP。類人生物因此傷害歸0且下葬後，下次日落成為受其控制的吸血鬼衍體。"
+    ),
+    ("Vampire", "bonus", "Shape-Shift"):(
+        "2d9a1040142735499c9eab9b5765ae12c86edc3d1887b996a17e60dc20b7b080",
+        "變形：不在日光或流水中時變微型蝙蝠（速度5呎、飛行30呎）、中型霧團（速度5呎、飛行20呎可懸浮）或恢復原形，穿戴物一同變形。蝙蝠不能說話，除體型及速度外數值不變；霧形不能用動作、說話或操作物件，無重量，可佔據敵人空間，可穿過空氣能通過的空隙但不能穿液體；除日光傷害外具所有傷害抗性。"
+    ),
+    ("Vampire", "spellcasting", "Charm {@recharge 5}"):(
+        "e14df8383cc1d38954a356b2cc91860baefb053a82d2cf813ff6d163ee43b65a",
+        "魅惑（充能5–6）：附贈動作以魅力（DC17）施展 Charm Person，不需任何施法成分，持續24小時。被魅惑者自願接受吸血鬼咬擊，咬擊傷害不解除法術；結束後目標不知道自己曾被魅惑。"
+    ),
+    ("Archelon", "trait", "Amphibious"):(
+        "5679a02a45a6a27951fc2b8f18adaa53887b1083da01e72bddc1e505bd96867a",
+        "兩棲：可在空氣及水中呼吸。"
+    ),
+    ("Archelon", "action", "Multiattack"):(
+        "d44ad54d4ef987c0cc4cdc700fb0e106a218d72022384842f8b2718048970e5b",
+        "多重攻擊：進行兩次咬擊。"
+    ),
+    ("Archelon", "action", "Bite"):(
+        "2b75f734ba24ea2dcfb0669ae1f88b893887a2528e7eb5f31ef5a5c5ccfbd34c",
+        "咬擊：近戰攻擊+6，觸及5呎；命中3d6+4（平均14）穿刺傷害。"
+    ),
+    ("Baboon", "trait", "Pack Tactics"):(
+        "2008dfcfb2a91a6237d9de60f2d2a4601ee119131e2b5ba9387d77f3f1f86fde",
+        "集群戰術：目標5呎內有至少一名未失能盟友時，對目標攻擊檢定具優勢。"
+    ),
+    ("Baboon", "action", "Bite"):(
+        "ed0737e9b589f93fd6aca80228f3276a3e629067cbe1d84eec8040c56b170943",
+        "咬擊：近戰攻擊+1，觸及5呎；命中1d4-1（平均1）穿刺傷害。"
+    ),
+    ("Badger", "action", "Bite"):(
+        "e71eb65ff8c59d4efd7ce7d09d69bc0cdbccba914090ba3fb0a1b75df0babbcc",
+        "咬擊：近戰攻擊+2，觸及5呎；命中1點穿刺傷害。"
+    ),
+    ("Bat", "action", "Bite"):(
+        "df5d64ecd6f05215f3e485e2f5b4ef8d342c0c3aa2809df61befb53ed07e685c",
+        "咬擊：近戰攻擊+4，觸及5呎；命中1點穿刺傷害。"
+    ),
+    ("Blood Hawk", "trait", "Pack Tactics"):(
+        "1bfda6d1b4a171bb909986a46a3c7c70bb240fb2bf38a8ed6fb3a2a5d459dbf3",
+        "集群戰術：目標5呎內有至少一名未失能盟友時，對目標攻擊檢定具優勢。"
+    ),
+    ("Blood Hawk", "action", "Beak"):(
+        "32508ecb7fa9f8dcd697919ae307ac49ca43a7020a98c685e9172bc09b45cec8",
+        "喙擊：近戰攻擊+4，觸及5呎；命中1d4+2（平均4）穿刺傷害；若目標已重傷，改為1d8+2（平均6）穿刺傷害。"
+    ),
+    ("Camel", "action", "Bite"):(
+        "c5bc0924ef52d6220dfefc75a4392a0f2b2d56eb8cc2641f346947c02fc2a61c",
+        "咬擊：近戰攻擊+4，觸及5呎；命中1d4+2（平均4）鈍擊傷害。"
+    ),
+    ("Cat", "trait", "Jumper"):(
+        "39ec625121478bfe33e0a7b2dde4e217d7ea8875443fef3baf64f190438d4025",
+        "跳躍：跳躍距離以敏捷而非力量決定。"
+    ),
+    ("Cat", "action", "Scratch"):(
+        "58612286e957ea98c1a8c9f94498af15ff40029cf64c8490c500231adcf8b49e",
+        "抓擊：近戰攻擊+4，觸及5呎；命中1點揮砍傷害。"
+    ),
+    ("Crab", "trait", "Amphibious"):(
+        "79d8948dba6a5fa68af6c41626724806873a9f68b3eaf34020fcbce2c14f010f",
+        "兩棲：可在空氣及水中呼吸。"
+    ),
+    ("Crab", "action", "Claw"):(
+        "3361fc0a3eb5476235add9425a6fc1bcd4da12b90685a1a11ac30811ef00510b",
+        "爪擊：近戰攻擊+2，觸及5呎；命中1點鈍擊傷害。"
+    ),
+    ("Deer", "trait", "Agile"):(
+        "8edc0466c7a559489718f3f2be4270322f7adeafed1d61022f3a34f7fb667ea8",
+        "敏捷移動：離開敵人觸及不引發藉機攻擊。"
+    ),
+    ("Deer", "action", "Ram"):(
+        "f62c965edba19ae96c9a5724774077731b9a0a8dc6e05350b158b455bf3f6e39",
+        "衝撞：近戰攻擊+2，觸及5呎；命中1d4（平均2）鈍擊傷害。"
+    ),
+    ("Draft Horse", "action", "Hooves"):(
+        "ae43ba7a9cc424e092eeed3b93065d9fe525993e59312c8661b725cac976bedb",
+        "蹄擊：近戰攻擊+6，觸及5呎；命中1d4+4（平均6）鈍擊傷害。"
+    ),
+    ("Eagle", "action", "Talons"):(
+        "8d8205061ca765552958bc599807bc1aab87eecf06c85a8fedeb7e950c93e862",
+        "利爪：近戰攻擊+4，觸及5呎；命中1d4+2（平均4）揮砍傷害。"
+    ),
+    ("Elk", "action", "Ram"):(
+        "2344dda12df333b33ad53e7fc1e23c3ef25d1e9e86344ad8388bc481f0778a2c",
+        "衝撞：近戰攻擊+5，觸及5呎；命中1d6+3（平均6）鈍擊傷害。若命中大型或更小生物前立即直線靠近至少20呎，再受1d6（平均3）鈍擊傷害且倒地。"
+    ),
+    ("Frog", "trait", "Amphibious"):(
+        "693d51a393d1e0b1c06a0c32b3bfaa125ae5b35be54c3b35d0d9ead530ef0468",
+        "兩棲：可在空氣及水中呼吸。"
+    ),
+    ("Frog", "trait", "Standing Leap"):(
+        "f21880b2a8cd879afdda2e5ccac9a742b0b2abfe96a806b9bec0ea6210f92ce2",
+        "立定跳躍：不論有無助跑，跳遠至多10呎、跳高至多5呎。"
+    ),
+    ("Frog", "action", "Bite"):(
+        "e0ecf953878cf0a4605c73819fd07a86f32bd136804d691008b9bcb83a0f4c13",
+        "咬擊：近戰攻擊+3，觸及5呎；命中1點穿刺傷害。"
+    ),
+    ("Giant Crab", "trait", "Amphibious"):(
+        "79d8948dba6a5fa68af6c41626724806873a9f68b3eaf34020fcbce2c14f010f",
+        "兩棲：可在空氣及水中呼吸。"
+    ),
+    ("Giant Crab", "action", "Claw"):(
+        "bd50f38b4f30155049c4bfe8493c5a78dba37e4fb2d22f066d8a8ce731abc7ef",
+        "鉗擊：近戰攻擊+3，觸及5呎；命中1d6+1（平均4）鈍擊傷害，中型或更小生物被兩鉗之一擒抱（逃脫DC11）。"
+    ),
+    ("Giant Fire Beetle", "trait", "Illumination"):(
+        "e2259340966a6b52c8a4bcc1c3a6e747c086bdb9da808fe209a18373c767236d",
+        "照明：半徑10呎明亮光照，再向外10呎微光。"
+    ),
+    ("Giant Fire Beetle", "action", "Bite"):(
+        "0500f5fa7e8aa23c7b6ca7274b9764b7d1b350fff9512ecc48a1e4155c2f47c1",
+        "咬擊：近戰攻擊+1，觸及5呎；命中1點火焰傷害。"
+    ),
+    ("Giant Goat", "action", "Ram"):(
+        "0f4fb1232225e169210f8a347a700f7e383139808827d5651dd3697e1e13920a",
+        "衝撞：近戰攻擊+5，觸及5呎；命中1d6+3（平均6）鈍擊傷害。若命中大型或更小生物前立即直線靠近至少20呎，再受2d4（平均5）鈍擊傷害且倒地。"
+    ),
+    ("Giant Seahorse", "trait", "Water Breathing"):(
+        "eb7f34d10daf5f3bc289331963ccf086ac3c5514481d47a7aeef59301b25a9c5",
+        "水下呼吸：只能在水中呼吸。"
+    ),
+    ("Giant Seahorse", "action", "Ram"):(
+        "5ff991da8dc4e0ff943bcd41e4728c16599ad18eee0270c46d6721d2cf7f9882",
+        "衝撞：近戰攻擊+4，觸及5呎；命中2d6+2（平均9）鈍擊；若命中前立即直線靠近目標至少20呎，改為2d8+2（平均11）鈍擊傷害。"
+    ),
+    ("Giant Seahorse", "bonus", "Bubble Dash"):(
+        "324defda35a96ff5f1333559c5b596b3914e97e639d7638bc46ac58f8e135bce",
+        "氣泡疾行：水下以附贈動作移動至多游泳速度的一半，不引發藉機攻擊。"
+    ),
+    ("Giant Vulture", "trait", "Pack Tactics"):(
+        "7852230bb5b8ceec7ee96b3ae6fec814b4968f681d5bd8e22abbe69d8862afe4",
+        "集群戰術：目標5呎內有至少一名未失能盟友時，對目標攻擊檢定具優勢。"
+    ),
+    ("Giant Vulture", "action", "Gouge"):(
+        "1b5cb024057d833669983f125354b10c89bfc912b6b0e680fd402022d358e2e3",
+        "啄挖：近戰攻擊+4，觸及5呎；命中2d6+2（平均9）穿刺傷害，目標中毒至自己下回合結束。"
+    ),
+    ("Giant Weasel", "action", "Bite"):(
+        "bcb58c8f8fc1427247f8ec72642e32ede60b2b186e669d6c0e632d49719ee490",
+        "咬擊：近戰攻擊+5，觸及5呎；命中1d4+3（平均5）穿刺傷害。"
+    ),
+    ("Goat", "action", "Ram"):(
+        "e700ba1278e09b8940a523da661467ee47eb64e2fc1805d7f827874e35078e74",
+        "衝撞：近戰攻擊+2，觸及5呎；命中1點鈍擊，若命中前立即直線靠近至少20呎，改為1d4（平均2）鈍擊傷害。"
+    ),
+    ("Goblin Boss", "action", "Scimitar"):(
+        "0e1f2482e91f21dd05d309b2a51e21fec17286cdfa4a0e6e2e015eba4dfaf689",
+        "彎刀：近戰攻擊+4，觸及5呎；命中1d6+2（平均5）揮砍傷害；若該攻擊檢定具優勢，再造成1d4（平均2）揮砍傷害。"
+    ),
+    ("Goblin Boss", "action", "Shortbow"):(
+        "ba4946807203e7cf8314bdca60d7a8ad88cc9d6ae7c16ae0d91a86a3ad7e6512",
+        "短弓：遠程攻擊+4，射程80/320呎；命中1d6+2（平均5）穿刺傷害；若該攻擊檢定具優勢，再造成1d4（平均2）穿刺傷害。"
+    ),
+    ("Goblin Boss", "bonus", "Nimble Escape"):(
+        "00bf2d03e41de493096f704803e1508d002630fab507b5479f849229ff94945c",
+        "靈巧脫身：以附贈動作撤離或躲藏。"
+    ),
+    ("Harpy", "action", "Claw"):(
+        "5277fa6dff27bf7f1cf136cd22a4c701445b21936c1cd4b5dbab635ac85afee2",
+        "爪擊：近戰攻擊+3，觸及5呎；命中2d4+1（平均6）揮砍傷害。"
+    ),
+    ("Hawk", "action", "Talons"):(
+        "97564b78550a6c2baa2d523cb17e124a0c0d8a6a6d796a5f49a82eb98c695c40",
+        "利爪：近戰攻擊+5，觸及5呎；命中1點揮砍傷害。"
+    ),
+    ("Hippopotamus", "trait", "Hold Breath"):(
+        "95cbd9ae77c956b3f6db0558e1f178803d828e739f290d2ba106025a3f6cf8fd",
+        "閉氣：可閉氣10分鐘。"
+    ),
+    ("Hippopotamus", "action", "Multiattack"):(
+        "cd8c561991f3fede5ff02d86bd5f1373cb9b2545c37192d0236961156930afc5",
+        "多重攻擊：進行兩次咬擊。"
+    ),
+    ("Hippopotamus", "action", "Bite"):(
+        "eeb696494f6e0d582f64eaaef285033d01a0c23b42dcb838a113eaa1a4c15c05",
+        "咬擊：近戰攻擊+7，觸及5呎；命中2d10+5（平均16）穿刺傷害。"
+    ),
+    ("Hobgoblin Captain", "action", "Multiattack"):(
+        "92fe77b400712f9d1b3df37b7b714d989144b6641713dd46ff93734e2ffd0f53",
+        "多重攻擊：進行兩次巨劍或長弓攻擊，可任意搭配。"
+    ),
+    ("Hobgoblin Captain", "action", "Greatsword"):(
+        "284b88b6e2a522208d748c3e69be892878e1530bc9baa9fbf86250d41e176f62",
+        "巨劍：近戰攻擊+4，觸及5呎；命中2d6+2（平均9）揮砍及1d6（平均3）毒素傷害。"
+    ),
+    ("Hobgoblin Captain", "action", "Longbow"):(
+        "aa93fba9ccdad1388e9fa8f1b841c5beca5a32125d9c58c3b6b90937a8e81679",
+        "長弓：遠程攻擊+4，射程150/600呎；命中1d8+2（平均6）穿刺及2d4（平均5）毒素傷害。"
+    ),
+    ("Homunculus", "trait", "Telepathic Bond"):(
+        "12b73938bdfd6bdd4867dbf46f67b9f1dd423b5c1b4a5f296861c14992d0a4bb",
+        "心靈連結：與主人在同一存在位面時，雙方可心靈溝通。"
+    ),
+    ("Homunculus", "action", "Bite"):(
+        "ad312f8a48994f4ccc15032abd0bf9e91803c0c3b2bd5a7f8785ded0c1218cc6",
+        "咬擊：近戰攻擊+4，觸及5呎；命中1點穿刺傷害並體質豁免DC12；失敗中毒至魔寵下回合結束。失敗差距至少5時，中毒改為1分鐘，期間同時昏迷；受到傷害可提前解除昏迷。"
+    ),
+    ("Hyena", "trait", "Pack Tactics"):(
+        "fed2f67ebf5d5a62c60c830307fe0714a5190a87e3e9d54a2722c13fb4b1007c",
+        "集群戰術：目標5呎內有至少一名未失能盟友時，對目標攻擊檢定具優勢。"
+    ),
+    ("Hyena", "action", "Bite"):(
+        "57127610571b684b2bbd21de8bf96d741841ac64ecfdeb9cb2c60ee5463a107b",
+        "咬擊：近戰攻擊+2，觸及5呎；命中1d6（平均3）穿刺傷害。"
+    ),
+    ("Jackal", "action", "Bite"):(
+        "ed0737e9b589f93fd6aca80228f3276a3e629067cbe1d84eec8040c56b170943",
+        "咬擊：近戰攻擊+1，觸及5呎；命中1d4-1（平均1）穿刺傷害。"
+    ),
+    ("Lizard", "trait", "Spider Climb"):(
+        "ff736e0f4ad10fae3ec6aec2d641f58008b45d70d3d07579c76a7082b42ec05f",
+        "蛛行：攀爬困難表面及天花板無需屬性檢定。"
+    ),
+    ("Lizard", "action", "Bite"):(
+        "e71eb65ff8c59d4efd7ce7d09d69bc0cdbccba914090ba3fb0a1b75df0babbcc",
+        "咬擊：近戰攻擊+2，觸及5呎；命中1點穿刺傷害。"
+    ),
+    ("Mammoth", "action", "Multiattack"):(
+        "1c97b774d94073471ea279e5fb4ec80873a9657de1b69517f01f454395454c5a",
+        "多重攻擊：進行兩次獠牙撞擊。"
+    ),
+    ("Mammoth", "action", "Gore"):(
+        "2c906f74e69e954d32bc1744809fba2a23db720be56fc64b4c7c383209e9fd29",
+        "獠牙撞擊：近戰攻擊+10，觸及10呎；命中2d10+7（平均18）穿刺傷害。若命中巨型或更小生物前立即直線靠近至少20呎，目標倒地。"
+    ),
+    ("Mammoth", "bonus", "Trample"):(
+        "2b4ae53fe873713ae51fad04f76f6f3cf6aa8392cf6fdc739e2ef49e4a62f180",
+        "踐踏：5呎內一名倒地生物敏捷豁免DC18；失敗4d10+7（平均29）鈍擊傷害，成功半傷。"
+    ),
+    ("Mastiff", "action", "Bite"):(
+        "55f9af1cba7e1d45b95c7530b84da7290ce0649ea893baaeb27150d4e19b62d4",
+        "咬擊：近戰攻擊+3，觸及5呎；命中1d6+1（平均4）穿刺傷害；中型或更小生物倒地。"
+    ),
+    ("Merfolk Skirmisher", "trait", "Amphibious"):(
+        "d4fe25c8248e69bbd6e6517f4298e26b63cfd09fb55afdde90a10703b899de58",
+        "兩棲：可在空氣及水中呼吸。"
+    ),
+    ("Merfolk Skirmisher", "action", "Ocean Spear"):(
+        "6c4ff98f5c3eeeda1596a3c92424536e1bb46759b17db86e798f3950e5496461",
+        "海洋長矛：近戰或遠程攻擊+2，觸及5呎或射程20/60呎；命中1d6（平均3）穿刺及1d4（平均2）寒冷傷害，生物速度下降10呎至自己下回合結束；遠程攻擊後矛立即魔法返回。"
+    ),
+    ("Mule", "trait", "Beast of Burden"):(
+        "be952c26f12b0c74fe0be5e0d897be35f650857d1faa8fdbaf85946823df49f2",
+        "負重獸：計算負重能力時視為大一級體型。"
+    ),
+    ("Mule", "action", "Hooves"):(
+        "c5bc0924ef52d6220dfefc75a4392a0f2b2d56eb8cc2641f346947c02fc2a61c",
+        "蹄擊：近戰攻擊+4，觸及5呎；命中1d4+2（平均4）鈍擊傷害。"
+    ),
+    ("Mummy", "action", "Multiattack"):(
+        "0e005362770b4ca84c3dbb65bf4cee7fbe344c0b59c0c1830463d672b639975b",
+        "多重攻擊：進行兩次腐朽之拳，並使用驚駭凝視。"
+    ),
+    ("Mummy", "action", "Dreadful Glare"):(
+        "e564506c6c76576f514782c4ab34469e5c0a83374a61c9318df17deb87bc36a1",
+        "驚駭凝視：60呎內一名可見生物感知豁免DC11；失敗恐懼至木乃伊下回合結束，成功後24小時免疫此木乃伊的凝視。"
+    ),
+    ("Owl", "trait", "Flyby"):(
+        "3692ce6b86992589c5dd71e1ebeb6a8d18574088211be6d842937af2b0ef8019",
+        "掠飛：飛離敵人觸及不引發藉機攻擊。"
+    ),
+    ("Owl", "action", "Talons"):(
+        "dc971c39a23acce1d1f88b2658708b2b41f9d1a82d74cb9c89137e07600ee136",
+        "利爪：近戰攻擊+3，觸及5呎；命中1點揮砍傷害。"
+    ),
+    ("Pegasus", "action", "Hooves"):(
+        "5f40fecb59a5ad2611b1ada353a15d1b528c14b7bcfcc77737a3aa532fcae045",
+        "蹄擊：近戰攻擊+6，觸及5呎；命中1d6+4（平均7）鈍擊及2d4（平均5）光耀傷害。"
+    ),
+    ("Piranha", "trait", "Water Breathing"):(
+        "2fbfedf85e31dcb44480da8316b2e2515589752dbabd954d2670a04ea2bd4584",
+        "水下呼吸：只能在水中呼吸。"
+    ),
+    ("Piranha", "action", "Bite"):(
+        "47ad7ee416232a934b55b010d6a86db996097ec932d1b11e2378d667779f90b8",
+        "咬擊：近戰攻擊+5，觸及5呎；若目標HP未滿攻擊具優勢；命中1點穿刺傷害。"
+    ),
+    ("Plesiosaurus", "trait", "Hold Breath"):(
+        "efc89847ac8eac91494da13ab76b33f6f8ab89503a7bcd24f1881a3def0c2148",
+        "閉氣：可閉氣1小時。"
+    ),
+    ("Plesiosaurus", "action", "Bite"):(
+        "1845703edfbd901a143c7fbc21538896a8b826fd1fc21b6839647f9cbe6e6688",
+        "咬擊：近戰攻擊+6，觸及10呎；命中2d6+4（平均11）穿刺傷害。"
+    ),
+    ("Pony", "action", "Hooves"):(
+        "c5bc0924ef52d6220dfefc75a4392a0f2b2d56eb8cc2641f346947c02fc2a61c",
+        "蹄擊：近戰攻擊+4，觸及5呎；命中1d4+2（平均4）鈍擊傷害。"
+    ),
+    ("Rat", "trait", "Agile"):(
+        "2c0313382acffeed1bdceab583fb45211c16984de773ee0bf689ec338230c2f1",
+        "敏捷移動：離開敵人觸及不引發藉機攻擊。"
+    ),
+    ("Rat", "action", "Bite"):(
+        "e71eb65ff8c59d4efd7ce7d09d69bc0cdbccba914090ba3fb0a1b75df0babbcc",
+        "咬擊：近戰攻擊+2，觸及5呎；命中1點穿刺傷害。"
+    ),
+    ("Raven", "trait", "Mimicry"):(
+        "82f965e0c79ab2da2a20b709de8a1aab629dc084317b5cb98d1ff244609341aa",
+        "模仿：可模仿聽過的簡單聲響，如耳語或喳喳聲；聽者通過感知（洞悉）DC10即可識破。"
+    ),
+    ("Raven", "action", "Beak"):(
+        "8c18a8eca8bc833883debd028d6ca3bb328cf2d67aebf37625e5711b33fc7287",
+        "喙擊：近戰攻擊+4，觸及5呎；命中1點穿刺傷害。"
+    ),
+    ("Riding Horse", "action", "Hooves"):(
+        "36b94096bcb72773b56e26c5c1d3af06e1eb1dab6099a084c2d7ac94f7637953",
+        "蹄擊：近戰攻擊+5，觸及5呎；命中1d8+3（平均7）鈍擊傷害。"
+    ),
+    ("Rust Monster", "trait", "Iron Scent"):(
+        "764ecf9e29718725e8a1bdcaf5ce475013dbaeda706707ce373b543534e05710",
+        "聞鐵：可精確定位自身30呎內含鐵金屬。"
+    ),
+    ("Rust Monster", "action", "Multiattack"):(
+        "18f19cbb1703128002fbb830d61ab3767d09292d952bba782598390783c7237d",
+        "多重攻擊：進行一次咬擊，並使用兩次觸鬚。"
+    ),
+    ("Rust Monster", "action", "Bite"):(
+        "a8dd743aadabf06e8aefedaee7915154396c34d056e2d1a5546b76f1e8bcf367",
+        "咬擊：近戰攻擊+3，觸及5呎；命中1d8+1（平均5）穿刺傷害。"
+    ),
+    ("Scorpion", "action", "Sting"):(
+        "3232c560a2f1be2e30eec760098373668d79b66090eafd48f0d823da9f5d6e57",
+        "螫刺：近戰攻擊+2，觸及5呎；命中1點穿刺及1d6（平均3）毒素傷害。"
+    ),
+    ("Seahorse", "trait", "Water Breathing"):(
+        "eb7f34d10daf5f3bc289331963ccf086ac3c5514481d47a7aeef59301b25a9c5",
+        "水下呼吸：只能在水中呼吸。"
+    ),
+    ("Seahorse", "action", "Bubble Dash"):(
+        "f49c2f9b9e8c8fdcb80b8576b80b0766d87d0d38b1aaa499ec0a87899a8fa0a6",
+        "氣泡疾行：水下移動至多自身游泳速度，不引發藉機攻擊。"
+    ),
+    ("Specter", "trait", "Incorporeal Movement"):(
+        "4454dd3f72a9a7cb64175c3b54df6cca7cff36a22206a47bc5a5576e1bcca781",
+        "無形移動：穿過生物及物件時視為困難地形；若回合結束仍在物件中，自身受1d10（平均5）力場傷害。"
+    ),
+    ("Spider", "trait", "Spider Climb"):(
+        "90ec836be94f47d6770ee04fa425402b7a5cf6d50945d1840e34347d1c1188be",
+        "蛛行：攀爬困難表面及天花板無需屬性檢定。"
+    ),
+    ("Spider", "trait", "Web Walker"):(
+        "69575bf4f2b428a266328777dd4d4a3d3c67e70e8b912a1572aeee081366994f",
+        "蛛網行者：無視蛛網造成的移動限制，得知接觸同一蛛網的其他生物位置。"
+    ),
+    ("Spider", "action", "Bite"):(
+        "c0b011760d48c35c4bd409c34c21215964eda85302f612e8622c68dd3598110d",
+        "咬擊：近戰攻擊+4，觸及5呎；命中1點穿刺及1d4（平均2）毒素傷害。"
+    ),
+    ("Stirge", "action", "Proboscis"):(
+        "c384a0ae440b3c5d266c2c06db2d778754a9135ed17451309a77758f9834d233",
+        "吸血口器：近戰攻擊+5，觸及5呎；命中1d6+3（平均6）穿刺傷害並附著目標。附著期間不能再使用口器攻擊，每次自身回合開始目標受2d4（平均5）暗蝕傷害。自身花5呎移動力可脫離，目標或其5呎內生物可用動作移除。"
+    ),
+    ("Swarm of Bats", "trait", "Swarm"):(
+        "fc5417719bf38de7c0be63d2d5ecae502230b97498d0ed0faf323b4f5a451f26",
+        "群體：可與其他生物互相佔據空間，可穿過微型蝙蝠能通過的開口；無法回復HP或獲得臨時HP。"
+    ),
+    ("Swarm of Bats", "action", "Bites"):(
+        "d45a06f5447a367627fc2478f1da2bb0601c946bb9465474e7414a6146d102fc",
+        "群咬：近戰攻擊+4，觸及5呎；命中2d4（平均5）穿刺傷害；蝠群重傷時改為1d4（平均2）。"
+    ),
+    ("Swarm of Crawling Claws", "trait", "Swarm"):(
+        "ef01dc57d723cd487faa4657c432f474155c0f69456525960bec0337c99a986e",
+        "群體：可與其他生物互相佔據空間，可穿過微型生物能通過的開口；無法回復HP或獲得臨時HP。"
+    ),
+    ("Swarm of Crawling Claws", "action", "Swarm of Grasping Hands"):(
+        "96c91518f4ffa89ce7eb51d5eb05b1b15088ae1f9834fef846bfa2e1e50941d9",
+        "群手抓取：近戰攻擊+4，觸及5呎；命中4d8+2（平均20）暗蝕傷害；手群重傷時改為2d8+2（平均11）。中型或更小生物倒地。"
+    ),
+    ("Swarm of Insects", "trait", "Spider Climb"):(
+        "19c10ab3bc430d8cfe112ce62dfeda8840adba8c6fc16f0c18a42ed9f219b5e6",
+        "蛛行：若蟲群有攀爬速度，即可攀爬困難表面和天花板而不需屬性檢定。"
+    ),
+    ("Swarm of Insects", "trait", "Swarm"):(
+        "44b880cc6cc73b5c01082a2db0a2f85b3d68c0290be37bdef285ef5f2551b918",
+        "群體：可與其他生物互相佔據空間，可穿過微型昆蟲能通過的開口；無法回復HP或獲得臨時HP。"
+    ),
+    ("Swarm of Insects", "action", "Bites"):(
+        "bbc7e3f4fc0765bc8a7249bd40eeb6c27cbaa6dd1e4fc965449790c1384ccccc",
+        "群咬：近戰攻擊+3，觸及5呎；命中2d4+1（平均6）毒素傷害，蟲群重傷時改為1d4+1（平均3）。"
+    ),
+    ("Swarm of Piranhas", "trait", "Swarm"):(
+        "e397f3f275b64f8fc2d9cde4a557ec595995c0eaf9347d90afdc7622ec328fc7",
+        "群體：可與其他生物互相佔據空間，可穿過微型食人魚能通過的開口；無法回復HP或獲得臨時HP。"
+    ),
+    ("Swarm of Piranhas", "trait", "Water Breathing"):(
+        "c1be957538cc3175023e720c1fa6a41c776e6d5664f52f93b1f0ee2868f3f253",
+        "水下呼吸：只能在水中呼吸。"
+    ),
+    ("Swarm of Piranhas", "action", "Bites"):(
+        "c544800efe7054f5ce3db2210562c371146ff37bf7205f86434d51747439d513",
+        "群咬：近戰攻擊+5，觸及5呎；若目標HP未滿攻擊具優勢；命中2d4+3（平均8）穿刺傷害，魚群重傷時改為1d4+3（平均5）。"
+    ),
+    ("Swarm of Rats", "trait", "Swarm"):(
+        "360dde750047bb6d3d1e250ebcb09a6220d72f69834126878fc8aea1fdddb5b8",
+        "群體：可與其他生物互相佔據空間，可穿過微型鼠能通過的開口；無法回復HP或獲得臨時HP。"
+    ),
+    ("Swarm of Rats", "action", "Bites"):(
+        "cdfdd5d56d9bb3ae83a7ae682a17aae8fdcb37930d0dba8504f79ce031ce2613",
+        "群咬：近戰攻擊+2，觸及5呎；命中2d4（平均5）穿刺傷害，鼠群重傷時改為1d4（平均2）。"
+    ),
+    ("Swarm of Ravens", "trait", "Swarm"):(
+        "2d7c6a933687538097ecdfcbca8e5818eebf5a2b076cedddbc151f13aca3793d",
+        "群體：可與其他生物互相佔據空間，可穿過微型渡鴉能通過的開口；無法回復HP或獲得臨時HP。"
+    ),
+    ("Swarm of Ravens", "action", "Beaks"):(
+        "565ab687d2f10dd17b7ddfae38f6bc40b48896cf272a406bd4681e73159ab305",
+        "群啄：近戰攻擊+4，觸及5呎；命中1d6+2（平均5）穿刺傷害，鴉群重傷時改為1d4（平均2）。"
+    ),
+    ("Swarm of Ravens", "action", "Cacophony {@recharge}"):(
+        "403588603fda6afadea9f5981e37b2dda25e96e8c8acd21aee4f1f50a873dd72",
+        "刺耳噪音（充能6）：群體空間內一名生物感知豁免DC10；失敗耳聾至鴉群下回合開始，期間屬性檢定及攻擊檢定具劣勢。"
+    ),
+    ("Swarm of Venomous Snakes", "trait", "Swarm"):(
+        "97783b2cff89117810ee7b5c3b538a05c5c975b1033ad1964340d763a34b60f6",
+        "群體：可與其他生物互相佔據空間，可穿過微型蛇能通過的開口；無法回復HP或獲得臨時HP。"
+    ),
+    ("Swarm of Venomous Snakes", "action", "Bites"):(
+        "ce618947ba78351c31c57a54bb3191f992ca3dab0283d4a8b187258d5f3e38f6",
+        "群咬：近戰攻擊+6，觸及5呎；命中1d8+4（平均8）穿刺（重傷時1d4+4，平均6）並造成3d6（平均10）毒素傷害。"
+    ),
+    ("Venomous Snake", "action", "Bite"):(
+        "26b36c05a89f47ff4df2c2076ea9a485a774eb733ff6fedde163210e04d97337",
+        "咬擊：近戰攻擊+4，觸及5呎；命中1d4+2（平均4）穿刺及1d6（平均3）毒素傷害。"
+    ),
+    ("Vulture", "trait", "Pack Tactics"):(
+        "7852230bb5b8ceec7ee96b3ae6fec814b4968f681d5bd8e22abbe69d8862afe4",
+        "集群戰術：目標5呎內有至少一名未失能盟友時，對目標攻擊檢定具優勢。"
+    ),
+    ("Vulture", "action", "Beak"):(
+        "0450e35be782a1b6d3970bb01e0e726c4a9ed0dfb2128271bf69d0899a07c0f9",
+        "喙擊：近戰攻擊+2，觸及5呎；命中1d4（平均2）穿刺傷害。"
+    ),
+    ("Warhorse Skeleton", "action", "Hooves"):(
+        "3a423536aeea81ff19a6c7483973cf110369ec4af43412385292e6e26daad5b0",
+        "蹄擊：近戰攻擊+6，觸及5呎；命中1d6+4（平均7）鈍擊傷害。若命中大型或更小生物前立即直線靠近至少20呎，目標倒地。"
+    ),
+    ("Weasel", "action", "Bite"):(
+        "60705306a5af0d66287c6c35b74b8f3759e46460d657146b0c90c4684d60214d",
+        "咬擊：近戰攻擊+5，觸及5呎；命中1點穿刺傷害。"
+    ),
+    ("Zombie", "action", "Slam"):(
+        "3aa771d9aef840a2a426139f9d01a0e8cc42f9b1061f214251d66e3d2c8fa621",
+        "重擊：近戰攻擊+3，觸及5呎；命中1d8+1（平均5）鈍擊傷害。"
+    ),
+    ("Deva", "trait", "Exalted Restoration"):(
+        "26a7e0699cddf9c6bd7368a81052a1ef29c3fee25e1afb91b7df168e1652b056",
+        "天界復生：在天堂山之外死亡，身體消失，立即於天堂山某地獲新身體並回滿HP復活。"
+    ),
+    ("Deva", "trait", "Magic Resistance"):(
+        "c958dca5e50ede8ffda353efff416b0cab102157b058c6febaab777c6ed56c33",
+        "魔法抗性：對抗法術及其他魔法效果的豁免具優勢。"
+    ),
+    ("Deva", "action", "Multiattack"):(
+        "f238dd455f31d29b96d2f348a481003ff855ba07dee8fad9fc32cf373572464c",
+        "多重攻擊：進行兩次神聖錘攻擊。"
+    ),
+    ("Deva", "action", "Holy Mace"):(
+        "3634ca3883200c7b1d524b19d9f9e1f3aafee9ad7cc66acb408ae924fa497773",
+        "神聖錘：近戰攻擊+8，觸及5呎；命中1d6+4（平均7）鈍擊及4d8（平均18）光耀傷害。"
+    ),
+    ("Deva", "spellcasting", "Spellcasting"):(
+        "4eef996e1276b1cbaa6e3498e380ce2b9f276c4be0747b2a26203a5f1e1b1313",
+        "施法：以魅力（DC17）施法，不需材料；隨意 Detect Evil and Good、Shapechange（限野獸或類人生物形態，不獲臨時HP，維持無需專注或臨時HP）；每天各1次 Commune、Raise Dead。"
+    ),
+    ("Deva", "spellcasting", "Divine Aid (2/Day)"):(
+        "2b18bf5af1b945dc390f0edd0d0b1579a976f740124549b4543c92f0c9965943",
+        "神聖支援（每天共2次）：附贈動作施展 Cure Wounds、Lesser Restoration 或 Remove Curse，沿用魅力施法。"
+    ),
+    ("Guardian Naga", "trait", "Celestial Restoration"):(
+        "c248b79bc89011f8a79012212f61dc23169493dc45db4c5a4cbc51457178b311",
+        "天界復生：死亡後1d6天復活並回滿HP，除非對遺骸施展 Dispel Evil and Good。"
+    ),
+    ("Guardian Naga", "action", "Multiattack"):(
+        "04b7429d40cd92efa4dbb00fce64ee55fe355d1e463a5b61700343f165132d1e",
+        "多重攻擊：進行兩次咬擊，任一次可替換為毒素唾液。"
+    ),
+    ("Guardian Naga", "action", "Bite"):(
+        "d65bedb19867c50a50160c9e37888d3c6154864e055dd54407b8f71cb8c177a5",
+        "咬擊：近戰攻擊+8，觸及10呎；命中2d12+4（平均17）穿刺及4d10（平均22）毒素傷害。"
+    ),
+    ("Guardian Naga", "action", "Poisonous Spittle"):(
+        "8d36202f78603a461d53223c94766af0dbcb1140a8acc7d38c7b36262bd113de",
+        "毒素唾液：60呎內一名可見生物體質豁免DC16；失敗7d8（平均31）毒素傷害，並目盲至娜迦下回合開始；成功僅半傷。"
+    ),
+    ("Guardian Naga", "spellcasting", "Spellcasting"):(
+        "9cc4578341edfc9c8309cdaf3437bd28255e51c934e4fc9bf4a20031460414f7",
+        "施法：以感知（DC16）施法，不需姿勢及材料成分；隨意 Thaumaturgy；每天各1次 Clairvoyance、Cure Wounds（6環版）、Flame Strike（6環版）、Geas、True Seeing。"
+    ),
+    ("Incubus", "trait", "Succubus Form"):(
+        "07087dc46f645b90b5dde036a310447b715118ee8ed509734ba4d19bc361d04a",
+        "魅魔形態：完成長休後可變為 Succubus，改用該數值卡；穿戴及攜帶裝備不變形。"
+    ),
+    ("Incubus", "action", "Multiattack"):(
+        "bde603978e2d747df8d472e6dc9d47e886306865f95942f5520b856984966e8c",
+        "多重攻擊：進行兩次不眠觸碰。"
+    ),
+    ("Incubus", "action", "Restless Touch"):(
+        "776de72a0887f3144acca975297cd386a318846780c71ccacc63b043ef04f975",
+        "不眠觸碰：近戰攻擊+7，觸及5呎；命中3d6+5（平均15）心靈傷害，目標受詛咒24小時或至魔怪死亡；期間短休無收益。"
+    ),
+    ("Incubus", "bonus", "Nightmare {@recharge}"):(
+        "d28c7db2a655d78f4ff7bb0700897e6771f242c17bb9bb51111fd7fb1f53b1b0",
+        "夢魘（充能6）：60呎內一名可見生物感知豁免DC15；失敗且HP不超過20時昏迷1小時，受傷或5呎內生物以動作喚醒可提前解除；否則受4d8（平均18）心靈傷害。"
+    ),
+    ("Incubus", "spellcasting", "Spellcasting"):(
+        "dcf629aeef17dd21123ca37fecadd0c78e9b2a3c989c34d39e69ad17686a444f",
+        "施法：以魅力（DC15）施法，不需材料；隨意 Disguise Self、Etherealness；每天各1次 Dream、Hypnotic Pattern。"
+    ),
+    ("Solar", "trait", "Divine Awareness"):(
+        "7bbdb93912c57033b5102c5583f7236ea26b98d7c42e12c40b936a68c6d12ca9",
+        "神聖洞察：聽見謊言時能辨識。"
+    ),
+    ("Solar", "trait", "Exalted Restoration"):(
+        "d89ca83313546a222257fdc4e771f0f3438638e0ead6a79dcddc4c65878990cd",
+        "天界復生：在天堂山之外死亡，身體消失，立即於天堂山某地獲新身體並回滿HP復活。"
+    ),
+    ("Solar", "trait", "Legendary Resistance (4/Day)"):(
+        "032189e4d267157c5f290202693bb2049620f6f51c039eb9b6876361f84409ee",
+        "傳奇抗性（每天4次）：豁免失敗時可選擇改為成功。"
+    ),
+    ("Solar", "trait", "Magic Resistance"):(
+        "e860cf6a13798fe06d3e9bc110b5c19643a47c5770fc808a0c7651dd83c929c4",
+        "魔法抗性：對抗法術及其他魔法效果的豁免具優勢。"
+    ),
+    ("Solar", "action", "Multiattack"):(
+        "9f130fdc301a7177813fc4faa609e315add721ae89e17d855fc9bf2aa4c0ec4e",
+        "多重攻擊：進行兩次飛劍攻擊，可替換一次為屠戮弓。"
+    ),
+    ("Solar", "action", "Flying Sword"):(
+        "84abb2556810a97c7a1906a9e0b0856bd16badd9debeca9950a46021d167bd7c",
+        "飛劍：近戰或遠程攻擊+15，觸及10呎或射程120呎；命中4d6+8（平均22）揮砍及8d8（平均36）光耀傷害。遠程攻擊後立即魔法返回手中或懸浮於自身5呎內。"
+    ),
+    ("Solar", "action", "Slaying Bow"):(
+        "e58d476dfcc541b5174e747863aef1cddf097f8851bfbea577c9f8a9d67d73bc",
+        "屠戮弓：600呎內一名可見生物敏捷豁免DC21；失敗且HP不超過100即死亡，否則受4d8+6（平均24）穿刺及8d8（平均36）光耀傷害。"
+    ),
+    ("Solar", "spellcasting", "Spellcasting"):(
+        "c1e94dde421ef44882de95a7145896ce449cc498eea40fe68d9bfa3e827d27f9",
+        "施法：以魅力（DC25）施法，不需材料；隨意 Detect Evil and Good；每天各1次 Commune、Control Weather、Dispel Evil and Good、Resurrection。"
+    ),
+    ("Solar", "spellcasting", "Divine Aid (3/Day)"):(
+        "d901b308fafe3de447f00148256dea5085f2a55aa793daccfb70d3d25dc6dafc",
+        "神聖支援（每天共3次）：附贈動作施展 Cure Wounds（2環版）、Lesser Restoration 或 Remove Curse，沿用魅力施法。"
+    ),
+    ("Sphinx of Lore", "trait", "Inscrutable"):(
+        "782d93efad3e3167942016892e13afb0ed3a654049d92354ac1322d489cccd38",
+        "不可窺探：未經它允許，魔法無法遠端觀察或讀取思想；判斷其意圖或誠意的感知（洞悉）檢定具劣勢。"
+    ),
+    ("Sphinx of Lore", "trait", "Legendary Resistance (3/Day, or 4/Day in Lair)"):(
+        "13f34f7401f4a49311dd9b2917ea8f44cc88aad93d2ad5260c7b8c71d1ac97f1",
+        "傳奇抗性：每天3次，巢穴內每天4次；豁免失敗可改為成功。"
+    ),
+    ("Sphinx of Lore", "action", "Multiattack"):(
+        "acd55191230a9362febec69f624a052586065febe6fa27d0ed3ffc85e9e9e9b2",
+        "多重攻擊：進行三次爪擊。"
+    ),
+    ("Sphinx of Lore", "action", "Claw"):(
+        "50cc51472493350d7d0323b62a8c00373eca6e4df71da0166b1207bb0620acd1",
+        "爪擊：近戰攻擊+8，觸及5呎；命中3d6+4（平均14）揮砍傷害。"
+    ),
+    ("Sphinx of Lore", "action", "Mind-Rending Roar {@recharge 5}"):(
+        "c93b6bc9bf10f689ee7855414cb8971c0309e63e178b98f7020131e2ffa4049f",
+        "撕裂心智的咆哮（充能5–6）：自身300呎光環每名敵人感知豁免DC16；失敗10d6（平均35）心靈傷害，並失能至斯芬克斯下回合開始。"
+    ),
+    ("Sphinx of Lore", "spellcasting", "Spellcasting"):(
+        "76fdb7c4346856b47f6ea3ad8cbb21513f7352882b9194bc73ca14f128f3e106",
+        "施法：以智力（DC16）施法，不需材料；隨意 Detect Magic、Identify、Mage Hand、Minor Illusion、Prestidigitation；每天各1次 Dispel Magic、Legend Lore、Locate Object、Plane Shift、Remove Curse、Tongues。"
+    ),
+    ("Sphinx of Valor", "trait", "Inscrutable"):(
+        "782d93efad3e3167942016892e13afb0ed3a654049d92354ac1322d489cccd38",
+        "不可窺探：未經它允許，魔法無法遠端觀察或讀取思想；判斷其意圖或誠意的感知（洞悉）檢定具劣勢。"
+    ),
+    ("Sphinx of Valor", "trait", "Legendary Resistance (3/Day, or 4/Day in Lair)"):(
+        "13f34f7401f4a49311dd9b2917ea8f44cc88aad93d2ad5260c7b8c71d1ac97f1",
+        "傳奇抗性：每天3次，巢穴內每天4次；豁免失敗可改為成功。"
+    ),
+    ("Sphinx of Valor", "action", "Multiattack"):(
+        "3d06875bdf337a375939a7d72ddce9bc8390324195c2fb0d6c084a19f4a770de",
+        "多重攻擊：進行兩次爪擊並使用咆哮。"
+    ),
+    ("Sphinx of Valor", "action", "Claw"):(
+        "2871bc2d55bf8ab7581c768f3763a6b0c7ce15baa261b5a060f1d18a2cc7bc58",
+        "爪擊：近戰攻擊+12，觸及5呎；命中4d6+6（平均20）揮砍傷害。"
+    ),
+    ("Sphinx of Valor", "action", "Roar (3/Day)"):(
+        "99431348c0efded5cdab1521236a8ce2881a3e05d62ff987a4e4faf5abaea3be",
+        "咆哮（每天3次）：自身500呎光環內每名敵人依序承受三種效果，長休重置順序。第一聲感知豁免DC20，失敗恐懼1分鐘。第二聲感知豁免DC20，失敗麻痺、每回合結束重擲，成功解除，1分鐘後自動成功。第三聲體質豁免DC20，失敗8d10（平均44）雷鳴傷害並倒地，成功僅半傷。"
+    ),
+    ("Sphinx of Valor", "spellcasting", "Spellcasting"):(
+        "56317a8cdb45a0109040adf329cab250150cb6de6aeb5678115f7396782b79fe",
+        "施法：以感知（DC20）施法，不需材料；隨意 Detect Evil and Good、Thaumaturgy；每天各1次 Detect Magic、Dispel Magic、Greater Restoration、Heroes' Feast、Zone of Truth。"
+    ),
+    ("Succubus", "trait", "Incubus Form"):(
+        "f8ce0005af082a2885b2572e6aa7058ac81ee900fc2983adbd1cfaee50c328c8",
+        "夢魔形態：完成長休後可變為 Incubus，改用該數值卡。"
+    ),
+    ("Succubus", "action", "Multiattack"):(
+        "6c4d122c84bd49e08748ed59c4968e53eda1f60036703de4989a78d4b9b809eb",
+        "多重攻擊：進行一次邪魔觸碰，並使用魅惑或吸取之吻。"
+    ),
+    ("Succubus", "action", "Fiendish Touch"):(
+        "7e47b3cfc392b60fe365845da57dcde9d3ce1d55d436756894becbfc3b726de5",
+        "邪魔觸碰：近戰攻擊+7，觸及5呎；命中2d10+5（平均16）心靈傷害。"
+    ),
+    ("Succubus", "action", "Charm"):(
+        "b88af2a5a8554f8514c28ac48b3aa569f143a0408b06697fd49183e9187faa10",
+        "魅惑：以魅力（DC15）施展 Dominate Person（8環版），不需任何施法成分。"
+    ),
+    ("Succubus", "action", "Draining Kiss"):(
+        "91de1238e4f7503b5c4565450be248c135510af45010f81ec34a7ee526f6e5e0",
+        "吸取之吻：5呎內一名被自身魅惑的生物體質豁免DC15；失敗3d8（平均13）心靈傷害，成功半傷；不論成功失敗，HP上限減少等於實際受到傷害的數值。"
+    ),
+    ("Succubus", "bonus", "Shape-Shift"):(
+        "a42a0f01d1cb1d19f72535b4f4cffa1319105eaae2e6c2915e0b6ce3fd88130a",
+        "變形：化為中型或小型類人生物外貌，或恢復真身；數值不變，唯飛行速度僅真身可用；穿戴及攜帶裝備不變形。"
+    ),
+    ("Tarrasque", "trait", "Legendary Resistance (6/Day)"):(
+        "fe94dc1713768d9c7b2d8a9a0ef5bedd1ceeef3b20e81ba1a85f78f44aa2623c",
+        "傳奇抗性（每天6次）：豁免失敗時可選擇改為成功。"
+    ),
+    ("Tarrasque", "trait", "Magic Resistance"):(
+        "ff939ee12ae050ae980d298ae1392b25175534fa7b13bbdeb5995de71a51a8df",
+        "魔法抗性：對抗法術及其他魔法效果的豁免具優勢。"
+    ),
+    ("Tarrasque", "trait", "Reflective Carapace"):(
+        "b9adb2b4d0fb63a747605f59a9ebe2113312a9045cfcc0cf52cb6b678b5513bd",
+        "反射甲殼：被 Magic Missile 或需遠程攻擊檢定的法術指定為目標時擲1d6，1–5不受影響，6亦不受影響且將法術反射，改由施法者成為目標。"
+    ),
+    ("Tarrasque", "trait", "Siege Monster"):(
+        "c1b7f168c84fd702ee44ba0d2dc7bd9905e0c48be4853be6ba7a28dc11ddbe82",
+        "攻城巨獸：對物件及建築造成雙倍傷害。"
+    ),
+    ("Tarrasque", "action", "Multiattack"):(
+        "fa12968506dc1c9b7dcefdfca5319450aff66145a7ac7231c1ae40effa0991c8",
+        "多重攻擊：一次咬擊及其他三次爪擊或尾擊，可任意搭配。"
+    ),
+    ("Tarrasque", "action", "Bite"):(
+        "ab10861d2b8ddfbca4f400cf88a6c3a4bcf9587df9023c43996692068dc6b604",
+        "咬擊：近戰攻擊+19，觸及15呎；命中4d12+10（平均36）穿刺傷害，目標被擒抱（逃脫DC20），期間束縛且不能傳送。"
+    ),
+    ("Tarrasque", "action", "Claw"):(
+        "aa956a9afb24e98df4989a67e23e9077e2ef484b50870ce7511d1664487209d1",
+        "爪擊：近戰攻擊+19，觸及15呎；命中4d8+10（平均28）揮砍傷害。"
+    ),
+    ("Tarrasque", "action", "Tail"):(
+        "042c798a5fdedd051a7a9ab80cd74130b3f0664b4d1b50cd29c7dc9e5d310a54",
+        "尾擊：近戰攻擊+19，觸及30呎；命中3d8+10（平均23）鈍擊傷害；巨型或更小生物倒地。"
+    ),
+    ("Tarrasque", "action", "Thunderous Bellow {@recharge 5}"):(
+        "0cf20d14d77ce5103f81c17204f6dfbb83b035c2a12aadad27f9b446078ff997",
+        "雷鳴咆哮（充能5–6）：150呎錐形內每名生物及未穿戴或攜帶的物件體質豁免DC27；失敗12d12（平均78）雷鳴傷害，且耳聾及恐懼至目標下回合結束，成功僅半傷。"
+    ),
+    ("Tarrasque", "bonus", "Swallow"):(
+        "bed9cfe748cbee2bf49af63f5ccde88b0455bd8cb982b5c165ca685ceb298ccb",
+        "吞噬：一名被自身擒抱的大型或更小生物力量豁免DC27；失敗吞入並解除擒抱（最多六名），期間目盲、束縛、不能傳送且對外部攻擊與效果具全掩護。怪物每回合開始，受困者受16d6（平均56）酸蝕傷害。單回合被體內生物造成至少60傷害時，怪物於該回合結束體質豁免DC20，失敗吐出全體至10呎內且倒地。怪物死亡解除束縛，花20呎移動力可離開並倒地。"
+    ),
+    ("Werebear", "action", "Multiattack"):(
+        "700478a32a530c783dd89fcbd41a45c77dc3a26c3d08f0afe9b3968e99111a83",
+        "多重攻擊：進行兩次手斧或撕裂攻擊，可任意搭配；其中一次可換咬擊。"
+    ),
+    ("Werebear", "action", "Bite (Bear or Hybrid Form Only)"):(
+        "69af3b3e50a6eff60de5f99e11416fdd4d5d36c2de541ffe84ea560e4ed2fbd6",
+        "咬擊（熊形或混合形態）：近戰攻擊+7，觸及5呎；命中2d12+4（平均17）穿刺傷害；類人生物體質豁免DC14，失敗受詛咒，之後HP歸0時改成由GM控制的熊人並有10HP；成功則24小時免疫這名熊人的詛咒。"
+    ),
+    ("Werebear", "action", "Handaxe (Humanoid or Hybrid Form Only)"):(
+        "410c6ea242136a7b6534daeaadc2bcf9d03a51dd9ea808f32274d85ef6a1209b",
+        "手斧（人形或混合形態）：近戰或遠程攻擊+7，觸及5呎或射程20/60呎；命中3d6+4（平均14）揮砍傷害。"
+    ),
+    ("Werebear", "action", "Rend (Bear or Hybrid Form Only)"):(
+        "a466571e9d9ac75c82121cb5832b67b748289b30396e016f927473de4f8140c5",
+        "撕裂（熊形或混合形態）：近戰攻擊+7，觸及5呎；命中2d8+4（平均13）揮砍傷害。"
+    ),
+    ("Werebear", "bonus", "Shape-Shift"):(
+        "eaf222927ac1149da2be624c96848f4f968b713a4337c19b2ccbfd43ba082334",
+        "變形：化為大型熊人混合形態、大型熊或恢復真實類人生物形態；除體型外數值不變，穿戴及攜帶裝備不變形。"
+    ),
+    ("Wereboar", "action", "Multiattack"):(
+        "f73a5df25ae15c5f77bb0ba9d788e3e5753dc242b3e614f0e993130d1c233768",
+        "多重攻擊：進行兩次標槍或獠牙攻擊，可任意搭配，其中一次可換獠牙撞擊。"
+    ),
+    ("Wereboar", "action", "Gore (Boar or Hybrid Form Only)"):(
+        "6e28e3af8429a3787b013f1c8e3f794e75415032d3b40c85a0bce547281360be",
+        "獠牙撞擊（野豬或混合形態）：近戰攻擊+5，觸及5呎；命中2d8+3（平均12）穿刺傷害；類人生物體質豁免DC12，失敗受詛咒，之後HP歸0改成由GM控制的野豬人並有10HP；成功則24小時免疫這名野豬人詛咒。"
+    ),
+    ("Wereboar", "action", "Javelin (Humanoid or Hybrid Form Only)"):(
+        "163f2b3e7195d2820a604e6ad51594921eb7099d0b939ddef3b6dc05073567ac",
+        "標槍（人形或混合形態）：近戰或遠程攻擊+5，觸及5呎或射程30/120呎；命中3d6+3（平均13）穿刺傷害。"
+    ),
+    ("Wereboar", "action", "Tusk (Boar or Hybrid Form Only)"):(
+        "e7410e6ff32a763c476b85f5bfbcd59c2ebfe3dbc083b0c8d59d7acf37231956",
+        "獠牙（野豬或混合形態）：近戰攻擊+5，觸及5呎；命中2d6+3（平均10）穿刺傷害。若命中中型或更小生物前立即直線靠近至少20呎，再受2d6（平均7）穿刺傷害並倒地。"
+    ),
+    ("Wereboar", "bonus", "Shape-Shift"):(
+        "f2f1ad1e23735e3f9fb02fbe1658e611cb01b49e5946a3482a77d941be8c2c1a",
+        "變形：化為中型野豬人混合形態、小型野豬，或恢復真實類人生物形態；除體型外數值不變，穿戴及攜帶裝備不變形。"
+    ),
+    ("Wererat", "action", "Multiattack"):(
+        "44e662d5828aa933c20d06bfa176c3637ae0b2b6f0c7fd991a0bbb1e940278cc",
+        "多重攻擊：進行兩次抓擊或手弩攻擊，可任意搭配，其中一次可換咬擊。"
+    ),
+    ("Wererat", "action", "Bite (Rat or Hybrid Form Only)"):(
+        "e314a6b47384363daa097516731a0276195927bdd0a6070f728ef6a14ff12098",
+        "咬擊（鼠形或混合形態）：近戰攻擊+5，觸及5呎；命中2d4+3（平均8）穿刺傷害；類人生物體質豁免DC11，失敗受詛咒，之後HP歸0改成由GM控制的鼠人並有10HP；成功則24小時免疫這名鼠人詛咒。"
+    ),
+    ("Wererat", "action", "Scratch"):(
+        "95918267d820b9008c0e888c1ac77d6fe5a5f46084ad674a83af3c9708e3a863",
+        "抓擊：近戰攻擊+5，觸及5呎；命中1d6+3（平均6）揮砍傷害。"
+    ),
+    ("Wererat", "action", "Hand Crossbow (Humanoid or Hybrid Form Only)"):(
+        "d55624e4380741aa5ca20c16e2f3801ca4ed270b492f4afaf1f47a49a68b4794",
+        "手弩（人形或混合形態）：遠程攻擊+5，射程30/120呎；命中1d6+3（平均6）穿刺傷害。"
+    ),
+    ("Wererat", "bonus", "Shape-Shift"):(
+        "87b1a4172f572511fde12d5ed8e77671a7e28638566bbdb2e39506128959d860",
+        "變形：化為中型鼠人混合形態、小型鼠，或恢復真實類人生物形態；除體型外數值不變，穿戴及攜帶裝備不變形。"
+    ),
+    ("Weretiger", "action", "Multiattack"):(
+        "68e074c96c4b56fc5d6a04de9e4eac23fb4f12b1a24d4c5314795da6bba8a551",
+        "多重攻擊：進行兩次抓擊或長弓攻擊，可任意搭配，其中一次可換咬擊。"
+    ),
+    ("Weretiger", "action", "Bite (Tiger or Hybrid Form Only)"):(
+        "10c64f0fc9fe55029465fc3d690863dc5fd2d16cf507ac62fecacbd31186d7c0",
+        "咬擊（虎形或混合形態）：近戰攻擊+5，觸及5呎；命中2d8+3（平均12）穿刺傷害；類人生物體質豁免DC13，失敗受詛咒，之後HP歸0改成由GM控制的虎人並有10HP；成功則24小時免疫這名虎人詛咒。"
+    ),
+    ("Weretiger", "action", "Scratch"):(
+        "285231276f9544d52ece6426dd55b8e0a5ee8bb4763c7741d0ec79e9743749a3",
+        "抓擊：近戰攻擊+5，觸及5呎；命中2d6+3（平均10）揮砍傷害。"
+    ),
+    ("Weretiger", "action", "Longbow (Humanoid or Hybrid Form Only)"):(
+        "0def8b78cc2356977ec7778aca6ed8bc43d137b915a14fa5c8cf2cf73fb8e386",
+        "長弓（人形或混合形態）：遠程攻擊+4，射程150/600呎；命中2d8+2（平均11）穿刺傷害。"
+    ),
+    ("Weretiger", "bonus", "Prowl (Tiger or Hybrid Form Only)"):(
+        "0b9d695648ae8cfa888f209e453fc29dc3c026150a47efeefec87b3f8265ae92",
+        "潛獵（虎形或混合形態）：移動至多自身速度，不引發藉機攻擊；移動結束可執行躲藏。"
+    ),
+    ("Weretiger", "bonus", "Shape-Shift"):(
+        "55b477eb9835f72ab42e6d1da9fe8d6afaf4b705a5284137efb9b6f847545e9a",
+        "變形：化為大型虎人混合形態、大型虎，或恢復真實類人生物形態；除體型外數值不變，穿戴及攜帶裝備不變形。"
+    ),
+    ("Aboleth", "legendary", "Lash"):(
+        "f2c028018a01a0223090f641de8c5f7371378b1b22740d61f332230e41b766d5",
+        "鞭打：進行一次觸手攻擊。"
+    ),
+    ("Aboleth", "legendary", "Psychic Drain"):(
+        "718ed5ac4bc11865d88619ecfe6a13ecd88b0d00f54ae3d1c29f65b0fad7e7b5",
+        "心靈汲取：若有至少一名生物被自身魅惑或擒抱，使用吞噬記憶並回復1d10（平均5）HP。"
+    ),
+    ("Kraken", "legendary", "Storm Bolt"):(
+        "b9c0752299b1f62985dde15ce2fd126257f93af5490f5d908e2f8c6e2c9c1eac",
+        "風暴彈：使用閃電打擊。"
+    ),
+    ("Kraken", "legendary", "Toxic Ink"):(
+        "9070b88a459d23a23f04f5e5b5e2f654f281cd54619e2910f122ba29f9120c7a",
+        "毒墨：自身在水下時，15呎光環內每名生物體質豁免DC23；失敗目盲及中毒至克拉肯下回合結束。克拉肯隨後移動至多自身速度；無論豁免結果，此能力至自己下回合開始前不可再用。"
+    ),
+    ("Lich", "legendary", "Deathly Teleport"):(
+        "5c48110035939356594cd8e924438b8deb53c35e15c36ca0899852ae8de2e679",
+        "死亡傳送：傳送至多60呎至可見且無生物占據空間，離開空間10呎內每名生物受2d10（平均11）暗蝕傷害。"
+    ),
+    ("Lich", "legendary", "Disrupt Life"):(
+        "650a6445a4cfb2c75bad82b0ce4d826c1ee08bbe7c1312335d30c6fab5778fd6",
+        "擾亂生命：自身20呎光環內每名不死生物以外的生物體質豁免DC20；失敗9d6（平均31）暗蝕傷害，成功半傷；無論豁免結果，自身下回合開始前不可再用。"
+    ),
+    ("Lich", "spellcasting", "Frightening Gaze"):(
+        "08af0e80ab3b176e95da4e0efb6303dfaf663cd06c68e4ea488037fbdb63f1fe",
+        "恐懼凝視：傳奇動作，沿用智力施法施展 Fear；自身下回合開始前不可再用。"
+    ),
+    ("Mummy Lord", "legendary", "Glare"):(
+        "9fd32b01afdd9963ac7cc2d92d282c3a479142bf3abf514090840c0bdaaa6128",
+        "凝視：使用驚駭凝視；自身下回合開始前不可再用。"
+    ),
+    ("Mummy Lord", "legendary", "Necrotic Strike"):(
+        "17b2154c9d31105eca15ed81e32a1198f90b2428fa9b020d55b2a74663c1665c",
+        "暗蝕打擊：進行一次腐朽之拳或引導負能量攻擊。"
+    ),
+    ("Mummy Lord", "spellcasting", "Dread Command"):(
+        "38e32400cd6a9f485084c797c6dadf3c20334b39525d5ae85bd8fc2400d61709",
+        "恐怖命令：傳奇動作，沿用感知施法施展 Command（2環版）；自身下回合開始前不可再用。"
+    ),
+    ("Solar", "legendary", "Blinding Gaze"):(
+        "c09e890b7b7c267e41729319c7a369f4e5695479be5bb40f38e0ecdd83dd968e",
+        "致盲凝視：120呎內一名可見生物體質豁免DC25；失敗目盲1分鐘；無論豁免結果，自身下回合開始前不可再用。"
+    ),
+    ("Solar", "legendary", "Radiant Teleport"):(
+        "88aa0a30e999a8e5716a10912defaa6d628f9fb211159e4ee2b61d6c0193220e",
+        "光耀傳送：傳送至多60呎至可見且無生物占據空間；抵達後以自身為中心的10呎光環每名生物敏捷豁免DC25；失敗2d10（平均11）光耀傷害，成功半傷。"
+    ),
+    ("Sphinx of Lore", "legendary", "Arcane Prowl"):(
+        "8629255099b1bde51c9a4f4aa03e20ee0c85a6d72c1c288b8199936a815288b2",
+        "奧術潛行：可傳送至多30呎至自身可見且無生物占據處，並進行一次爪擊。"
+    ),
+    ("Sphinx of Lore", "legendary", "Weight of Years"):(
+        "b390d6b72179cc592c38076f0f2796d73e725600cb918208609f6436add01f86",
+        "歲月重壓：120呎內一名可見生物體質豁免DC16；失敗力竭增加1級，具有任何力竭等級期間外觀老化3d10歲；無論豁免結果，自身下回合開始前不可再用。"
+    ),
+    ("Sphinx of Valor", "legendary", "Arcane Prowl"):(
+        "8629255099b1bde51c9a4f4aa03e20ee0c85a6d72c1c288b8199936a815288b2",
+        "奧術潛行：可傳送至多30呎至自身可見且無生物占據處，並進行一次爪擊。"
+    ),
+    ("Sphinx of Valor", "legendary", "Weight of Years"):(
+        "b390d6b72179cc592c38076f0f2796d73e725600cb918208609f6436add01f86",
+        "歲月重壓：120呎內一名可見生物體質豁免DC16；失敗力竭增加1級，具有任何力竭等級期間外觀老化3d10歲；無論豁免結果，自身下回合開始前不可再用。"
+    ),
+    ("Tarrasque", "legendary", "Onslaught"):(
+        "261d1fd825313485c5a7f88de25434bb9f717a1acb07b538fe78e7a2b18d306e",
+        "猛攻：移動至多自身速度的一半，並進行一次爪擊或尾擊。"
+    ),
+    ("Tarrasque", "legendary", "World-Shaking Movement"):(
+        "00e18c80b3bb0e222e66ad8d9106e3caff896fc4dff1b17ca25be7b8e9b4638c",
+        "震地移動：移動至多自身速度，移動結束時瞬間產生自身60呎光環震波，範圍內生物失去專注，中型或更小生物並倒地；自身下回合開始前不可再用。"
+    ),
+    ("Unicorn", "legendary", "Charging Horn"):(
+        "8feefe35290cee8dd373f38e74fba98005854008ac1c96173ece88621dc157c7",
+        "衝鋒角擊：移動至多自身速度的一半，不引發藉機攻擊，並進行一次光耀角擊。"
+    ),
+    ("Unicorn", "legendary", "Shimmering Shield"):(
+        "fdf476a58a4cc44feae414add226f91a1bcf03bc7366f0d20fd1b05810c26521",
+        "閃耀護盾：自身或60呎內一名可見生物獲3d6（平均10）臨時HP，且AC+2至獨角獸下回合結束；自身下回合開始前不可再用。"
+    ),
+    ("Vampire", "legendary", "Deathless Strike"):(
+        "c05f77df2d0c4184206addfb4413836e7cccadb965288eeb08e539fd4b7bd7ed",
+        "不死打擊：移動至多自身速度的一半，並進行一次墓穴打擊。"
+    ),
+    ("Vampire", "spellcasting", "Beguile"):(
+        "305abf57261f7e462e9266bbbd5e2c706a553319400ec989a612495991e3ce2c",
+        "迷誘：傳奇動作，以魅力（DC17）施展 Command，不需材料成分；自身下回合開始前不可再用。"
+    ),
+    ("Adult Black Dragon", "legendary", "Cloud of Insects"):(
+        "bafe893546eb79c33c4fe7935fbbda2a7fe2025f8e630a8d78e45292f251c4f1",
+        "蟲雲：120呎內一名可見生物敏捷豁免DC17；失敗4d10（平均22）毒素傷害，維持專注的豁免具劣勢至目標下回合結束；自身下回合開始前不可再用。"
+    ),
+    ("Adult Black Dragon", "legendary", "Frightful Presence"):(
+        "4a57c7576ea1331b2f0d80d13c356bad27716aff8b93ffd15180ab7fecfa0515",
+        "駭人威儀：使用施法能力施展 Fear。自身下回合開始前不可再用。"
+    ),
+    ("Adult Black Dragon", "legendary", "Pounce"):(
+        "22434af29bd378c8882d4ea7f12a75591cc47a65fc9c84a5ac07551d906b31db",
+        "猛撲：移動至多自身速度的一半，並進行一次撕裂。"
+    ),
+    ("Adult Blue Dragon", "legendary", "Cloaked Flight"):(
+        "0a4830d219e9f7088e8f9bb178cf28f92d2c855f296fb7c71458954709c4bb6d",
+        "隱蔽飛行：對自身使用施法能力施展 Invisibility，並可飛行至多飛行速度的一半；自身下回合開始前不可再用。"
+    ),
+    ("Adult Blue Dragon", "legendary", "Sonic Boom"):(
+        "e347b65e308a0606cf574f6dbbe20446a4281daa2b66f37f5f7aadb9794d2a6f",
+        "音爆：使用施法能力施展 Shatter。自身下回合開始前不可再用。"
+    ),
+    ("Adult Blue Dragon", "legendary", "Tail Swipe"):(
+        "80c0e7c68e31d060b1de9bf87f5f2195c6ea6b0862e1204b6f9aae0a8e39de5f",
+        "尾掃：進行一次撕裂。"
+    ),
+    ("Adult Brass Dragon", "legendary", "Blazing Light"):(
+        "c954374dc2a7748214d3d98e2a5235f0515a326e210143144a165fe73e0913d0",
+        "熾烈光芒：使用施法能力施展 Scorching Ray。"
+    ),
+    ("Adult Brass Dragon", "legendary", "Pounce"):(
+        "c26392419934af15cffff85a5f8002f7367ba949b5015bdeca6e75bf8de51675",
+        "猛撲：移動至多自身速度的一半，並進行一次撕裂。"
+    ),
+    ("Adult Brass Dragon", "legendary", "Scorching Sands"):(
+        "91fb663cfddf0f4623147659e16f51758095288287a7841a784086af3c749460",
+        "灼熱沙塵：120呎內一名可見生物敏捷豁免DC16；失敗6d8（平均27）火焰傷害，速度減半至目標下回合結束；自身下回合開始前不可再用。"
+    ),
+    ("Adult Bronze Dragon", "legendary", "Guiding Light"):(
+        "07eaeedf2c1829e62b33a56b93486ff000350398b7f799c8a85328393a0006c0",
+        "引導光芒：使用施法能力施展 Guiding Bolt（2環版）。"
+    ),
+    ("Adult Bronze Dragon", "legendary", "Pounce"):(
+        "c26392419934af15cffff85a5f8002f7367ba949b5015bdeca6e75bf8de51675",
+        "猛撲：移動至多自身速度的一半，並進行一次撕裂。"
+    ),
+    ("Adult Bronze Dragon", "legendary", "Thunderclap"):(
+        "fb92560df8ef7e31bbb5cff7345b43c14436e0ec2ebc27eda5f981bd6357bb61",
+        "雷鳴爆發：選90呎內一個可見點，以該點為中心半徑20呎球形區域每名生物體質豁免DC17；失敗3d6（平均10）雷鳴傷害，並耳聾至目標下回合結束。"
+    ),
+    ("Adult Copper Dragon", "legendary", "Giggling Magic"):(
+        "563cdc8421e259d7ab5621a649cbf4e83989c079d02c61079e17001f8770a997",
+        "嬉笑魔法：90呎內一名可見生物魅力豁免DC17；失敗7d6（平均24）心靈傷害。至目標下回合結束前，每次屬性檢定或攻擊檢定擲1d6，從D20檢定扣去結果；自身下回合開始前不可再用。"
+    ),
+    ("Adult Copper Dragon", "legendary", "Mind Jolt"):(
+        "ac367ba9936c3418b068e9b8e82dcc35007d93ec175bc45c015c0bacc967ec85",
+        "心靈震擊：使用施法能力施展 Mind Spike（4環版）。自身下回合開始前不可再用。"
+    ),
+    ("Adult Copper Dragon", "legendary", "Pounce"):(
+        "c26392419934af15cffff85a5f8002f7367ba949b5015bdeca6e75bf8de51675",
+        "猛撲：移動至多自身速度的一半，並進行一次撕裂。"
+    ),
+    ("Adult Gold Dragon", "legendary", "Banish"):(
+        "bbe98b4978290b567bd2f99f8036728fd315e0553ecd86dbb418a0dc685bc4e1",
+        "放逐：120呎內一名可見生物魅力豁免DC21；失敗3d6（平均10）力場傷害，並失能及傳送到無害半位面至龍下回合開始，屆時回到龍120呎內由龍選定的無生物占據空間；自身下回合開始前不可再用。"
+    ),
+    ("Adult Gold Dragon", "legendary", "Guiding Light"):(
+        "07eaeedf2c1829e62b33a56b93486ff000350398b7f799c8a85328393a0006c0",
+        "引導光芒：使用施法能力施展 Guiding Bolt（2環版）。"
+    ),
+    ("Adult Gold Dragon", "legendary", "Pounce"):(
+        "c26392419934af15cffff85a5f8002f7367ba949b5015bdeca6e75bf8de51675",
+        "猛撲：移動至多自身速度的一半，並進行一次撕裂。"
+    ),
+    ("Adult Green Dragon", "legendary", "Mind Invasion"):(
+        "f7b85a878b57d8980a447020eaed936be32316a5acca5ea8b191bcb97e5de21d",
+        "心靈入侵：使用施法能力施展 Mind Spike（3環版）。"
+    ),
+    ("Adult Green Dragon", "legendary", "Noxious Miasma"):(
+        "8ae6a51de057c452546ee95c84974617109dbf715e4b732a49a809aba591c476",
+        "有毒瘴氣：選90呎內一個可見點，以該點為中心半徑20呎球形區域每名生物體質豁免DC17；失敗2d6（平均7）毒素傷害，並AC−2至目標下回合結束；自身下回合開始前不可再用。"
+    ),
+    ("Adult Green Dragon", "legendary", "Pounce"):(
+        "c26392419934af15cffff85a5f8002f7367ba949b5015bdeca6e75bf8de51675",
+        "猛撲：移動至多自身速度的一半，並進行一次撕裂。"
+    ),
+    ("Adult Red Dragon", "legendary", "Commanding Presence"):(
+        "5f2b47895358528535dd5ec9043c468e6f076ea3330c260ecb0c5d7d497e7c7a",
+        "威令：使用施法能力施展 Command（2環版）。自身下回合開始前不可再用。"
+    ),
+    ("Adult Red Dragon", "legendary", "Fiery Rays"):(
+        "3e75be6944fbf2b84bdfce20575b64cdf1ca149f17f7f85657dfd8f71493e593",
+        "火焰射線：使用施法能力施展 Scorching Ray。自身下回合開始前不可再用。"
+    ),
+    ("Adult Red Dragon", "legendary", "Pounce"):(
+        "c26392419934af15cffff85a5f8002f7367ba949b5015bdeca6e75bf8de51675",
+        "猛撲：移動至多自身速度的一半，並進行一次撕裂。"
+    ),
+    ("Adult Silver Dragon", "legendary", "Chill"):(
+        "490490fb60acc6d02f9d1d20bb968226bb38610da9d4f93350006925db4efafa",
+        "寒意：使用施法能力施展 Hold Monster。自身下回合開始前不可再用。"
+    ),
+    ("Adult Silver Dragon", "legendary", "Cold Gale"):(
+        "b28f246deb6c33c3c65849e1faecd2838c42cce40caf3c99551f5c9863d2b0ba",
+        "寒冷烈風：長60呎、寬10呎直線範圍每名生物敏捷豁免DC19；失敗4d6（平均14）寒冷傷害並直線推離至多30呎，成功僅半傷；自身下回合開始前不可再用。"
+    ),
+    ("Adult Silver Dragon", "legendary", "Pounce"):(
+        "c26392419934af15cffff85a5f8002f7367ba949b5015bdeca6e75bf8de51675",
+        "猛撲：移動至多自身速度的一半，並進行一次撕裂。"
+    ),
+    ("Adult White Dragon", "legendary", "Freezing Burst"):(
+        "7e8e0c9752b785bbcbcd35890eee9bd07bcee5e2146ff86ea4e95d28cdc06cff",
+        "冰霜爆發：選120呎內一個可見點，以該點為中心半徑30呎球形區域每名生物體質豁免DC14；失敗2d6（平均7）寒冷傷害，並速度降至0至目標下回合結束；自身下回合開始前不可再用。"
+    ),
+    ("Adult White Dragon", "legendary", "Pounce"):(
+        "c26392419934af15cffff85a5f8002f7367ba949b5015bdeca6e75bf8de51675",
+        "猛撲：移動至多自身速度的一半，並進行一次撕裂。"
+    ),
+    ("Adult White Dragon", "spellcasting", "Frightful Presence"):(
+        "300d47529f41995a7bf7b936662f43ef5680fa977cb52a750ee1d0219fc98d46",
+        "駭人威儀：傳奇動作，以魅力（DC14）施展 Fear，不需材料成分；自身下回合開始前不可再用。"
+    ),
+    ("Ancient Black Dragon", "legendary", "Cloud of Insects"):(
+        "a72511bf162b0a02d3d5dfe82da1a6ac2419ba5440e5194d7c0c34aa4e0344a4",
+        "蟲雲：120呎內一名可見生物敏捷豁免DC21；失敗6d10（平均33）毒素傷害，維持專注的豁免具劣勢至目標下回合結束；自身下回合開始前不可再用。"
+    ),
+    ("Ancient Black Dragon", "legendary", "Frightful Presence"):(
+        "4a57c7576ea1331b2f0d80d13c356bad27716aff8b93ffd15180ab7fecfa0515",
+        "駭人威儀：使用施法能力施展 Fear。自身下回合開始前不可再用。"
+    ),
+    ("Ancient Black Dragon", "legendary", "Pounce"):(
+        "c26392419934af15cffff85a5f8002f7367ba949b5015bdeca6e75bf8de51675",
+        "猛撲：移動至多自身速度的一半，並進行一次撕裂。"
+    ),
+    ("Ancient Blue Dragon", "legendary", "Cloaked Flight"):(
+        "0a4830d219e9f7088e8f9bb178cf28f92d2c855f296fb7c71458954709c4bb6d",
+        "隱蔽飛行：對自身使用施法能力施展 Invisibility，並可飛行至多飛行速度的一半；自身下回合開始前不可再用。"
+    ),
+    ("Ancient Blue Dragon", "legendary", "Sonic Boom"):(
+        "4236529fa20b54159580a8689a6ba5b7e0f855041d9ff78b0767f0076705fcfa",
+        "音爆：使用施法能力施展 Shatter（3環版）。自身下回合開始前不可再用。"
+    ),
+    ("Ancient Blue Dragon", "legendary", "Tail Swipe"):(
+        "80c0e7c68e31d060b1de9bf87f5f2195c6ea6b0862e1204b6f9aae0a8e39de5f",
+        "尾掃：進行一次撕裂。"
+    ),
+    ("Ancient Brass Dragon", "legendary", "Blazing Light"):(
+        "826878e4aae380685af612f1851527aa1802c534e5caa693f397720652170da1",
+        "熾烈光芒：使用施法能力施展 Scorching Ray（3環版）。"
+    ),
+    ("Ancient Brass Dragon", "legendary", "Pounce"):(
+        "c26392419934af15cffff85a5f8002f7367ba949b5015bdeca6e75bf8de51675",
+        "猛撲：移動至多自身速度的一半，並進行一次撕裂。"
+    ),
+    ("Ancient Brass Dragon", "legendary", "Scorching Sands"):(
+        "997a42ca961359850a4248858ff4857ffd48d868443f6482587587a326f66491",
+        "灼熱沙塵：120呎內一名可見生物敏捷豁免DC20；失敗8d8（平均36）火焰傷害，速度減半至目標下回合結束；自身下回合開始前不可再用。"
+    ),
+    ("Ancient Bronze Dragon", "legendary", "Guiding Light"):(
+        "07eaeedf2c1829e62b33a56b93486ff000350398b7f799c8a85328393a0006c0",
+        "引導光芒：使用施法能力施展 Guiding Bolt（2環版）。"
+    ),
+    ("Ancient Bronze Dragon", "legendary", "Pounce"):(
+        "c26392419934af15cffff85a5f8002f7367ba949b5015bdeca6e75bf8de51675",
+        "猛撲：移動至多自身速度的一半，並進行一次撕裂。"
+    ),
+    ("Ancient Bronze Dragon", "legendary", "Thunderclap"):(
+        "edc1f9eac5ead346a9096020626f876fad80d3a32f9ea8fd6ea5b64ff7367ad8",
+        "雷鳴爆發：選120呎內一個可見點，以該點為中心半徑20呎球形區域每名生物體質豁免DC22；失敗3d8（平均13）雷鳴傷害，並耳聾至目標下回合結束。"
+    ),
+    ("Ancient Copper Dragon", "legendary", "Giggling Magic"):(
+        "ff514e597f1a2628a4f3466b0c714a168ab20fcc639e316295034868a5cf15b6",
+        "嬉笑魔法：120呎內一名可見生物魅力豁免DC21；失敗9d6（平均31）心靈傷害。至目標下回合結束前，每次屬性檢定或攻擊檢定擲1d8，從D20檢定扣去結果；自身下回合開始前不可再用。"
+    ),
+    ("Ancient Copper Dragon", "legendary", "Mind Jolt"):(
+        "03dc70be5c67133b937800c476862c3525c0fdfd5c2aaadc534c7ffe2b5cf24a",
+        "心靈震擊：使用施法能力施展 Mind Spike（5環版）。自身下回合開始前不可再用。"
+    ),
+    ("Ancient Copper Dragon", "legendary", "Pounce"):(
+        "c26392419934af15cffff85a5f8002f7367ba949b5015bdeca6e75bf8de51675",
+        "猛撲：移動至多自身速度的一半，並進行一次撕裂。"
+    ),
+    ("Ancient Gold Dragon", "legendary", "Banish"):(
+        "cd0998d9c02e6e77530ef821a555b235876b05e763331766206417ab70693e1f",
+        "放逐：120呎內一名可見生物魅力豁免DC24；失敗7d6（平均24）力場傷害，並失能及傳送到無害半位面至龍下回合開始，屆時回到龍120呎內由龍選定的無生物占據空間；自身下回合開始前不可再用。"
+    ),
+    ("Ancient Gold Dragon", "legendary", "Guiding Light"):(
+        "033f0641e6d3249502e5f14f4be50d1af7d587015f88dbce334b6a8ffe1172c3",
+        "引導光芒：使用施法能力施展 Guiding Bolt（4環版）。"
+    ),
+    ("Ancient Gold Dragon", "legendary", "Pounce"):(
+        "c26392419934af15cffff85a5f8002f7367ba949b5015bdeca6e75bf8de51675",
+        "猛撲：移動至多自身速度的一半，並進行一次撕裂。"
+    ),
+    ("Ancient Green Dragon", "legendary", "Mind Invasion"):(
+        "9fb669b37873a67fd103079095f8e6674d650aa18d09b43e4604a86e88084a12",
+        "心靈入侵：使用施法能力施展 Mind Spike（5環版）。"
+    ),
+    ("Ancient Green Dragon", "legendary", "Noxious Miasma"):(
+        "b855a71a03022701b3cb4f45cf39f614dd3cb50e20357dcafd9fa18bb8551ee8",
+        "有毒瘴氣：選90呎內一個可見點，以該點為中心半徑30呎球形區域每名生物體質豁免DC21；失敗5d6（平均17）毒素傷害，並AC−2至目標下回合結束；自身下回合開始前不可再用。"
+    ),
+    ("Ancient Green Dragon", "legendary", "Pounce"):(
+        "c26392419934af15cffff85a5f8002f7367ba949b5015bdeca6e75bf8de51675",
+        "猛撲：移動至多自身速度的一半，並進行一次撕裂。"
+    ),
+    ("Ancient Red Dragon", "legendary", "Commanding Presence"):(
+        "5f2b47895358528535dd5ec9043c468e6f076ea3330c260ecb0c5d7d497e7c7a",
+        "威令：使用施法能力施展 Command（2環版）。自身下回合開始前不可再用。"
+    ),
+    ("Ancient Red Dragon", "legendary", "Fiery Rays"):(
+        "abea903b16bb8856fa1642f71270aa28ed6e26f2bae6838da77142a917c251f1",
+        "火焰射線：使用施法能力施展 Scorching Ray（3環版）。自身下回合開始前不可再用。"
+    ),
+    ("Ancient Red Dragon", "legendary", "Pounce"):(
+        "c26392419934af15cffff85a5f8002f7367ba949b5015bdeca6e75bf8de51675",
+        "猛撲：移動至多自身速度的一半，並進行一次撕裂。"
+    ),
+    ("Ancient Silver Dragon", "legendary", "Chill"):(
+        "490490fb60acc6d02f9d1d20bb968226bb38610da9d4f93350006925db4efafa",
+        "寒意：使用施法能力施展 Hold Monster。自身下回合開始前不可再用。"
+    ),
+    ("Ancient Silver Dragon", "legendary", "Cold Gale"):(
+        "7c78f205034fc9c91294c062e31a2eb9b2ad924e3dfc3d11c2586a35e624dfb1",
+        "寒冷烈風：長60呎、寬10呎直線範圍每名生物敏捷豁免DC23；失敗4d6（平均14）寒冷傷害並直線推離至多30呎，成功僅半傷；自身下回合開始前不可再用。"
+    ),
+    ("Ancient Silver Dragon", "legendary", "Pounce"):(
+        "c26392419934af15cffff85a5f8002f7367ba949b5015bdeca6e75bf8de51675",
+        "猛撲：移動至多自身速度的一半，並進行一次撕裂。"
+    ),
+    ("Ancient White Dragon", "legendary", "Freezing Burst"):(
+        "bd13a4803a5c1bae7a28ad31ed613b71ca22386bbaaf81ba7f14c374f6ded377",
+        "冰霜爆發：選120呎內一個可見點，以該點為中心半徑30呎球形區域每名生物體質豁免DC20；失敗4d6（平均14）寒冷傷害，並速度降至0至目標下回合結束；自身下回合開始前不可再用。"
+    ),
+    ("Ancient White Dragon", "legendary", "Pounce"):(
+        "c26392419934af15cffff85a5f8002f7367ba949b5015bdeca6e75bf8de51675",
+        "猛撲：移動至多自身速度的一半，並進行一次撕裂。"
+    ),
+    ("Ancient White Dragon", "spellcasting", "Frightful Presence"):(
+        "3bef47ea3d921fca41cc99cea49f02f579dfe03874de44366c43ab281dff2615",
+        "駭人威儀：傳奇動作，以魅力（DC18）施展 Fear，不需材料成分；自身下回合開始前不可再用。"
     ),
 }
 PREFIX = "繁中速查（SRD 5.2.1）｜"
