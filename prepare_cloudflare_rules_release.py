@@ -86,6 +86,62 @@ link_key="rule-links.json"
 link_data=json.loads((OUT/link_key).read_text(encoding="utf-8-sig"))
 for k,v in zip((spell_key,index_key,link_key),project(spell_data,search_data,link_data)):
  write(k,json.dumps(v,ensure_ascii=False,separators=(",",":")))
+# Druid base-feature notes, public SRD 5.2.1 only; source-qualified native display.
+DRUID_NOTES = {
+ ("Druidic",1):(
+  "6688987980edfddf45272fde1e9731523b2de18075928d97af873d4413abf9a3",
+  "繁中速查（SRD 5.2.1）｜德魯伊語：習得德魯伊語，且始終準備{@spell Speak with Animals|XPHB|動物交談}，不計入一般準備上限。可留下秘密訊息；懂德魯伊語者自動發現，其他生物須成功通過智力（調查）DC15 才察覺，且無魔法不能解讀。",
+ ),
+ ("Wild Companion",2):(
+  "5b0266f2df52b106a1dcd5a8cd69adf464fbffa2b12d9d45f91ed24d11a44155",
+  "繁中速查（SRD 5.2.1）｜荒野夥伴：以魔法動作消耗1個法術位或1次荒野變形，無需材料即可施放{@spell Find Familiar|XPHB|尋獲魔寵}。選擇法術允許的CR 0野獸形態（如貓、烏鴉），保留其數值，但生物類型改為妖精；不是從妖精圖鑑選生物。魔寵不能攻擊；完成長休後消失。此特性的施放方式不能改為免消耗的儀式施法。",
+ ),
+}
+def project_druid_features_zh(data):
+ prefix="繁中速查（SRD 5.2.1）｜"
+ for (name,level),(expected,note) in DRUID_NOTES.items():
+  rows=[r for r in data["classFeature"] if r.get("name")==name
+   and r.get("level")==level and r.get("className")=="Druid"
+   and r.get("classSource")=="XPHB" and r.get("source")=="XPHB"
+   and r.get("srd52") is True]
+  assert len(rows)==1, f"Expected one source-qualified Druid feature: {name}"
+  entries=rows[0]["entries"]
+  assert isinstance(entries,list)
+  matched=[i for i,e in enumerate(entries) if isinstance(e,str) and e.startswith(prefix)]
+  if matched:
+   assert matched==[len(entries)-1] and entries[-1]==note, f"Unexpected existing note: {name}"
+   original=entries[:-1]
+  else:
+   original=entries
+  assert sha(json.dumps(original,ensure_ascii=False,separators=(",",":")).encode("utf8"))==expected, f"Review changed source before projecting {name}"
+  if not matched: entries.append(note)
+ return data
+
+druid_key="data/class/class-druid.json"
+druid_original=json.loads((OUT/druid_key).read_text(encoding="utf-8-sig"))
+druid_result=project_druid_features_zh(json.loads(json.dumps(druid_original,ensure_ascii=False)))
+assert set(druid_result)==set(druid_original)
+changed=[]
+for key,value in druid_original.items():
+ if key!="classFeature":
+  assert druid_result[key]==value
+  continue
+ assert len(druid_result[key])==len(value)
+ for old,new in zip(value,druid_result[key]):
+  if old==new: continue
+  assert old.get("source")==old.get("classSource")=="XPHB" and old.get("srd52") is True
+  assert new["entries"][:-1]==old["entries"]
+  assert {k:v for k,v in new.items() if k!="entries"}=={k:v for k,v in old.items() if k!="entries"}
+  changed.append((new["name"],new["level"]))
+assert set(changed)==set(DRUID_NOTES) and len(changed)==2
+once=json.dumps(druid_result,ensure_ascii=False,separators=(",",":"))
+assert json.dumps(project_druid_features_zh(druid_result),ensure_ascii=False,separators=(",",":"))==once
+write(druid_key,once)
+write("licenses/srd-5.2.1-druid-zh.txt",
+ "Derived from System Reference Document 5.2.1 by Wizards of the Coast LLC, licensed CC BY 4.0.\n"
+ "https://www.dndbeyond.com/srd\nhttps://creativecommons.org/licenses/by/4.0/\n"
+ "Changes: original Traditional Chinese quick-reference notes for the Druidic and Wild Companion features; original English rules and native source identities retained.\n")
+
 # Native SRD-only bilingual notes; do not replace original action rules or import private bodies.
 monster_key="data/bestiary/bestiary-xmm.json"
 monster_data=json.loads((OUT/monster_key).read_text(encoding="utf-8-sig"))
