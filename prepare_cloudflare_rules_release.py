@@ -146,6 +146,75 @@ monster_full_anchor="\t_getCommonHtmlParts_reactions ({mon, entsReaction}) {\n\t
 legend_full=legend_replace_once(legend_full,monster_full_anchor,monster_full_anchor.replace("title: \"Reactions\"","title: Renderer.monster.isSrdMonsterAbilityZh(mon) ? \"反應\" : \"Reactions\"",1))
 write(legend_renderer_key,legend_renderer)
 write(legend_full_key,legend_full)
+# Source-pinned reference estimates for 114 existing SRD 2024 magic items.
+item_rows=json.loads((OUT/"data/items.json").read_text(encoding="utf-8-sig"))["item"]
+base_rows=json.loads((OUT/"data/items-base.json").read_text(encoding="utf-8-sig"))["baseitem"]
+def exact_price_item(rows,name,source):
+ matches=[row for row in rows if (row["name"],row["source"])==(name,source)]
+ assert len(matches)==1,(name,source)
+ return matches[0]
+assert sum(x.get("source")=="XDMG" and x.get("srd52") is True and x.get("basicRules2024") is True for x in item_rows)==304
+price_base_pins=json.loads(r'''[["dagger|xphb","Dagger",215,"M|XPHB",200,"匕首"],["greatclub|xphb","Greatclub",215,"M|XPHB",20,"巨棒"],["horn|xphb","Horn",221,"INS|XPHB",300,"號角"],["javelin|xphb","Javelin",215,"M|XPHB",50,"標槍"],["longsword|xphb","Longsword",215,"M|XPHB",1500,"長劍"],["mace|xphb","Mace",215,"M|XPHB",500,"硬頭錘"],["plate armor|xphb","Plate Armor",219,"HA|XPHB",150000,"板甲"],["quarterstaff|xphb","Quarterstaff",215,"M|XPHB",20,"長棍"],["scale mail|xphb","Scale Mail",219,"MA|XPHB",5000,"鱗甲"],["scimitar|xphb","Scimitar",215,"M|XPHB",2500,"彎刀"],["shield|xphb","Shield",219,"S|XPHB",1000,"盾牌"],["studded leather armor|xphb","Studded Leather Armor",219,"LA|XPHB",4500,"鑲釘皮甲"],["trident|xphb","Trident",215,"M|XPHB",500,"三叉戟"],["warhammer|xphb","Warhammer",215,"M|XPHB",1500,"戰錘"]]''')
+price_bases={}
+for key,name,page,type_,cp,zh in price_base_pins:
+ row=exact_price_item(base_rows,name,"XPHB")
+ assert key==name.lower()+"|xphb"
+ assert (row["page"],row["type"],row["value"],row["nameZh"],row.get("srd52"),row.get("basicRules2024"))==(page,type_,cp,zh,True,True),(name,"base price changed")
+ price_bases[key]=(cp,zh)
+# Every record was individually read from the current exact public native snapshot.
+price_pins=json.loads(r'''[["Animated Shield",229,"very rare","S|XPHB","shield|xphb",false],["Armor of Invulnerability",152,"legendary","HA|XPHB","plate armor|xphb",false],["Arrow-Catching Shield",231,"rare","S|XPHB","shield|xphb",false],["Black Dragon Scale Mail",254,"very rare","MA|XPHB","scale mail|xphb",false],["Blue Dragon Scale Mail",254,"very rare","MA|XPHB","scale mail|xphb",false],["Boots of Elvenkind",239,"uncommon",null,null,false],["Boots of Levitation",239,"rare",null,null,false],["Boots of Speed",240,"rare",null,null,false],["Boots of Striding and Springing",240,"uncommon",null,null,false],["Boots of the Winterlands",240,"uncommon",null,null,false],["Brass Dragon Scale Mail",254,"very rare","MA|XPHB","scale mail|xphb",false],["Bronze Dragon Scale Mail",254,"very rare","MA|XPHB","scale mail|xphb",false],["Copper Dragon Scale Mail",254,"very rare","MA|XPHB","scale mail|xphb",false],["Dagger of Venom",248,"rare","M|XPHB","dagger|xphb",false],["Dwarven Thrower",256,"very rare","M|XPHB","warhammer|xphb",false],["Elixir of Health",257,"rare","P|XPHB",null,true],["Glamoured Studded Leather",264,"rare","LA|XPHB","studded leather armor|xphb",false],["Gold Dragon Scale Mail",254,"very rare","MA|XPHB","scale mail|xphb",false],["Green Dragon Scale Mail",254,"very rare","MA|XPHB","scale mail|xphb",false],["Horn of Blasting",270,"rare","INS|XPHB","horn|xphb",false],["Horn of Valhalla, Brass",270,"rare","INS|XPHB","horn|xphb",false],["Horn of Valhalla, Bronze",270,"very rare","INS|XPHB","horn|xphb",false],["Horn of Valhalla, Iron",270,"legendary","INS|XPHB","horn|xphb",false],["Horn of Valhalla, Silver",270,"rare","INS|XPHB","horn|xphb",false],["Javelin of Lightning",275,"uncommon","M|XPHB","javelin|xphb",false],["Mace of Disruption",276,"rare","M|XPHB","mace|xphb",false],["Mace of Smiting",276,"rare","M|XPHB","mace|xphb",false],["Oil of Etherealness",282,"rare","P|XPHB",null,true],["Oil of Sharpness",282,"very rare","P|XPHB",null,true],["Oil of Slipperiness",283,"uncommon","P|XPHB",null,true],["Philter of Love",285,"uncommon","P|XPHB",null,true],["Potion of Acid Resistance",289,"uncommon","P|XPHB",null,true],["Potion of Animal Friendship",287,"uncommon","P|XPHB",null,true],["Potion of Clairvoyance",287,"rare","P|XPHB",null,true],["Potion of Climbing",287,"common","P|XPHB",null,true],["Potion of Cloud Giant Strength",288,"very rare","P|XPHB",null,true],["Potion of Cold Resistance",289,"uncommon","P|XPHB",null,true],["Potion of Diminution",287,"rare","P|XPHB",null,true],["Potion of Fire Giant Strength",288,"rare","P|XPHB",null,true],["Potion of Fire Resistance",289,"uncommon","P|XPHB",null,true],["Potion of Flying",287,"very rare","P|XPHB",null,true],["Potion of Force Resistance",289,"uncommon","P|XPHB",null,true],["Potion of Frost Giant Strength",288,"rare","P|XPHB",null,true],["Potion of Gaseous Form",287,"rare","P|XPHB",null,true],["Potion of Greater Healing",288,"uncommon","P|XPHB",null,true],["Potion of Growth",288,"uncommon","P|XPHB",null,true],["Potion of Heroism",288,"rare","P|XPHB",null,true],["Potion of Hill Giant Strength",288,"uncommon","P|XPHB",null,true],["Potion of Invisibility",288,"rare","P|XPHB",null,true],["Potion of Invulnerability",288,"rare","P|XPHB",null,true],["Potion of Lightning Resistance",289,"uncommon","P|XPHB",null,true],["Potion of Longevity",288,"very rare","P|XPHB",null,true],["Potion of Mind Reading",288,"rare","P|XPHB",null,true],["Potion of Necrotic Resistance",289,"uncommon","P|XPHB",null,true],["Potion of Poison",288,"uncommon","P|XPHB",null,true],["Potion of Poison Resistance",289,"uncommon","P|XPHB",null,true],["Potion of Psychic Resistance",289,"uncommon","P|XPHB",null,true],["Potion of Radiant Resistance",289,"uncommon","P|XPHB",null,true],["Potion of Speed",289,"very rare","P|XPHB",null,true],["Potion of Stone Giant Strength",288,"rare","P|XPHB",null,true],["Potion of Storm Giant Strength",288,"legendary","P|XPHB",null,true],["Potion of Superior Healing",288,"rare","P|XPHB",null,true],["Potion of Supreme Healing",288,"very rare","P|XPHB",null,true],["Potion of Thunder Resistance",289,"uncommon","P|XPHB",null,true],["Potion of Vitality",289,"very rare","P|XPHB",null,true],["Potion of Water Breathing",289,"uncommon","P|XPHB",null,true],["Quarterstaff of the Acrobat",291,"very rare","M|XPHB","quarterstaff|xphb",false],["Red Dragon Scale Mail",254,"very rare","MA|XPHB","scale mail|xphb",false],["Ring of Acid Resistance",294,"rare","RG|XDMG",null,false],["Ring of Animal Influence",292,"rare","RG|XDMG",null,false],["Ring of Cold Resistance",294,"rare","RG|XDMG",null,false],["Ring of Djinni Summoning",292,"legendary","RG|XDMG",null,false],["Ring of Elemental Command (Air)",292,"legendary","RG|XDMG",null,false],["Ring of Elemental Command (Earth)",292,"legendary","RG|XDMG",null,false],["Ring of Elemental Command (Fire)",292,"legendary","RG|XDMG",null,false],["Ring of Elemental Command (Water)",292,"legendary","RG|XDMG",null,false],["Ring of Evasion",293,"rare","RG|XDMG",null,false],["Ring of Feather Falling",293,"rare","RG|XDMG",null,false],["Ring of Fire Resistance",294,"rare","RG|XDMG",null,false],["Ring of Force Resistance",294,"rare","RG|XDMG",null,false],["Ring of Free Action",293,"rare","RG|XDMG",null,false],["Ring of Invisibility",293,"legendary","RG|XDMG",null,false],["Ring of Jumping",293,"uncommon","RG|XDMG",null,false],["Ring of Lightning Resistance",294,"rare","RG|XDMG",null,false],["Ring of Mind Shielding",293,"uncommon","RG|XDMG",null,false],["Ring of Necrotic Resistance",294,"rare","RG|XDMG",null,false],["Ring of Poison Resistance",294,"rare","RG|XDMG",null,false],["Ring of Protection",294,"rare","RG|XDMG",null,false],["Ring of Psychic Resistance",294,"rare","RG|XDMG",null,false],["Ring of Radiant Resistance",294,"rare","RG|XDMG",null,false],["Ring of Regeneration",294,"very rare","RG|XDMG",null,false],["Ring of Shooting Stars",294,"very rare","RG|XDMG",null,false],["Ring of Spell Storing",295,"rare","RG|XDMG",null,false],["Ring of Spell Turning",295,"legendary","RG|XDMG",null,false],["Ring of Swimming",295,"uncommon","RG|XDMG",null,false],["Ring of Telekinesis",295,"very rare","RG|XDMG",null,false],["Ring of the Ram",296,"rare","RG|XDMG",null,false],["Ring of Three Wishes",296,"legendary","RG|XDMG",null,false],["Ring of Thunder Resistance",294,"rare","RG|XDMG",null,false],["Ring of Warmth",296,"uncommon","RG|XDMG",null,false],["Ring of Water Walking",296,"uncommon","RG|XDMG",null,false],["Ring of X-ray Vision",296,"rare","RG|XDMG",null,false],["Scimitar of Speed",302,"very rare","M|XPHB","scimitar|xphb",false],["Sentinel Shield",303,"uncommon","S|XPHB","shield|xphb",false],["Shield of Missile Attraction",304,"rare","S|XPHB","shield|xphb",false],["Shield of the Cavalier",304,"very rare","S|XPHB","shield|xphb",false],["Silver Dragon Scale Mail",254,"very rare","MA|XPHB","scale mail|xphb",false],["Slippers of Spider Climbing",304,"uncommon",null,null,false],["Spellguard Shield",305,"very rare","S|XPHB","shield|xphb",false],["Sun Blade",312,"rare","M|XPHB","longsword|xphb",false],["Thunderous Greatclub",316,"very rare","M|XPHB","greatclub|xphb",false],["Trident of Fish Command",317,"uncommon","M|XPHB","trident|xphb",false],["White Dragon Scale Mail",254,"very rare","MA|XPHB","scale mail|xphb",false],["Winged Boots",325,"uncommon",null,null,false]]''')
+assert len(price_pins)==114 and len({x[0] for x in price_pins})==114
+assert len(price_bases)==14
+price_rarity_cp={"common":10000,"uncommon":40000,"rare":400000,"very rare":4000000,"legendary":20000000}
+def price_format_cp(cp):
+ assert isinstance(cp,int) and cp>0
+ return " ".join(f"{amount:,} {unit}" for amount,unit in [(cp//100,"GP"),(cp%100//10,"SP"),(cp%10,"CP")] if amount)
+item_reference_values={}
+consumable_count=base_count=ring_count=shoe_count=0
+for name,page,rarity,type_,base,source_cns in price_pins:
+ row=exact_price_item(item_rows,name,"XDMG")
+ assert (row["page"],row["rarity"],row.get("type"),row.get("baseItem"),"CNS" in row.get("miscTags",[]),row.get("srd52"),row.get("basicRules2024"))==(page,rarity,type_,base,source_cns,True,True),(name,"review new item metadata")
+ assert row.get("value") is None,(name,"preserve newly priced item")
+ assert rarity in price_rarity_cp and type_!="SC|XPHB"
+ consumed=False
+ if type_=="P|XPHB":
+  assert source_cns and base is None
+  consumed=True
+ elif name=="Ring of Three Wishes":
+  # Official final source explicitly lists Consumable; last charge permanently
+  # removes magic. Not a heuristic based on temporary recharge limits.
+  assert type_=="RG|XDMG" and not source_cns and base is None
+  assert "becomes nonmagical" in str(row["entries"]) and "last charge" in str(row["entries"])
+  consumed=True
+ else:
+  assert not source_cns
+ if type_=="RG|XDMG":
+  ring_count+=1
+  assert base is None
+ if type_ is None and base is None:
+  shoe_count+=1
+  assert row.get("wondrous") is True
+ cp=price_rarity_cp[rarity]//(2 if consumed else 1)
+ if consumed: consumable_count+=1
+ reason="消耗品半價" if consumed else "稀有度"
+ if base:
+  base_count+=1
+  assert not consumed
+  extra,zh=price_bases[base]
+  cp+=extra
+  reason="含"+zh+" "+price_format_cp(extra)
+ label="DMG 2024 參考價："+price_format_cp(cp)+"（"+reason+"，實際交易由 DM 決定）"
+ item_reference_values[name]=[page,rarity,label]
+assert (consumable_count,base_count,ring_count,shoe_count)==(41,33,34,7)
+item_render_key="js/render-items.js"
+item_render_bytes=(OUT/item_render_key).read_bytes()
+assert sha(item_render_bytes)=="dc4a76057172ce20a9b30e64c68b2a374fcd6063403ab443a6d9c96edc159557","Review changed native item renderer"
+item_render=item_render_bytes.decode("utf8")
+item_value_anchor='\t\tconst textLeft = [Parser.itemValueToFullMultiCurrency(ent, {styleHint: this._style}), Parser.itemWeightToFull(ent)].filter(Boolean).join(", ").uppercaseFirst();'
+assert item_render.count(item_value_anchor)==1
+item_value_projection='\t\tconst explicitValue = Parser.itemValueToFullMultiCurrency(ent, {styleHint: this._style});\n\t\tconst referenceValues = '+json.dumps(item_reference_values,ensure_ascii=False,separators=(",",":"))+';\n\t\tconst reference = Object.hasOwn(referenceValues, ent.name) ? referenceValues[ent.name] : null;\n\t\tconst referenceValue = !explicitValue && ent.source === "XDMG" && ent.srd52 === true && ent.basicRules2024 === true && reference?.[0] === ent.page && reference?.[1] === ent.rarity ? reference[2] : "";\n\t\tconst textLeft = [explicitValue || referenceValue, Parser.itemWeightToFull(ent)].filter(Boolean).join(", ").uppercaseFirst();'
+write(item_render_key,item_render.replace(item_value_anchor,item_value_projection,1))
+
 # Public upstream licenses from the already-reviewed release; original MIT
 # and Ace/polylabel/tinyqueue notices remain present.
 # Tracked notices are LF-canonical; Windows autocrlf must not change release bytes.
