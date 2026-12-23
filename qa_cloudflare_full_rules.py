@@ -25,10 +25,25 @@ try:
  a=src.index('   call("Page.navigate",{"url":base})');b=src.index('   result["errors"]=errors',a)
  n=r'''
    def nav(path,expr,t=20):
-    call("Page.navigate",{"url":base+path})
     p="/"+path.split("#")[0].split("?")[0]
     choices=[p,p.removesuffix(".html")]
-    return wait("location.origin==="+json.dumps(base.rstrip("/"))+" && "+json.dumps(choices)+".includes(location.pathname)&&document.readyState==='complete'&&("+expr+")",t)
+    fragment=path.split("#",1)[1] if "#" in path else ""
+    is_monster=p in ("/bestiary.html","/bestiary") and fragment.endswith("_xmm")
+    same=bool(is_monster and ev("location.origin==="+json.dumps(base.rstrip("/"))+" && "+json.dumps(choices)+".includes(location.pathname)&&document.readyState==='complete'"))
+    if same:ev("location.hash="+json.dumps(fragment)+";true")
+    else:call("Page.navigate",{"url":base+path})
+    hash_check="&&decodeURIComponent(location.hash.slice(1)).toLowerCase()===decodeURIComponent("+json.dumps(fragment)+").toLowerCase()" if is_monster else ""
+    if is_monster:
+     monster_name=fragment[:-4]
+     title_expr="&&(()=>{const t=document.querySelector('#pagecontent .ve-stats__h-name')?.innerText.trim().toLowerCase()||'';const n=decodeURIComponent("+json.dumps(monster_name)+").toLowerCase();return t===n||(t.endsWith(' '+n)&&!/\\w/.test(t.slice(0,-n.length)))})()"
+     hash_check+=title_expr
+    ok=wait("location.origin==="+json.dumps(base.rstrip("/"))+" && "+json.dumps(choices)+".includes(location.pathname)&&document.readyState==='complete'"+hash_check+"&&("+expr+")",t)
+    if is_monster:
+     if not ok:print("NATIVE_CARD_MISMATCH",path,ev("JSON.stringify({hash:location.hash,title:document.querySelector('#pagecontent .ve-stats__h-name')?.innerText})"))
+     # The native hash event updates both card and separate encounter/filter lists.
+     # Give that UI a normal human-scale interval before the next QA selection.
+     time.sleep(.2)
+    return ok
    checks["home"]=nav("5rtools.html","!!document.querySelector('#reference-native-home') && !!document.querySelector('#publication-scope')")
    checks["icons"]=ev("Array.from(document.querySelectorAll('#reference-native-home .home__icn-page')).filter(x=>x.getClientRects().length).every(x=>getComputedStyle(x,'::before').content!=='none'&&getComputedStyle(x).fontFamily.includes('Font Awesome 6 Free'))") is True
    checks["books"]=nav("books.html","document.querySelectorAll('a[href^=\"book.html#\"]').length>=61")
@@ -226,12 +241,54 @@ try:
    checks['Young Red DragonZh']=nav('bestiary.html#young%20red%20dragon_xmm','["多重攻擊", "撕裂", "火焰吐息（充能5–6）"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
    checks['Young Silver DragonZh']=nav('bestiary.html#young%20silver%20dragon_xmm','["多重攻擊", "撕裂", "寒冷吐息（充能5–6）", "麻痺吐息"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
    checks['Young White DragonZh']=nav('bestiary.html#young%20white%20dragon_xmm','["冰行", "多重攻擊", "撕裂", "寒冷吐息（充能5–6）"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['ArchmageZh']=nav('bestiary.html#archmage_xmm','["魔法抗性", "多重攻擊", "奧術爆發", "施法", "迷蹤步（每天3次）", "防護魔法（每天共3次）"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['AssassinZh']=nav('bestiary.html#assassin_xmm','["反射閃避", "多重攻擊", "短劍", "輕弩", "靈巧動作"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['Centaur TrooperZh']=nav('bestiary.html#centaur%20trooper_xmm','["多重攻擊", "長槍", "長弓", "踐踏衝鋒（充能5–6）"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['ChimeraZh']=nav('bestiary.html#chimera_xmm','["多重攻擊", "咬擊", "爪擊", "衝撞", "火焰吐息（充能5–6）"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['Clay GolemZh']=nav('bestiary.html#clay%20golem_xmm','["酸蝕吸收", "失控狂暴", "不變形態", "魔法抗性", "多重攻擊", "重擊", "加速（充能5–6）"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['CloakerZh']=nav('bestiary.html#cloaker_xmm','["畏光", "多重攻擊", "附著", "尾擊", "哀鳴", "幻影（短休或長休恢復）"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['CouatlZh']=nav('bestiary.html#couatl_xmm','["心智屏障", "咬擊", "絞纏", "施法", "神聖支援（每天共2次）"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['DriderZh']=nav('bestiary.html#drider_xmm','["蛛行", "日照敏感", "蛛網行者", "多重攻擊", "前肢", "毒素爆發", "蛛后魔法（充能5–6）"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['GladiatorZh']=nav('bestiary.html#gladiator_xmm','["多重攻擊", "長矛", "盾擊", "格擋"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['Half-DragonZh']=nav('bestiary.html#half-dragon_xmm','["龍族源流", "多重攻擊", "爪擊", "龍息（充能5–6）", "跳躍"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['HydraZh']=nav('bestiary.html#hydra_xmm','["閉氣", "多頭", "反應多頭", "多重攻擊", "咬擊"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['Invisible StalkerZh']=nav('bestiary.html#invisible%20stalker_xmm','["氣態", "隱形", "多重攻擊", "風刃", "漩渦"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['LamiaZh']=nav('bestiary.html#lamia_xmm','["多重攻擊", "爪擊", "腐化觸碰", "跳躍", "施法"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['Night HagZh']=nav('bestiary.html#night%20hag_xmm','["魔法抗性", "靈魂袋", "多重攻擊", "爪擊", "變形", "鬼婆集會魔法", "施法", "夢魘侵擾（每天1次，需要靈魂袋）"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['OniZh']=nav('bestiary.html#oni_xmm','["再生", "多重攻擊", "爪擊", "夢魘射線", "變形", "施法", "隱形"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['Spirit NagaZh']=nav('bestiary.html#spirit%20naga_xmm','["邪魔重生", "多重攻擊", "咬擊", "暗蝕射線", "施法"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['Troll LimbZh']=nav('bestiary.html#troll%20limb_xmm','["再生", "巨魔分生", "撕裂"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['UnicornZh']=nav('bestiary.html#unicorn_xmm','["傳奇抗性（每天3次）", "魔法抗性", "多重攻擊", "蹄擊", "光耀角擊", "施法", "獨角獸祝福（每天共3次）"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['Vampire FamiliarZh']=nav('bestiary.html#vampire%20familiar_xmm','["吸血鬼連結", "多重攻擊", "暗影匕首", "不死敏捷"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['Vampire SpawnZh']=nav('bestiary.html#vampire%20spawn_xmm','["蛛行", "吸血鬼弱點", "多重攻擊", "爪擊", "咬擊", "不死敏捷"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['XornZh']=nav('bestiary.html#xorn_xmm','["遁地", "寶物感應", "多重攻擊", "咬擊", "爪擊", "衝鋒"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['Adult Black DragonZh']=nav('bestiary.html#adult%20black%20dragon_xmm','["兩棲", "傳奇抗性", "多重攻擊", "撕裂", "酸蝕吐息（充能5–6）", "施法"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['Adult Blue DragonZh']=nav('bestiary.html#adult%20blue%20dragon_xmm','["傳奇抗性", "多重攻擊", "撕裂", "閃電吐息（充能5–6）", "施法"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['Adult Brass DragonZh']=nav('bestiary.html#adult%20brass%20dragon_xmm','["傳奇抗性", "多重攻擊", "撕裂", "火焰吐息（充能5–6）", "睡眠吐息", "施法"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['Adult Bronze DragonZh']=nav('bestiary.html#adult%20bronze%20dragon_xmm','["兩棲", "傳奇抗性", "多重攻擊", "撕裂", "閃電吐息（充能5–6）", "推斥吐息", "施法"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['Adult Copper DragonZh']=nav('bestiary.html#adult%20copper%20dragon_xmm','["傳奇抗性", "多重攻擊", "撕裂", "酸蝕吐息（充能5–6）", "遲緩吐息", "施法"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['Adult Gold DragonZh']=nav('bestiary.html#adult%20gold%20dragon_xmm','["兩棲", "傳奇抗性", "多重攻擊", "撕裂", "火焰吐息（充能5–6）", "衰弱吐息", "施法"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['Adult Green DragonZh']=nav('bestiary.html#adult%20green%20dragon_xmm','["兩棲", "傳奇抗性", "多重攻擊", "撕裂", "毒素吐息（充能5–6）", "施法"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['Adult Red DragonZh']=nav('bestiary.html#adult%20red%20dragon_xmm','["傳奇抗性", "多重攻擊", "撕裂", "火焰吐息（充能5–6）", "施法"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['Adult Silver DragonZh']=nav('bestiary.html#adult%20silver%20dragon_xmm','["傳奇抗性", "多重攻擊", "撕裂", "寒冷吐息（充能5–6）", "麻痺吐息", "施法"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['Adult White DragonZh']=nav('bestiary.html#adult%20white%20dragon_xmm','["冰行", "傳奇抗性", "多重攻擊", "撕裂", "寒冷吐息（充能5–6）"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['Ancient Black DragonZh']=nav('bestiary.html#ancient%20black%20dragon_xmm','["兩棲", "傳奇抗性", "多重攻擊", "撕裂", "酸蝕吐息（充能5–6）", "施法"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['Ancient Blue DragonZh']=nav('bestiary.html#ancient%20blue%20dragon_xmm','["傳奇抗性", "多重攻擊", "撕裂", "閃電吐息（充能5–6）", "施法"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['Ancient Brass DragonZh']=nav('bestiary.html#ancient%20brass%20dragon_xmm','["傳奇抗性", "多重攻擊", "撕裂", "火焰吐息（充能5–6）", "睡眠吐息", "施法"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['Ancient Bronze DragonZh']=nav('bestiary.html#ancient%20bronze%20dragon_xmm','["兩棲", "傳奇抗性", "多重攻擊", "撕裂", "閃電吐息（充能5–6）", "推斥吐息", "施法"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['Ancient Copper DragonZh']=nav('bestiary.html#ancient%20copper%20dragon_xmm','["傳奇抗性", "多重攻擊", "撕裂", "酸蝕吐息（充能5–6）", "遲緩吐息", "施法"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['Ancient Gold DragonZh']=nav('bestiary.html#ancient%20gold%20dragon_xmm','["兩棲", "傳奇抗性", "多重攻擊", "撕裂", "火焰吐息（充能5–6）", "衰弱吐息", "施法"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['Ancient Green DragonZh']=nav('bestiary.html#ancient%20green%20dragon_xmm','["兩棲", "傳奇抗性", "多重攻擊", "撕裂", "毒素吐息（充能5–6）", "施法"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['Ancient Red DragonZh']=nav('bestiary.html#ancient%20red%20dragon_xmm','["傳奇抗性", "多重攻擊", "撕裂", "火焰吐息（充能5–6）", "施法"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['Ancient Silver DragonZh']=nav('bestiary.html#ancient%20silver%20dragon_xmm','["傳奇抗性", "多重攻擊", "撕裂", "寒冷吐息（充能5–6）", "麻痺吐息", "施法"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   checks['Ancient White DragonZh']=nav('bestiary.html#ancient%20white%20dragon_xmm','["冰行", "傳奇抗性", "多重攻擊", "撕裂", "寒冷吐息（充能5–6）"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
    # Force the demonstrated independent global-shim failure on a test page only.
    # Existing native scale control and the next monster card must still render.
    assert nav("bestiary.html#dryad_xmm","document.querySelector('#pagecontent')?.innerText.includes('Dryad') && !!document.querySelector('#btn-scale-cr')")
    ev("window.__qaScalerGlobals=[globalThis.ScaleCreature,globalThis.ScaleSpellSummonedCreature,globalThis.ScaleClassSummonedCreature];delete globalThis.ScaleCreature;delete globalThis.ScaleSpellSummonedCreature;delete globalThis.ScaleClassSummonedCreature;true")
    checks["nativeScalerIndependent"]=nav("bestiary.html#green%20hag_xmm","document.querySelector('#pagecontent')?.innerText.includes('Green Hag') && !!document.querySelector('#btn-scale-cr')",25)
    ev("[globalThis.ScaleCreature,globalThis.ScaleSpellSummonedCreature,globalThis.ScaleClassSummonedCreature]=window.__qaScalerGlobals;delete window.__qaScalerGlobals;true")
+   checks["explicitFilterDependency"]=ev("new Promise(async ok=>{const v=globalThis.PageFilterBase;delete globalThis.PageFilterBase;try{const m=await import('./js/filter-bestiary.js?qa-dependency=1');ok(typeof m.PageFilterBestiary==='function'&&typeof m.ListSyntaxBestiary==='function')}catch(e){console.error(String(e));ok(false)}finally{globalThis.PageFilterBase=v}})")
    checks["placeholder"]=ev("new Promise(ok=>{const i=new Image;i.onload=()=>ok(i.naturalWidth>0);i.onerror=()=>ok(false);i.src='img/covers/XPHB.webp'})") is True
    checks["allRuleLinks"]=ev("fetch('rule-links.json').then(r=>r.json()).then(m=>Object.keys(m.entries).length===391)") is True
    call("Page.navigate",{"url":base+"rules-link.html?edition=2024&kind=spell&id=fire-bolt"})

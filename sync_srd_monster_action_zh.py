@@ -3,7 +3,7 @@
 Derived from System Reference Document 5.2.1 by Wizards of the Coast LLC, CC BY 4.0,
 https://www.dndbeyond.com/srd
 https://creativecommons.org/licenses/by/4.0/
-Additional source pages 259–260, 263–264, 266, 268–270, 275–276, 279, 285, 290–291, 293–294, 306–307, 318–319, 323–325, 339–340, 343. Additional source pages 298, 308, 316, 321, 327, 344, 346–357, 359–360, 363–364. Additional source pages 258–259, 265–266, 272–275, 280, 284, 288, 292–293, 296, 305–306, 311–314, 320, 323, 332, 337, 341–342, 353. Additional source pages 266, 275, 282, 284, 286, 295, 297, 302, 305, 313–314, 316, 321–323, 329, 336–337, 341. Additional source pages 262, 282–283, 284–285, 309, 313, 326, 333, 339, 342, 343–344. Additional source pages 286–287, 295, 301, 307–308, 317, 343. Additional source pages 263, 271, 281, 289–290, 296, 302, 307, 312, 322, 329. Source pages 259, 261–262, 272, 278–279, 287–288, 290, 293, 297, 299, 309, 312, 320–321, 326–327, 342–343, 345–347, 351–352, 354, 357–358, 364:
+Additional source pages 264–272, 276–277, 291–295, 318–320, 324–326, 340–341. Additional source pages 260–261, 272–275, 277–278, 281, 289–290, 297, 300–301, 303–306, 311–313, 329, 333–335, 343–344. Additional source pages 259–260, 263–264, 266, 268–270, 275–276, 279, 285, 290–291, 293–294, 306–307, 318–319, 323–325, 339–340, 343. Additional source pages 298, 308, 316, 321, 327, 344, 346–357, 359–360, 363–364. Additional source pages 258–259, 265–266, 272–275, 280, 284, 288, 292–293, 296, 305–306, 311–314, 320, 323, 332, 337, 341–342, 353. Additional source pages 266, 275, 282, 284, 286, 295, 297, 302, 305, 313–314, 316, 321–323, 329, 336–337, 341. Additional source pages 262, 282–283, 284–285, 309, 313, 326, 333, 339, 342, 343–344. Additional source pages 286–287, 295, 301, 307–308, 317, 343. Additional source pages 263, 271, 281, 289–290, 296, 302, 307, 312, 322, 329. Source pages 259, 261–262, 272, 278–279, 287–288, 290, 293, 297, 299, 309, 312, 320–321, 326–327, 342–343, 345–347, 351–352, 354, 357–358, 364:
 https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf
 Chinese summaries are original adaptations; original action name, English entries,
 roll tags, numeric fields and source identities are retained.
@@ -2355,6 +2355,938 @@ NOTES = {
     ("Young White Dragon", "action", "Cold Breath {@recharge 5}"):(
         "edae756c4c9fa6f10cb1dcd14b592618082dad8cd76d6eccf38e5fa2b544c8ba",
         "寒冷吐息（充能5–6）：30呎錐形範圍內每名生物體質豁免DC15；失敗9d8（平均40）寒冷傷害，成功半傷。"
+    ),
+    ("Archmage", "trait", "Magic Resistance"):(
+        "732f1dda1d6be5dee549349abaa910edbafddcef04e10c6f8dcfc9eb0709ef9f",
+        "魔法抗性：對抗法術及其他魔法效果的豁免具優勢。"
+    ),
+    ("Archmage", "action", "Multiattack"):(
+        "9dd58e90241015c85297f759cfe379bc52881a7966afdb21e55e7aa27ec1dc30",
+        "多重攻擊：進行四次奧術爆發。"
+    ),
+    ("Archmage", "action", "Arcane Burst"):(
+        "167b07407ebfc61c4151ab09cc2a490573a919cebf6e01bd6bf8f1f33395b3ce",
+        "奧術爆發：近戰或遠程攻擊+9，觸及5呎或射程150呎；命中4d10+5（平均27）力場傷害。"
+    ),
+    ("Archmage", "spellcasting", "Spellcasting"):(
+        "da13de01533c40491fd3ceb519cd86914b6318c8680675e59b1d038a4e04e198",
+        "施法：以智力施法（DC17）；隨意 Detect Magic、Detect Thoughts、Disguise Self、Invisibility、Light、Mage Armor（已計入AC）、Mage Hand、Prestidigitation；每天各2次 Fly、Lightning Bolt（7環版）；每天各1次 Cone of Cold（9環版）、Mind Blank（戰前施放）、Scrying、Teleport。"
+    ),
+    ("Archmage", "spellcasting", "Misty Step (3/Day)"):(
+        "b43887bf275d940ad0d25191a2e1859cbf69ccd442f8240a3e2384789da47820",
+        "迷蹤步（每天3次）：附贈動作施展 Misty Step，沿用智力施法。"
+    ),
+    ("Archmage", "spellcasting", "Protective Magic (3/Day)"):(
+        "ff1eb4710e30220b5e51f054a69d3b6d498d139a94c6d7ce948556028b1844f7",
+        "防護魔法（每天共3次）：符合相應法術觸發時以反應施展 Counterspell 或 Shield，沿用智力施法。"
+    ),
+    ("Assassin", "trait", "Evasion"):(
+        "1b2815a05c791ae428b4cbe29cac3af813b1f719aadf9e178065dd1f14a82c49",
+        "反射閃避：遇到敏捷豁免成功可半傷的效果，改為成功無傷、失敗半傷；失能時無法使用。"
+    ),
+    ("Assassin", "action", "Multiattack"):(
+        "bb3cd8681b9e11a2ef5199a2c947dfa76d9fb9707014ee0f2eeaf2e1aead2c7c",
+        "多重攻擊：進行三次短劍或輕弩攻擊，可任意搭配。"
+    ),
+    ("Assassin", "action", "Shortsword"):(
+        "674d16006f385ae8ed2ad166a7e62fe7079e3d9d5e54793825d69fc00ec9fbbc",
+        "短劍：近戰攻擊+7，觸及5呎；命中1d6+4（平均7）穿刺及5d6（平均17）毒素傷害，並中毒至刺客下回合開始。"
+    ),
+    ("Assassin", "action", "Light Crossbow"):(
+        "d4a6797d9411602bde8202b029b33bea6666474b66b12621f132b1f40bd8d446",
+        "輕弩：遠程攻擊+7，射程80/320呎；命中1d8+4（平均8）穿刺及6d6（平均21）毒素傷害。"
+    ),
+    ("Assassin", "bonus", "Cunning Action"):(
+        "185f4876bdc0b9e44346dc963bb91ab9d6763fa60e0f309578a8065915b31508",
+        "靈巧動作：附贈動作疾走、撤離或躲藏。"
+    ),
+    ("Centaur Trooper", "action", "Multiattack"):(
+        "38b10016ee85dc688802e366ca3fdb573ab38fc7fe995ed4e99be918adfab99b",
+        "多重攻擊：進行兩次長槍或長弓攻擊，可任意搭配。"
+    ),
+    ("Centaur Trooper", "action", "Pike"):(
+        "acc2bda746c8ea48f8da24838d05339688ff8e8dbbb91e780bf6ac8f33790fb5",
+        "長槍：近戰攻擊+6，觸及10呎；命中1d10+4（平均9）穿刺傷害。"
+    ),
+    ("Centaur Trooper", "action", "Longbow"):(
+        "9d3fcf574994cd7da0905a16f3e2c8b074d35fcc7f1b987a55afa41d7888f9d1",
+        "長弓：遠程攻擊+4，射程150/600呎；命中1d8+2（平均6）穿刺傷害。"
+    ),
+    ("Centaur Trooper", "bonus", "Trampling Charge {@recharge 5}"):(
+        "efe20bcc3ed4e9f64412d18a860f76351b80cf14864f7b27097a9718cbdb3933",
+        "踐踏衝鋒（充能5–6）：移動至多自身速度，不引發藉機攻擊，可穿過中型或更小生物的空間；進入的每名生物空間各觸發一次力量豁免DC14，失敗1d6+4（平均7）鈍擊傷害並倒地。"
+    ),
+    ("Chimera", "action", "Multiattack"):(
+        "b134a18dd524e39b6c09b5445a88bea3c302aef179559835b04091560e0fe48f",
+        "多重攻擊：進行一次衝撞、咬擊及爪擊；若烈焰吐息可用，可替換爪擊。"
+    ),
+    ("Chimera", "action", "Bite"):(
+        "53e6efc7c47868c6bb03a47b5caf22e6e027b57f3597490d61fb1fd5761f7000",
+        "咬擊：近戰攻擊+7，觸及5呎；命中2d6+4（平均11）穿刺傷害，若攻擊檢定具優勢則改為4d6+4（平均18）穿刺。"
+    ),
+    ("Chimera", "action", "Claw"):(
+        "4b0c49ed0b79f6d7dbbd23d0da89cbe0e52bef307e409d2617823c58b841035f",
+        "爪擊：近戰攻擊+7，觸及5呎；命中1d6+4（平均7）揮砍傷害。"
+    ),
+    ("Chimera", "action", "Ram"):(
+        "60852498444bef2938fedfd3b5b463c12003c3345159f99ea23877673cf8ec50",
+        "衝撞：近戰攻擊+7，觸及5呎；命中1d12+4（平均10）鈍擊傷害，中型或更小生物倒地。"
+    ),
+    ("Chimera", "action", "Fire Breath {@recharge 5}"):(
+        "6b5ca8dc4edef89f1b79289bca673bbd40d9dafa07adb532a2bef71dff1f8b81",
+        "火焰吐息（充能5–6）：15呎錐形範圍內每名生物敏捷豁免DC15；失敗7d8（平均31）火焰傷害，成功半傷。"
+    ),
+    ("Clay Golem", "trait", "Acid Absorption"):(
+        "af2226746cc16a5afb8c422d4012a728a57be3141c279cb970066e325aaa44f1",
+        "酸蝕吸收：不承受酸蝕傷害，改為回復等同該傷害量的HP。"
+    ),
+    ("Clay Golem", "trait", "Berserk"):(
+        "699d58c78aa5eb636a4cde8eaf70134373f75b73684756967268e5630e471774",
+        "失控狂暴：重傷時（HP不超過上限一半）開始回合擲1d6，擲6即失控；每回合攻擊最近的可見生物，若無可移動至並攻擊的生物則攻擊物件，直到被摧毀或不再重傷。"
+    ),
+    ("Clay Golem", "trait", "Immutable Form"):(
+        "31775da3f79a8735d0e030c50cd5cc308fa3cac0e652c977e70090fa148e523e",
+        "不變形態：不能變形。"
+    ),
+    ("Clay Golem", "trait", "Magic Resistance"):(
+        "a4aa4a5402e70715c2135b9e02bef36b19df5cc2e493cb30cc8c76547ad6040b",
+        "魔法抗性：對抗法術及其他魔法效果的豁免具優勢。"
+    ),
+    ("Clay Golem", "action", "Multiattack"):(
+        "34d45af0759377d4ae1a8eb3cde35c563333bd44bc0e21f3d4985244b1af8d61",
+        "多重攻擊：進行兩次重擊；若本回合使用加速則進行三次。"
+    ),
+    ("Clay Golem", "action", "Slam"):(
+        "b83de4486ce4105626b77f701bcdef5214ab8c79a69a31754d8088c971a6a431",
+        "重擊：近戰攻擊+9，觸及5呎；命中1d10+5（平均10）鈍擊及1d12（平均6）酸蝕傷害；生命值上限減少等於實際受到的酸蝕傷害量。"
+    ),
+    ("Clay Golem", "bonus", "Hasten {@recharge 5}"):(
+        "c1e4ff75517f493876c529a18030bb807134434948f8c325c039f61217f56ae6",
+        "加速（充能5–6）：以附贈動作同時執行疾走和撤離。"
+    ),
+    ("Cloaker", "trait", "Light Sensitivity"):(
+        "5ee419ff82b1e4f1221903326450ec6151a1c11d634df686aa3c9cb7348275f0",
+        "畏光：處於明亮光照時攻擊檢定具劣勢。"
+    ),
+    ("Cloaker", "action", "Multiattack"):(
+        "e46c00a85852bd3285315e2285ddc53cc1c9bc4668e1b95e9dcbaf5466c89be9",
+        "多重攻擊：進行一次附著及兩次尾擊。"
+    ),
+    ("Cloaker", "action", "Attach"):(
+        "6d2b650e0b01fa1f0c9c67033ffed35298e931d5ebd210dbd8de4b3e5dfa5caf",
+        "附著：近戰攻擊+6，觸及5呎；命中3d6+3（平均13）穿刺傷害。大型或更小生物被附著並目盲；期間怪物不能對其他目標附著，所受傷害減半（向下取整），目標承受相同數值。怪物可花5呎移動力脫離；目標或其5呎內生物可用動作力量（運動）DC14，成功分離。"
+    ),
+    ("Cloaker", "action", "Tail"):(
+        "ab08e1cbb22993824f28c50d5ac0ace5ab44e7396cd15d5e0e3f79566def3064",
+        "尾擊：近戰攻擊+6，觸及10呎；命中1d10+3（平均8）揮砍傷害。"
+    ),
+    ("Cloaker", "bonus", "Moan"):(
+        "fcefaa8d11e1f6b9be04745b3a49d1c3f71d943c1e748ce84ff20eaf363ee482",
+        "哀鳴：自身60呎光環內每名生物感知豁免DC13；失敗恐懼至怪物下回合結束，成功後24小時免疫此怪物的哀鳴。"
+    ),
+    ("Cloaker", "spellcasting", "Phantasms (Recharge after a Short or Long Rest)"):(
+        "b79abb35b19c21648dbff71aeb47ef98663fc9b9bd893b892f49b8c926e500bf",
+        "幻影（短休或長休恢復）：附贈動作以感知、不需任何施法成分施展 Mirror Image；在明亮光照開始或結束回合時法術提前結束。"
+    ),
+    ("Couatl", "trait", "Shielded Mind"):(
+        "6319a5b03020842ae7eefa0e3958714f52e2deed9b027d30971002e407f2d949",
+        "心智屏障：任何方式均無法讀取其思想；除非其允許，其他生物無法與它心靈溝通。"
+    ),
+    ("Couatl", "action", "Bite"):(
+        "d974b2b38bf0ded10f281e443e15858773dca46fd6c44474b4c954cd720dcc7a",
+        "咬擊：近戰攻擊+7，觸及5呎；命中1d12+5（平均11）穿刺傷害，並中毒至羽蛇下回合結束。"
+    ),
+    ("Couatl", "action", "Constrict"):(
+        "d59c2e8552077088ef3f0e34a601f9e1c73ea4f04a4dd8997f3ccbc9e81e2b22",
+        "絞纏：5呎內一名可見的中型或更小生物力量豁免DC15；失敗1d6+5（平均8）鈍擊傷害並擒抱（逃脫DC13），期間束縛。"
+    ),
+    ("Couatl", "spellcasting", "Spellcasting"):(
+        "56c1c6ab7f0bb16b118004352545272f6969aa5dda24cc2344f27a1b54103e50",
+        "施法：以感知施法（DC15），無需任何施法成分；隨意 Detect Evil and Good、Detect Magic、Detect Thoughts、Shapechange（限野獸或類人生物形態，不獲臨時HP，維持無需專注或臨時HP）；每天各1次 Create Food and Water、Dream、Greater Restoration、Scrying、Sleep。"
+    ),
+    ("Couatl", "spellcasting", "Divine Aid (2/Day)"):(
+        "447f5d939759a1e3f67cc5572f83fb203b6a18de5735860968a89e4dcb73e003",
+        "神聖支援（每天共2次）：附贈動作施展 Bless、Lesser Restoration 或 Sanctuary，無需任何施法成分，沿用感知施法。"
+    ),
+    ("Drider", "trait", "Spider Climb"):(
+        "186ff22afd4bc709338a854fa293fd9013807319ccd5a8aa457109cf6ed0b52d",
+        "蛛行：攀爬困難表面或天花板不需屬性檢定。"
+    ),
+    ("Drider", "trait", "Sunlight Sensitivity"):(
+        "cf7b51848f538654d4133021a6309e632116e15c1c0017460692f12ca85034d0",
+        "日照敏感：處於日光時屬性檢定及攻擊檢定具劣勢。"
+    ),
+    ("Drider", "trait", "Web Walker"):(
+        "958e14eb82cc199c2eff8be3d44a792ea8c5168f8f2f714b5e1ee7e0eeadefb8",
+        "蛛網行者：無視蛛網造成的移動限制，得知接觸同一蛛網的其他生物位置。"
+    ),
+    ("Drider", "action", "Multiattack"):(
+        "74486e17bfc8361f1d8f15d8554d3f727794163f215423b3ac4b528757a6290d",
+        "多重攻擊：進行三次前肢或毒素爆發攻擊，可任意搭配。"
+    ),
+    ("Drider", "action", "Foreleg"):(
+        "699d7e6c96263cf5d4acc038909b7f2527630d9a15ea9c1dc5be159aabe6902c",
+        "前肢：近戰攻擊+7，觸及10呎；命中2d8+4（平均13）穿刺傷害。"
+    ),
+    ("Drider", "action", "Poison Burst"):(
+        "5accd6ac53fda7d13d1d655008f5132451670dfa9457c656391e076ab2d635f2",
+        "毒素爆發：遠程攻擊+6，射程120呎；命中3d6+3（平均13）毒素傷害。"
+    ),
+    ("Drider", "spellcasting", "Magic of the Spider Queen {@recharge 5}"):(
+        "47b0920bd3dcdadce3633830aed28d541053f0c52b7b084339167f46df46753c",
+        "蛛后魔法（充能5–6）：附贈動作施展 Darkness、Faerie Fire 或 Web；以感知施法（DC14），不需材料成分。"
+    ),
+    ("Gladiator", "action", "Multiattack"):(
+        "4f99eed18e5db5f3313bc499b22ffdde01b3571ee037d38dab0f7e32330a5939",
+        "多重攻擊：進行三次長矛攻擊，其中一次可替換為盾擊。"
+    ),
+    ("Gladiator", "action", "Spear"):(
+        "94bd33bafdcaf4482dcf2eabcfd877389f0bff07691203f535cf403f84790796",
+        "長矛：近戰或遠程攻擊+7，觸及5呎或射程20/60呎；命中2d6+4（平均11）穿刺傷害。"
+    ),
+    ("Gladiator", "action", "Shield Bash"):(
+        "62d7155d8435ebed7c91f8d848896bb385a0115b0abef1d4d88c2e36cffdfa6b",
+        "盾擊：5呎內一名可見生物力量豁免DC15；失敗2d4+4（平均9）鈍擊傷害，中型或更小生物並倒地。"
+    ),
+    ("Gladiator", "reaction", "Parry"):(
+        "115feae80c65597f59cf1b4ed90a8c171b05125abcde3f36d71260af8661d8cd",
+        "格擋：持武器時被近戰攻擊檢定命中，用反應使對該次攻擊AC+3，可能使其未命中。"
+    ),
+    ("Half-Dragon", "trait", "Draconic Origin"):(
+        "c8e4831eab2fca1f130a6d3a026b7d7a4971b0ad1f77bf6ad77eb08b8fa9ee4e",
+        "龍族源流：GM從酸蝕、寒冷、火焰、閃電、毒素選一種關聯龍種的傷害類型，該選擇會影響數值卡其餘相關部分。"
+    ),
+    ("Half-Dragon", "action", "Multiattack"):(
+        "0170a403de68bb21a34073e0f480b49bf613a10b4d32dfbfca051b6e803650a9",
+        "多重攻擊：進行兩次爪擊。"
+    ),
+    ("Half-Dragon", "action", "Claw"):(
+        "905737b78ae5b60665a08888a17ba6d655bef66f6802470fac87f6312cbc24f8",
+        "爪擊：近戰攻擊+7，觸及10呎；命中1d4+4（平均6）揮砍及2d6（平均7）龍族源流所選類型的傷害。"
+    ),
+    ("Half-Dragon", "action", "Dragon's Breath {@recharge 5}"):(
+        "7e025fac5b316510d351a90896375372d545992e17c8867a7d1b6efa5d895e34",
+        "龍息（充能5–6）：30呎錐形範圍每名生物敏捷豁免DC14；失敗8d6（平均28）龍族源流所選類型傷害，成功半傷。"
+    ),
+    ("Half-Dragon", "bonus", "Leap"):(
+        "9e78307cb0baf7b5a7348c3a84fa0404b1b0dda961d984eb3d00f4aaba06e294",
+        "跳躍：花10呎移動力跳至多30呎。"
+    ),
+    ("Hydra", "trait", "Hold Breath"):(
+        "87038e7c4257b712cdaa9ff6dbef5ad16df8c92b31287a0bee6fd81ecaf43478",
+        "閉氣：可閉氣1小時。"
+    ),
+    ("Hydra", "trait", "Multiple Heads"):(
+        "1bdac43ae781bf4b201fc94a6064a283896e29a01de2a18f0ea12f0e117cb7ac",
+        "多頭：初始五顆頭；單一回合累計受到25點以上傷害時一顆頭死亡，全部頭死亡則自身死亡。在自己每回合結束仍有活頭時，若自上回合以來沒受火焰傷害，每顆死亡頭長出兩顆新頭，長出新頭時回復20HP。"
+    ),
+    ("Hydra", "trait", "Reactive Heads"):(
+        "3bc4f4273d248817f49e00356dad073ac200f336f47abcd29ad9684bf7bec102",
+        "反應多頭：超過第一顆頭的每一顆頭各提供額外一次反應，僅可用於藉機攻擊。"
+    ),
+    ("Hydra", "action", "Multiattack"):(
+        "f5924c2ec412dc8f898d9c3d157dd3fedaa3df8c648ac1e0b8661f7901269b05",
+        "多重攻擊：咬擊次數等於頭的數量。"
+    ),
+    ("Hydra", "action", "Bite"):(
+        "d0bf2b04af3d17496379284ae995d3d6d120f7f0f1ecf915c29a56e2decee44d",
+        "咬擊：近戰攻擊+8，觸及10呎；命中1d10+5（平均10）穿刺傷害。"
+    ),
+    ("Invisible Stalker", "trait", "Air Form"):(
+        "969417aa893d5145614a5dde7dde43e9e01ba91881686c816955e18a37680899",
+        "氣態：可進入敵人空間並停留；通過窄至1吋的空間無需額外移動力。"
+    ),
+    ("Invisible Stalker", "trait", "Invisibility"):(
+        "e44acaf43c92d4235ae84da124dfff621b98aa1f958305858c10a6b6b1ffa8da",
+        "隱形：自身具有隱形狀態。"
+    ),
+    ("Invisible Stalker", "action", "Multiattack"):(
+        "33db17b70f57a981e8aaafe9dc20e5ea24373e86ef5bfa4f2e38a4f942594957",
+        "多重攻擊：進行三次風刃攻擊，其中一次可替換為漩渦。"
+    ),
+    ("Invisible Stalker", "action", "Wind Swipe"):(
+        "9207b51f581cd2766ff934fb5a89fa1b8e3f16a350b0bd009b895f747bb9e752",
+        "風刃：近戰攻擊+7，觸及5呎；命中2d6+4（平均11）力場傷害。"
+    ),
+    ("Invisible Stalker", "action", "Vortex"):(
+        "ff8f0a47a0242acede6da5c971bdd2b11d4efe2f0466b7728fdd792eddcfc81e",
+        "漩渦：自身空間內一名大型或更小生物體質豁免DC14；失敗1d8+3（平均7）雷鳴傷害並擒抱（逃脫DC13）。期間不能施展具有語言成分的法術，且怪物每回合開始時目標受2d6（平均7）雷鳴傷害。"
+    ),
+    ("Lamia", "action", "Multiattack"):(
+        "bcf98b721444645b6f50cefaa215c416c41ed5ba36a251ca2c2c0c023bfaa2ba",
+        "多重攻擊：進行兩次爪擊，其中一次可替換為腐化觸碰。"
+    ),
+    ("Lamia", "action", "Claw"):(
+        "f2aec293800f4ca467f4b43605ba2c6598e6b1c225455a9c1c27de31df2f4012",
+        "爪擊：近戰攻擊+5，觸及5呎；命中1d8+3（平均7）揮砍及2d6（平均7）心靈傷害。"
+    ),
+    ("Lamia", "action", "Corrupting Touch"):(
+        "c93bc30d1a8a6b90f959cc0831cef90ae4370e5d11bd875d55bf8a6c093550a8",
+        "腐化觸碰：5呎內一名可見生物感知豁免DC13；失敗3d8（平均13）心靈傷害並受詛咒1小時，期間同時魅惑及中毒。"
+    ),
+    ("Lamia", "bonus", "Leap"):(
+        "a16614cbb3e2060d1018153962b60d71ef4e85334418a0f43db3a5fca8f2e20c",
+        "跳躍：花10呎移動力跳至多30呎。"
+    ),
+    ("Lamia", "spellcasting", "Spellcasting"):(
+        "fb014e0a190aa2fb9b6e081883dd178d2dc4776fab9740ee30982b50e1d74852",
+        "施法：以魅力施法（DC13），不需材料成分；隨意 Disguise Self（可呈大型或中型兩足生物外貌）、Minor Illusion；每天各1次 Geas、Major Image、Scrying。"
+    ),
+    ("Night Hag", "trait", "Magic Resistance"):(
+        "c35b85eb46a9c5bc5f196e1b29a2dab7289a089bbd58c6a915a1f2c144d05975",
+        "魔法抗性：對抗法術及其他魔法效果的豁免具優勢。"
+    ),
+    ("Night Hag", "trait", "Soul Bag"):(
+        "1cb3411be6198ee3c2cd0e0521c429ecf3b16291d20c1a0749990712ec589013",
+        "靈魂袋：持有或攜帶時可以使用夢魘侵擾。袋AC15、HP20、所有傷害抗性；HP歸0化為灰塵，袋毀則釋放其中靈魂；7天後可做新袋。"
+    ),
+    ("Night Hag", "action", "Multiattack"):(
+        "3ccc91ecb3226c51df5c933ae0b5a2a0e9e230c7a4412961b592e103a7c0d926",
+        "多重攻擊：進行兩次爪擊。"
+    ),
+    ("Night Hag", "action", "Claw"):(
+        "a466571e9d9ac75c82121cb5832b67b748289b30396e016f927473de4f8140c5",
+        "爪擊：近戰攻擊+7，觸及5呎；命中2d8+4（平均13）揮砍傷害。"
+    ),
+    ("Night Hag", "bonus", "Shape-Shift"):(
+        "d747b6f6bbaed5d3a2995509d9dfc66fb5429720d6eda9d09a13cf73d964e92a",
+        "變形：化為小型或中型類人生物，或恢復真身；除體型外數值不變，穿戴及攜帶裝備不變形。"
+    ),
+    ("Night Hag", "spellcasting", "Coven Magic"):(
+        "e108fe9b9be80123341d11b3bf58342534afb021c54c365fd00bce2b3733851a",
+        "鬼婆集會魔法：至少兩名鬼婆盟友在30呎內，無需材料，以智力（DC14）按正常施法時間施展 Augury、Find Familiar、Identify、Locate Object、Scrying、Unseen Servant；同一法術再用須長休。"
+    ),
+    ("Night Hag", "spellcasting", "Spellcasting"):(
+        "4dc99324b9ebc4125a0abbe2eb59f8df8c4f0792d4fa6354ba2a694769f77b66",
+        "施法：以智力（DC14）施法，不需材料；隨意 Detect Magic、Etherealness、Magic Missile（4環版）；每天各2次 Phantasmal Killer、Plane Shift（僅自身）。"
+    ),
+    ("Night Hag", "spellcasting", "Nightmare Haunting (1/Day; Requires Soul Bag)"):(
+        "e196a849c7723305027393730b03e38a4b8c7e66437bc76dc805cd084f7c7d63",
+        "夢魘侵擾（每天1次，需要靈魂袋）：在靈界施展 Dream，沿用智力施法；鬼婆必須是傳訊者，目標為可見且在物質位面的生物。若目標受 Protection from Evil and Good 或 Magic Circle 保護，法術失敗且消耗使用次數。目標因 Dream 受傷時HP上限減少等量；若因此死亡，靈魂困於袋內，釋放前無法復活。"
+    ),
+    ("Oni", "trait", "Regeneration"):(
+        "7af8d727a43f1eca78bbdbe4056522e64670713bc10cfbd89b21eb6991e11894",
+        "再生：自身每回合開始時若至少有1HP則回復10HP。"
+    ),
+    ("Oni", "action", "Multiattack"):(
+        "3ef6df837e7291a2e78b01323fc7c4b009060f8f686a22998f1e7694afe4c34f",
+        "多重攻擊：進行兩次爪擊或夢魘射線攻擊，其中一次可替換為施法。"
+    ),
+    ("Oni", "action", "Claw"):(
+        "fe0a08e049f60a9d031f13130130817e15b7fc4e7609b181f0759692f7a51ad6",
+        "爪擊：近戰攻擊+7，觸及10呎；命中1d12+4（平均10）揮砍及2d8（平均9）暗蝕傷害。"
+    ),
+    ("Oni", "action", "Nightmare Ray"):(
+        "28090142c073dba12bb9d5a92510ad0eb67db29afe65ff00f949068c8363a0db",
+        "夢魘射線：遠程攻擊+5，射程60呎；命中2d6+2（平均9）心靈傷害，並恐懼至鬼怪下回合開始。"
+    ),
+    ("Oni", "action", "Shape-Shift"):(
+        "67e5df97585a0346ff05bb30a53429d5dd2a50461864a70d8d23d2696917f6c1",
+        "變形：化為小型或中型類人生物或大型巨人，或恢復真身；除體型外數值不變，穿戴及攜帶裝備不變形。"
+    ),
+    ("Oni", "spellcasting", "Spellcasting"):(
+        "6e7a1c45a0f7bbe2764345e3c89a6f3a6c448c3deeb3d1bb0e29c6816f7bd6e3",
+        "施法：以魅力（DC13）施法，不需材料；每天各1次 Charm Person（2環版）、Darkness、Gaseous Form、Sleep。"
+    ),
+    ("Oni", "spellcasting", "Invisibility"):(
+        "fa035cf7f615c11c1a3f7ee263ef9df31a19c7bb1064a1f669f5210daa551f2c",
+        "隱形：附贈動作對自身施展 Invisibility，無需任何施法成分，沿用魅力施法。"
+    ),
+    ("Spirit Naga", "trait", "Fiendish Restoration"):(
+        "668214e5b6b68a3003b307fa78884359bc6cf6a970742a31946780e073dd6e6e",
+        "邪魔重生：死亡後1d6天復活並回滿HP，只有 Wish 能阻止。"
+    ),
+    ("Spirit Naga", "action", "Multiattack"):(
+        "d9838924c18b12ebcb31800f6af2bdbbe130ece1b6df18e89e4723a6bd1bf2f7",
+        "多重攻擊：進行三次咬擊或暗蝕射線，可任意搭配。"
+    ),
+    ("Spirit Naga", "action", "Bite"):(
+        "f6bf94cba3d72b729a2ebd1105d16e94551a260c8abf18d8bf90a9becfa6ee79",
+        "咬擊：近戰攻擊+7，觸及10呎；命中1d6+4（平均7）穿刺及4d6（平均14）毒素傷害。"
+    ),
+    ("Spirit Naga", "action", "Necrotic Ray"):(
+        "0ce673566620f1decbfa5c651a3ad193069fa03324979d346a80bd30b587a825",
+        "暗蝕射線：遠程攻擊+6，射程60呎；命中6d6（平均21）暗蝕傷害。"
+    ),
+    ("Spirit Naga", "spellcasting", "Spellcasting"):(
+        "5519d938ac55a19e0c030236941bb928600804eea655c90c43558e93dd3c47c1",
+        "施法：以智力（DC14）施法，不需姿勢及材料成分；隨意 Detect Magic、Mage Hand、Minor Illusion、Water Breathing；每天各2次 Detect Thoughts、Dimension Door、Hold Person（3環版）、Lightning Bolt（4環版）。"
+    ),
+    ("Troll Limb", "trait", "Regeneration"):(
+        "4adce05f3379980eb217fa1b45cb876c6ac8a268115bc9b43a40f16796b94a60",
+        "再生：每回合開始回復5HP；受酸蝕或火焰傷害後自身下回合不發動。僅在回合開始時HP為0且未再生才死亡。"
+    ),
+    ("Troll Limb", "trait", "Troll Spawn"):(
+        "5358a9d22702f95eab644b3c819c824738eea4e422097011c54690b4a7734899",
+        "巨魔分生：斷肢與完整巨魔感官相同；若24小時內未被摧毀，擲1d12，擲12變成巨魔，否則枯萎。"
+    ),
+    ("Troll Limb", "action", "Rend"):(
+        "f650dcfbd8ae1cc0cb826e9fd064de1300c944fcf829385bd5bfb35382314792",
+        "撕裂：近戰攻擊+6，觸及5呎；命中2d4+4（平均9）揮砍傷害。"
+    ),
+    ("Unicorn", "trait", "Legendary Resistance (3/Day)"):(
+        "4a2ea21feaead017e1a6f588dd63ac4a9fd14fdc8739593dc3ab91d3a334c6ec",
+        "傳奇抗性（每天3次）：豁免失敗時可選擇改為成功。"
+    ),
+    ("Unicorn", "trait", "Magic Resistance"):(
+        "a2ba2172ec42d03af3c0e4f2473b15317d994962f4dca539033e5cdf3ba29a94",
+        "魔法抗性：對抗法術及其他魔法效果的豁免具優勢。"
+    ),
+    ("Unicorn", "action", "Multiattack"):(
+        "c98f00fa03d0fc7e65c5752536d81d8e2152148a2df93068da7671339db48a3b",
+        "多重攻擊：進行一次蹄擊及一次光耀角擊。"
+    ),
+    ("Unicorn", "action", "Hooves"):(
+        "7b03adb62ccf607761912364b2e294f3db0834e26245e0d038a60a139ee97db8",
+        "蹄擊：近戰攻擊+7，觸及5呎；命中2d6+4（平均11）鈍擊傷害。"
+    ),
+    ("Unicorn", "action", "Radiant Horn"):(
+        "2e32e36f44e9a384ce05aa3abe7d0226fa2b94af57147cf1fe7dfeab5aac8334",
+        "光耀角擊：近戰攻擊+7，觸及5呎；命中1d10+4（平均9）光耀傷害。"
+    ),
+    ("Unicorn", "spellcasting", "Spellcasting"):(
+        "18c210f714d56b12a4ea3d122b57571bef483c2300fe5c9563dae861356c1434",
+        "施法：以魅力（DC14）施法，無需任何施法成分；隨意 Detect Evil and Good、Druidcraft；每天各1次 Calm Emotions、Dispel Evil and Good、Entangle、Pass without Trace、Word of Recall。"
+    ),
+    ("Unicorn", "spellcasting", "Unicorn's Blessing (3/Day)"):(
+        "9c1787fea95a86bfe00b15f9397f8af9a416c9992c1f7d8df335b535c2cf3c5e",
+        "獨角獸祝福（每天共3次）：附贈動作用角碰觸另一名生物並對它施展 Cure Wounds 或 Lesser Restoration，沿用魅力施法。"
+    ),
+    ("Vampire Familiar", "trait", "Vampiric Connection"):(
+        "be9c66c207462f23274f89b95ee78c2f1f44ac9ab6c1aecc5a3eae7cd29eba88",
+        "吸血鬼連結：與吸血鬼主人在同一存在位面時，主人可心靈溝通及透過使役者感官感知。"
+    ),
+    ("Vampire Familiar", "action", "Multiattack"):(
+        "cf7657cce512684dbab2e66088b396749340dd0379b4af574c4eb4c0ec29760f",
+        "多重攻擊：進行兩次暗影匕首攻擊。"
+    ),
+    ("Vampire Familiar", "action", "Umbral Dagger"):(
+        "1718ac99d2ea7fbc683fec81e2573e66dd6cf3ef2891acfebd1c4ad0257e20c6",
+        "暗影匕首：近戰或遠程攻擊+5，觸及5呎或射程20/60呎；命中1d4+3（平均5）穿刺及3d4（平均7）暗蝕傷害；若此攻擊將目標降至0HP，目標穩定但中毒1小時，中毒期間麻痺。"
+    ),
+    ("Vampire Familiar", "bonus", "Deathless Agility"):(
+        "4e821945f520ad79ea418f449aada30b89b494db19809f2d776d54031b4fd143",
+        "不死敏捷：附贈動作疾走或撤離。"
+    ),
+    ("Vampire Spawn", "trait", "Spider Climb"):(
+        "4c69c3d1a129d7c8d627902afd1be599f9816b9d3d9fd3b4c411f5442ec5b2a7",
+        "蛛行：攀爬困難表面或天花板不需屬性檢定。"
+    ),
+    ("Vampire Spawn", "trait", "Vampire Weakness"):(
+        "00a984bf9b4e9504d5ebb31ae07e6d9a47a6fda7a226eea64a0b73c2ad8067ab",
+        "吸血鬼弱點：住處沒有住客邀請則不可進入；流水中結束回合受20酸蝕；失能時心臟被穿刺傷害武器刺入即摧毀；日光中開始回合受20光耀，在日光中攻擊及屬性檢定具劣勢。"
+    ),
+    ("Vampire Spawn", "action", "Multiattack"):(
+        "c67b293ea8bd851e7ca049ba3470a499f0c5d4ba7d586860a3c0adcc94580556",
+        "多重攻擊：進行兩次爪擊及使用一次咬擊。"
+    ),
+    ("Vampire Spawn", "action", "Claw"):(
+        "e3c3aff77663ab2d303d3dc70ac912a3def3da3698f649df2b49ab51d7609bca",
+        "爪擊：近戰攻擊+6，觸及5呎；命中2d4+3（平均8）揮砍傷害，中型或更小生物被其中一爪擒抱（逃脫DC13）。"
+    ),
+    ("Vampire Spawn", "action", "Bite"):(
+        "893b22961ac8b4027851829cba098025418f9cd7c8bb11a9d736d6b443bcb1e1",
+        "咬擊：5呎內一名自願、被擒抱、失能或束縛的生物體質豁免DC14；失敗1d4+3（平均5）穿刺及3d6（平均10）暗蝕傷害，目標HP上限降低等於實際暗蝕傷害，吸血鬼回復相同數值HP。"
+    ),
+    ("Vampire Spawn", "bonus", "Deathless Agility"):(
+        "356df60800f2995ba18614a33a6a16e4bfdd30e5d8fc65fc2b9a4af839281474",
+        "不死敏捷：附贈動作疾走或撤離。"
+    ),
+    ("Xorn", "trait", "Earth Glide"):(
+        "40af99404cb1255e08b0b37f4b56a72cfdb5b9de451c84400434d916ec0f16bb",
+        "遁地：可挖掘穿越非魔法、未加工土壤和石頭，不擾動材料。"
+    ),
+    ("Xorn", "trait", "Treasure Sense"):(
+        "4f1a24c3de0b8accdd5fc38bcd2cbfd1dd0bd795a50ac9f281d0fb2d20d06d46",
+        "寶物感應：可精確定位60呎內貴金屬及寶石。"
+    ),
+    ("Xorn", "action", "Multiattack"):(
+        "ddfa50f058671014ddd0cd95d7083d624655c5472f03c4be3c0641b73dfcde58",
+        "多重攻擊：進行一次咬擊及三次爪擊。"
+    ),
+    ("Xorn", "action", "Bite"):(
+        "bbaacbd2765bf099756103d052a825eaa96a2704d7b798315ac8ca6f933c6d84",
+        "咬擊：近戰攻擊+6，觸及5呎；命中4d6+3（平均17）穿刺傷害。"
+    ),
+    ("Xorn", "action", "Claw"):(
+        "ef6b3beb788606ef90dc703748a44c7ab265b7eafde4480f36365ed79dda4f21",
+        "爪擊：近戰攻擊+6，觸及5呎；命中1d10+3（平均8）揮砍傷害。"
+    ),
+    ("Xorn", "bonus", "Charge"):(
+        "7c13f18f024b2c6ee7de8861488408cdf67d6e20538e6cecba0470cbe2c387cc",
+        "衝鋒：直線朝可感知的敵人移動至多自身速度或掘穴速度。"
+    ),
+    ("Adult Black Dragon", "trait", "Amphibious"):(
+        "dbedd7007057387dbcfdd120949d9208f0ef051568e4a6e971afa00bd32e1523",
+        "兩棲：可在空氣與水中呼吸。"
+    ),
+    ("Adult Black Dragon", "trait", "Legendary Resistance (3/Day, or 4/Day in Lair)"):(
+        "bc65ccee75ec6c912a531d7d190a3ee4c0598179d7722362a2ba591ba6b74375",
+        "傳奇抗性：每天3次，巢穴內則每天4次；豁免失敗時可以選擇改為成功。"
+    ),
+    ("Adult Black Dragon", "action", "Multiattack"):(
+        "f0151bdfd0dd44498d54a9b112fd56d714b6b3e6e9acb23b093f6770aa5e5a86",
+        "多重攻擊：進行三次撕裂。可將一次攻擊替換為使用施法能力施展 Acid Arrow（3環版）。"
+    ),
+    ("Adult Black Dragon", "action", "Rend"):(
+        "2ae60f93309f32d8256fcc0fafbdea5866feec6e2d33f22a85c0b4e479bc911c",
+        "撕裂：近戰攻擊+11，觸及10呎；命中2d6+6（平均13）揮砍及1d8（平均4）酸蝕傷害。"
+    ),
+    ("Adult Black Dragon", "action", "Acid Breath {@recharge 5}"):(
+        "8d867e177bfb86fdda73354b89278bbb2e1d5ba777c61fcfa7526dbbe0333975",
+        "酸蝕吐息（充能5–6）：長60呎、寬5呎直線範圍內每名生物敏捷豁免DC18；失敗12d8（平均54）酸蝕傷害，成功半傷。"
+    ),
+    ("Adult Black Dragon", "spellcasting", "Spellcasting"):(
+        "8d7d77ab28e8ee2beed8dc415e795068b9fa8b412a17c00c0a0184104807ecef",
+        "施法：以魅力施法（DC17、法術攻擊+9），無需材料成分；隨意 Detect Magic、Fear、Acid Arrow（3環版）；每天各1次 Speak with Dead、Vitriolic Sphere。"
+    ),
+    ("Adult Blue Dragon", "trait", "Legendary Resistance (3/Day, or 4/Day in Lair)"):(
+        "bc65ccee75ec6c912a531d7d190a3ee4c0598179d7722362a2ba591ba6b74375",
+        "傳奇抗性：每天3次，巢穴內則每天4次；豁免失敗時可以選擇改為成功。"
+    ),
+    ("Adult Blue Dragon", "action", "Multiattack"):(
+        "4328dda90dba19b122bb4abd1206e3f8ca796ee224869a0d5f529a6647fa1595",
+        "多重攻擊：進行三次撕裂。可將一次攻擊替換為使用施法能力施展 Shatter。"
+    ),
+    ("Adult Blue Dragon", "action", "Rend"):(
+        "e8c2aeaa2ea5404f6aed616faafdf5e7a312251a9df4f3535cb4309174340349",
+        "撕裂：近戰攻擊+12，觸及10呎；命中2d8+7（平均16）揮砍及1d10（平均5）閃電傷害。"
+    ),
+    ("Adult Blue Dragon", "action", "Lightning Breath {@recharge 5}"):(
+        "0b5e7f23bc4d4cde7a14055aca0d1330450f0a189eb7546373c4dee30eca6a28",
+        "閃電吐息（充能5–6）：長90呎、寬5呎直線範圍內每名生物敏捷豁免DC19；失敗11d10（平均60）閃電傷害，成功半傷。"
+    ),
+    ("Adult Blue Dragon", "spellcasting", "Spellcasting"):(
+        "ab8ad0a6d97cb5dfab8a0f7606c6f8578bce4831796fb335c304b0caddf3550f",
+        "施法：以魅力施法（DC18），無需材料成分；隨意 Detect Magic、Invisibility、Mage Hand、Shatter；每天各1次 Scrying、Sending。"
+    ),
+    ("Adult Brass Dragon", "trait", "Legendary Resistance (3/Day, or 4/Day in Lair)"):(
+        "bc65ccee75ec6c912a531d7d190a3ee4c0598179d7722362a2ba591ba6b74375",
+        "傳奇抗性：每天3次，巢穴內則每天4次；豁免失敗時可以選擇改為成功。"
+    ),
+    ("Adult Brass Dragon", "action", "Multiattack"):(
+        "80a7b7cc6f136b9e30b6760b42cd9d0e10b6e27c6e9dd41a0543b3ea32585a07",
+        "多重攻擊：進行三次撕裂。可將一次攻擊替換為睡眠吐息或使用施法能力施展 Scorching Ray。"
+    ),
+    ("Adult Brass Dragon", "action", "Rend"):(
+        "6cbf11c506da986f447ac072038bef4414b618de9f1aed249f46d558397df815",
+        "撕裂：近戰攻擊+11，觸及10呎；命中2d10+6（平均17）揮砍及1d8（平均4）火焰傷害。"
+    ),
+    ("Adult Brass Dragon", "action", "Fire Breath {@recharge 5}"):(
+        "e478c32dc02747ef75077591cf92c697910c34ac520246be0a53858ab6df7114",
+        "火焰吐息（充能5–6）：長60呎、寬5呎直線範圍內每名生物敏捷豁免DC18；失敗10d8（平均45）火焰傷害，成功半傷。"
+    ),
+    ("Adult Brass Dragon", "action", "Sleep Breath"):(
+        "ad83f35c66c50bd449760eff2fea18cfe6a66abee478294d8b79b77bc9b63d26",
+        "睡眠吐息：60呎錐形範圍內每名生物體質豁免DC18；首次失敗失能至自己下回合結束，屆時重擲；第二次失敗昏迷10分鐘。受到傷害或5呎內生物以動作喚醒時提前解除。"
+    ),
+    ("Adult Brass Dragon", "spellcasting", "Spellcasting"):(
+        "f34684df77be9f1e31bc0c3b492716e0d9aea118a9d3e58c5d8886979d0950b4",
+        "施法：以魅力施法（DC16），無需材料成分；隨意 Detect Magic、Minor Illusion、Scorching Ray、Shapechange（限野獸或類人生物形態，不獲臨時HP，維持無需專注或臨時HP）、Speak with Animals；每天各1次 Detect Thoughts、Control Weather。"
+    ),
+    ("Adult Bronze Dragon", "trait", "Amphibious"):(
+        "dbedd7007057387dbcfdd120949d9208f0ef051568e4a6e971afa00bd32e1523",
+        "兩棲：可在空氣與水中呼吸。"
+    ),
+    ("Adult Bronze Dragon", "trait", "Legendary Resistance (3/Day, or 4/Day in Lair)"):(
+        "bc65ccee75ec6c912a531d7d190a3ee4c0598179d7722362a2ba591ba6b74375",
+        "傳奇抗性：每天3次，巢穴內則每天4次；豁免失敗時可以選擇改為成功。"
+    ),
+    ("Adult Bronze Dragon", "action", "Multiattack"):(
+        "bb20ad1178764b6474792ae8b4351810cc122b263ab5c994bea1939bc1410db5",
+        "多重攻擊：進行三次撕裂。可將一次攻擊替換為推斥吐息或使用施法能力施展 Guiding Bolt（2環版）。"
+    ),
+    ("Adult Bronze Dragon", "action", "Rend"):(
+        "e8c2aeaa2ea5404f6aed616faafdf5e7a312251a9df4f3535cb4309174340349",
+        "撕裂：近戰攻擊+12，觸及10呎；命中2d8+7（平均16）揮砍及1d10（平均5）閃電傷害。"
+    ),
+    ("Adult Bronze Dragon", "action", "Lightning Breath {@recharge 5}"):(
+        "24c2d1cc60c2fea329c6a3fbe6a9a3fdbf6b23ff9fd93a356a908ca118cbb015",
+        "閃電吐息（充能5–6）：長90呎、寬5呎直線範圍內每名生物敏捷豁免DC19；失敗10d10（平均55）閃電傷害，成功半傷。"
+    ),
+    ("Adult Bronze Dragon", "action", "Repulsion Breath"):(
+        "f8ef70ae54ed0ab6a9f757fb47649433f2de7bd560ecf91bd5bf7185f2cac8c9",
+        "推斥吐息：30呎錐形範圍內每名生物力量豁免DC19；失敗被直線推離至多60呎且倒地。"
+    ),
+    ("Adult Bronze Dragon", "spellcasting", "Spellcasting"):(
+        "55322a6d93034c75c948e2af5fc26e699c549144738b39cb44aeec4d9948c4d4",
+        "施法：以魅力施法（DC17、法術攻擊+10），無需材料成分；隨意 Detect Magic、Guiding Bolt（2環版）、Shapechange（限野獸或類人生物形態，不獲臨時HP，維持無需專注或臨時HP）、Speak with Animals、Thaumaturgy；每天各1次 Detect Thoughts、Water Breathing。"
+    ),
+    ("Adult Copper Dragon", "trait", "Legendary Resistance (3/Day, or 4/Day in Lair)"):(
+        "bc65ccee75ec6c912a531d7d190a3ee4c0598179d7722362a2ba591ba6b74375",
+        "傳奇抗性：每天3次，巢穴內則每天4次；豁免失敗時可以選擇改為成功。"
+    ),
+    ("Adult Copper Dragon", "action", "Multiattack"):(
+        "ddfdd6b51a55464635dc53e613723eff2b081c0b49b63f841d7aeb0d68fd48e8",
+        "多重攻擊：進行三次撕裂。可將一次攻擊替換為遲緩吐息或使用施法能力施展 Mind Spike（4環版）。"
+    ),
+    ("Adult Copper Dragon", "action", "Rend"):(
+        "4ffecb609d7ca4f32aff5626f571ba2989d7ed71477f891705a2980aa470ed87",
+        "撕裂：近戰攻擊+11，觸及10呎；命中2d10+6（平均17）揮砍及1d8（平均4）酸蝕傷害。"
+    ),
+    ("Adult Copper Dragon", "action", "Acid Breath {@recharge 5}"):(
+        "e442bdc60183b7d034666eba888a96dadc934c82ebeb8d33c11daff60e579e5e",
+        "酸蝕吐息（充能5–6）：長60呎、寬5呎直線範圍內每名生物敏捷豁免DC18；失敗12d8（平均54）酸蝕傷害，成功半傷。"
+    ),
+    ("Adult Copper Dragon", "action", "Slowing Breath"):(
+        "33f7ea68db46f3398d709e62f45fdeacf9523971159af9e0d545ee06064d920b",
+        "遲緩吐息：60呎錐形範圍內每名生物體質豁免DC18；失敗至自己下回合結束前不能用反應、速度減半、各回合只能使用動作或附贈動作其一。"
+    ),
+    ("Adult Copper Dragon", "spellcasting", "Spellcasting"):(
+        "bb02cab013ff83bee5826a4760a0dc13d2a9eca93d49ecd788da0b7b8e634227",
+        "施法：以魅力施法（DC17），無需材料成分；隨意 Detect Magic、Mind Spike（4環版）、Minor Illusion、Shapechange（限野獸或類人生物形態，不獲臨時HP，維持無需專注或臨時HP）；每天各1次 Greater Restoration、Major Image。"
+    ),
+    ("Adult Gold Dragon", "trait", "Amphibious"):(
+        "dbedd7007057387dbcfdd120949d9208f0ef051568e4a6e971afa00bd32e1523",
+        "兩棲：可在空氣與水中呼吸。"
+    ),
+    ("Adult Gold Dragon", "trait", "Legendary Resistance (3/Day, or 4/Day in Lair)"):(
+        "bc65ccee75ec6c912a531d7d190a3ee4c0598179d7722362a2ba591ba6b74375",
+        "傳奇抗性：每天3次，巢穴內則每天4次；豁免失敗時可以選擇改為成功。"
+    ),
+    ("Adult Gold Dragon", "action", "Multiattack"):(
+        "c07a4da637adcaf20fce7ee0738ba94d23b288170bf749b4b361e7e42711cf87",
+        "多重攻擊：進行三次撕裂。可將一次攻擊替換為使用施法能力施展 Guiding Bolt（2環版）或衰弱吐息。"
+    ),
+    ("Adult Gold Dragon", "action", "Rend"):(
+        "02bf6df1e615f4b96b4a1170617cdb0b10a23a38eb771deaeb3012aa7826dcee",
+        "撕裂：近戰攻擊+14，觸及10呎；命中2d8+8（平均17）揮砍及1d8（平均4）火焰傷害。"
+    ),
+    ("Adult Gold Dragon", "action", "Fire Breath {@recharge 5}"):(
+        "2761be50360c440449b969d33dfb1cacad734d68f5d710917d5c0d7148c8d8c1",
+        "火焰吐息（充能5–6）：60呎錐形範圍內每名生物敏捷豁免DC21；失敗12d10（平均66）火焰傷害，成功半傷。"
+    ),
+    ("Adult Gold Dragon", "action", "Weakening Breath"):(
+        "d2f24e6701455b8fac7e1d495da2dd8337194d3c20559a01973e60ef93c9e02f",
+        "衰弱吐息：60呎錐形範圍內每名尚未受此吐息影響的生物力量豁免DC21；失敗力量型D20檢定具劣勢，傷害擲骰減去1d6（平均3）。每回合結束重擲，成功解除，1分鐘後自動成功。"
+    ),
+    ("Adult Gold Dragon", "spellcasting", "Spellcasting"):(
+        "eebfc58b2b76d975e2bf65d22d8c65b77b74cbe134b95326561ede4a70a448f1",
+        "施法：以魅力施法（DC21、法術攻擊+13），無需材料成分；隨意 Detect Magic、Guiding Bolt（2環版）、Shapechange（限野獸或類人生物形態，不獲臨時HP，維持無需專注或臨時HP）；每天各1次 Flame Strike、Zone of Truth。"
+    ),
+    ("Adult Green Dragon", "trait", "Amphibious"):(
+        "dbedd7007057387dbcfdd120949d9208f0ef051568e4a6e971afa00bd32e1523",
+        "兩棲：可在空氣與水中呼吸。"
+    ),
+    ("Adult Green Dragon", "trait", "Legendary Resistance (3/Day, or 4/Day in Lair)"):(
+        "bc65ccee75ec6c912a531d7d190a3ee4c0598179d7722362a2ba591ba6b74375",
+        "傳奇抗性：每天3次，巢穴內則每天4次；豁免失敗時可以選擇改為成功。"
+    ),
+    ("Adult Green Dragon", "action", "Multiattack"):(
+        "6ae6eb640162e289d2da45f6f218b6f29181c85e399a3cec3e1492f96cdd921c",
+        "多重攻擊：進行三次撕裂。可將一次攻擊替換為使用施法能力施展 Mind Spike（3環版）。"
+    ),
+    ("Adult Green Dragon", "action", "Rend"):(
+        "c0a1c6435fa2c70c818bb98834392f4f6f0122d1a866a36b7f7079800c396be3",
+        "撕裂：近戰攻擊+11，觸及10呎；命中2d8+6（平均15）揮砍及2d6（平均7）毒素傷害。"
+    ),
+    ("Adult Green Dragon", "action", "Poison Breath {@recharge 5}"):(
+        "b6fac7b1eee3f136fe4ad550d387d493737ee85f76874186e9f234ba53ec00c9",
+        "毒素吐息（充能5–6）：60呎錐形範圍內每名生物體質豁免DC18；失敗16d6（平均56）毒素傷害，成功半傷。"
+    ),
+    ("Adult Green Dragon", "spellcasting", "Spellcasting"):(
+        "3f355888c6383a305766c0318d453a2add81168f136b1238ea73eed976fd5490",
+        "施法：以魅力施法（DC17），無需材料成分；隨意 Detect Magic、Mind Spike（3環版）；每天1次 Geas。"
+    ),
+    ("Adult Red Dragon", "trait", "Legendary Resistance (3/Day, or 4/Day in Lair)"):(
+        "bc65ccee75ec6c912a531d7d190a3ee4c0598179d7722362a2ba591ba6b74375",
+        "傳奇抗性：每天3次，巢穴內則每天4次；豁免失敗時可以選擇改為成功。"
+    ),
+    ("Adult Red Dragon", "action", "Multiattack"):(
+        "f7d87eb3a1d4ad176e5c7246a7c85e0b5e860d5151ac8625c8278bce3925dab7",
+        "多重攻擊：進行三次撕裂。可將一次攻擊替換為使用施法能力施展 Scorching Ray。"
+    ),
+    ("Adult Red Dragon", "action", "Rend"):(
+        "99a8fb5df60adc1c876dc1b8e82225064401e79f812af698a332d43b67797df6",
+        "撕裂：近戰攻擊+14，觸及10呎；命中1d10+8（平均13）揮砍及2d4（平均5）火焰傷害。"
+    ),
+    ("Adult Red Dragon", "action", "Fire Breath {@recharge 5}"):(
+        "1a25ef092afb818eb8aacc4af995b114f607f5ed84778d9882296e32f86c8a84",
+        "火焰吐息（充能5–6）：60呎錐形範圍內每名生物敏捷豁免DC21；失敗17d6（平均59）火焰傷害，成功半傷。"
+    ),
+    ("Adult Red Dragon", "spellcasting", "Spellcasting"):(
+        "2791cdf2209973c6d05ba2140d1330556cdd3e04dff3438339b7f2c319cdb269",
+        "施法：以魅力施法（DC20、法術攻擊+12），無需材料成分；隨意 Command（2環版）、Detect Magic、Scorching Ray；每天1次 Fireball。"
+    ),
+    ("Adult Silver Dragon", "trait", "Legendary Resistance (3/Day, or 4/Day in Lair)"):(
+        "bc65ccee75ec6c912a531d7d190a3ee4c0598179d7722362a2ba591ba6b74375",
+        "傳奇抗性：每天3次，巢穴內則每天4次；豁免失敗時可以選擇改為成功。"
+    ),
+    ("Adult Silver Dragon", "action", "Multiattack"):(
+        "5c06c5cc5a2bc580614ad43e9b499536efd286ea8e72af0b922ca5509653573d",
+        "多重攻擊：進行三次撕裂。可將一次攻擊替換為麻痺吐息或使用施法能力施展 Ice Knife。"
+    ),
+    ("Adult Silver Dragon", "action", "Rend"):(
+        "e91713ea741e4b22eda7809ddf8ea06aa4d022aba73db079e18b51beb667f2a8",
+        "撕裂：近戰攻擊+13，觸及10呎；命中2d8+8（平均17）揮砍及1d8（平均4）寒冷傷害。"
+    ),
+    ("Adult Silver Dragon", "action", "Cold Breath {@recharge 5}"):(
+        "8a25542cc600931d3b5eff1a9cec4c19e829a1f959e0733641126b7864cb1863",
+        "寒冷吐息（充能5–6）：60呎錐形範圍內每名生物體質豁免DC20；失敗12d8（平均54）寒冷傷害，成功半傷。"
+    ),
+    ("Adult Silver Dragon", "action", "Paralyzing Breath"):(
+        "c2ff3efa170b6b20beebefcddf66c97d38784c4874044674e2bba8bef6a731f5",
+        "麻痺吐息：60呎錐形範圍內每名生物體質豁免DC20；首次失敗失能至自己下回合結束，屆時重擲；第二次失敗麻痺，每回合結束重擲，成功解除，1分鐘後自動成功。"
+    ),
+    ("Adult Silver Dragon", "spellcasting", "Spellcasting"):(
+        "e58b076e53d46d8e50754ce8c18cced655a340b33b0756270a17252beef7bd77",
+        "施法：以魅力施法（DC19、法術攻擊+11），無需材料成分；隨意 Detect Magic、Hold Monster、Ice Knife、Shapechange（限野獸或類人生物形態，不獲臨時HP，維持無需專注或臨時HP）；每天各1次 Ice Storm（5環版）、Zone of Truth。"
+    ),
+    ("Adult White Dragon", "trait", "Ice Walk"):(
+        "c088f42448c89348387d923b3508836dc90d308cd199f099ffae8a0508e198d2",
+        "冰行：可在結冰表面移動及攀爬，不需屬性檢定；冰雪困難地形不需額外移動力。"
+    ),
+    ("Adult White Dragon", "trait", "Legendary Resistance (3/Day, or 4/Day in Lair)"):(
+        "bc65ccee75ec6c912a531d7d190a3ee4c0598179d7722362a2ba591ba6b74375",
+        "傳奇抗性：每天3次，巢穴內則每天4次；豁免失敗時可以選擇改為成功。"
+    ),
+    ("Adult White Dragon", "action", "Multiattack"):(
+        "064de79198c2046ae61e3aa38c0a9a60518bdf2f9852db4a4b8fc588b502d518",
+        "多重攻擊：進行三次撕裂。"
+    ),
+    ("Adult White Dragon", "action", "Rend"):(
+        "8200dcdceb36704a0ac9bf8fa908f1a0528d0dbcc696c020a9220ffec57ff577",
+        "撕裂：近戰攻擊+11，觸及10呎；命中2d6+6（平均13）揮砍及1d8（平均4）寒冷傷害。"
+    ),
+    ("Adult White Dragon", "action", "Cold Breath {@recharge 5}"):(
+        "be49ea648bd5ab57dce55ad8e6cbebd83901d5e765a112fd3c64bb41c1731ef0",
+        "寒冷吐息（充能5–6）：60呎錐形範圍內每名生物體質豁免DC19；失敗12d8（平均54）寒冷傷害，成功半傷。"
+    ),
+    ("Ancient Black Dragon", "trait", "Amphibious"):(
+        "dbedd7007057387dbcfdd120949d9208f0ef051568e4a6e971afa00bd32e1523",
+        "兩棲：可在空氣與水中呼吸。"
+    ),
+    ("Ancient Black Dragon", "trait", "Legendary Resistance (4/Day, or 5/Day in Lair)"):(
+        "bc65ccee75ec6c912a531d7d190a3ee4c0598179d7722362a2ba591ba6b74375",
+        "傳奇抗性：每天4次，巢穴內則每天5次；豁免失敗時可以選擇改為成功。"
+    ),
+    ("Ancient Black Dragon", "action", "Multiattack"):(
+        "dda2c414730faa3014101907fa0bd3da80ccc1f2a356cfe9a40c86bc9c83c447",
+        "多重攻擊：進行三次撕裂。可將一次攻擊替換為使用施法能力施展 Acid Arrow（4環版）。"
+    ),
+    ("Ancient Black Dragon", "action", "Rend"):(
+        "ec7cdeae308be2ff9f4c00e5070c9ecaedb70e07bff15590f415308df9cf5cae",
+        "撕裂：近戰攻擊+15，觸及15呎；命中2d8+8（平均17）揮砍及2d8（平均9）酸蝕傷害。"
+    ),
+    ("Ancient Black Dragon", "action", "Acid Breath {@recharge 5}"):(
+        "4930dd3c388fa248b3341cd81cf19bf0789e9036190f40ac792693110c27fee5",
+        "酸蝕吐息（充能5–6）：長90呎、寬10呎直線範圍內每名生物敏捷豁免DC22；失敗15d8（平均67）酸蝕傷害，成功半傷。"
+    ),
+    ("Ancient Black Dragon", "spellcasting", "Spellcasting"):(
+        "b91f8c10445f8313ab291b077355a1efcb4f96f91c777a894f554b5a06032fcc",
+        "施法：以魅力施法（DC21、法術攻擊+13），無需材料成分；隨意 Detect Magic、Fear、Acid Arrow（4環版）；每天各1次 Create Undead、Speak with Dead、Vitriolic Sphere（5環版）。"
+    ),
+    ("Ancient Blue Dragon", "trait", "Legendary Resistance (4/Day, or 5/Day in Lair)"):(
+        "bc65ccee75ec6c912a531d7d190a3ee4c0598179d7722362a2ba591ba6b74375",
+        "傳奇抗性：每天4次，巢穴內則每天5次；豁免失敗時可以選擇改為成功。"
+    ),
+    ("Ancient Blue Dragon", "action", "Multiattack"):(
+        "a08c6384f78efb30a15e92663d55128ffe41fa6fb2150d60a783d5a19a1a33ca",
+        "多重攻擊：進行三次撕裂。可將一次攻擊替換為使用施法能力施展 Shatter（3環版）。"
+    ),
+    ("Ancient Blue Dragon", "action", "Rend"):(
+        "2414c15afc8879777d10169ba9da8dae4341649ff71ea0c66d1d72d3066264f1",
+        "撕裂：近戰攻擊+16，觸及15呎；命中2d8+9（平均18）揮砍及2d10（平均11）閃電傷害。"
+    ),
+    ("Ancient Blue Dragon", "action", "Lightning Breath {@recharge 5}"):(
+        "d8dbaf71c7722581f0812bc50adbd0eb1f116fa568581162e3af5f71b3c230e6",
+        "閃電吐息（充能5–6）：長120呎、寬10呎直線範圍內每名生物敏捷豁免DC23；失敗16d10（平均88）閃電傷害，成功半傷。"
+    ),
+    ("Ancient Blue Dragon", "spellcasting", "Spellcasting"):(
+        "397f678ba9cbcc9ee5658e37872cbcaf41eadd921c1e704c4dbd04c7a9ecc676",
+        "施法：以魅力施法（DC22），無需材料成分；隨意 Detect Magic、Invisibility、Mage Hand、Shatter（3環版）；每天各1次 Scrying、Sending。"
+    ),
+    ("Ancient Brass Dragon", "trait", "Legendary Resistance (4/Day, or 5/Day in Lair)"):(
+        "bc65ccee75ec6c912a531d7d190a3ee4c0598179d7722362a2ba591ba6b74375",
+        "傳奇抗性：每天4次，巢穴內則每天5次；豁免失敗時可以選擇改為成功。"
+    ),
+    ("Ancient Brass Dragon", "action", "Multiattack"):(
+        "4129947a5af5cdf6ef2ad98582778ef3522007561b70719cbdba1564d3ce5897",
+        "多重攻擊：進行三次撕裂。可將一次攻擊替換為睡眠吐息或使用施法能力施展 Scorching Ray（3環版）。"
+    ),
+    ("Ancient Brass Dragon", "action", "Rend"):(
+        "8f65222e0bf0cedca226f15bdd27c3bea02eb7b5ba695e751a7a45f70bbf9fb1",
+        "撕裂：近戰攻擊+14，觸及15呎；命中2d10+8（平均19）揮砍及2d6（平均7）火焰傷害。"
+    ),
+    ("Ancient Brass Dragon", "action", "Fire Breath {@recharge 5}"):(
+        "b1eecc7072bb561bc817bcaf34f742895c12b27b5416cbeee248f8e5bec7dc3e",
+        "火焰吐息（充能5–6）：長90呎、寬5呎直線範圍內每名生物敏捷豁免DC21；失敗13d8（平均58）火焰傷害，成功半傷。"
+    ),
+    ("Ancient Brass Dragon", "action", "Sleep Breath"):(
+        "b25c67eb28df21a68b855d4c98842ea606cb6d9e1833d11e9315a551ed84db42",
+        "睡眠吐息：90呎錐形範圍內每名生物體質豁免DC21；首次失敗失能至自己下回合結束，屆時重擲；第二次失敗昏迷10分鐘。受到傷害或5呎內生物以動作喚醒時提前解除。"
+    ),
+    ("Ancient Brass Dragon", "spellcasting", "Spellcasting"):(
+        "0b8040d991774751bf5a71a2ce1ac186344cd6d1f18ff3c024919b4243762ee7",
+        "施法：以魅力施法（DC20），無需材料成分；隨意 Detect Magic、Minor Illusion、Scorching Ray（3環版）、Shapechange（限野獸或類人生物形態，不獲臨時HP，維持無需專注或臨時HP）、Speak with Animals；每天各1次 Control Weather、Detect Thoughts。"
+    ),
+    ("Ancient Bronze Dragon", "trait", "Amphibious"):(
+        "dbedd7007057387dbcfdd120949d9208f0ef051568e4a6e971afa00bd32e1523",
+        "兩棲：可在空氣與水中呼吸。"
+    ),
+    ("Ancient Bronze Dragon", "trait", "Legendary Resistance (4/Day, or 5/Day in Lair)"):(
+        "bc65ccee75ec6c912a531d7d190a3ee4c0598179d7722362a2ba591ba6b74375",
+        "傳奇抗性：每天4次，巢穴內則每天5次；豁免失敗時可以選擇改為成功。"
+    ),
+    ("Ancient Bronze Dragon", "action", "Multiattack"):(
+        "bb20ad1178764b6474792ae8b4351810cc122b263ab5c994bea1939bc1410db5",
+        "多重攻擊：進行三次撕裂。可將一次攻擊替換為推斥吐息或使用施法能力施展 Guiding Bolt（2環版）。"
+    ),
+    ("Ancient Bronze Dragon", "action", "Rend"):(
+        "bc68e3ca2717dff70f9a62e35174b59241b7f2888b3ca14df870285476380e05",
+        "撕裂：近戰攻擊+16，觸及15呎；命中2d8+9（平均18）揮砍及2d8（平均9）閃電傷害。"
+    ),
+    ("Ancient Bronze Dragon", "action", "Lightning Breath {@recharge 5}"):(
+        "33bf928212d5f291a9328f4cddf46481435d9a6b115821e6932a2031b9422e25",
+        "閃電吐息（充能5–6）：長120呎、寬10呎直線範圍內每名生物敏捷豁免DC23；失敗15d10（平均82）閃電傷害，成功半傷。"
+    ),
+    ("Ancient Bronze Dragon", "action", "Repulsion Breath"):(
+        "6fe9a67b38ae4f59a21e09d0be32325370c36b009707ba2d07d18f7b0f2d3287",
+        "推斥吐息：30呎錐形範圍內每名生物力量豁免DC23；失敗被直線推離至多60呎且倒地。"
+    ),
+    ("Ancient Bronze Dragon", "spellcasting", "Spellcasting"):(
+        "b58a0ffed0792d52abe5b3042e9b99be13a73a2c2a7e66072cf2d99565bf12fc",
+        "施法：以魅力施法（DC22、法術攻擊+14），無需材料成分；隨意 Detect Magic、Guiding Bolt（2環版）、Shapechange（限野獸或類人生物形態，不獲臨時HP，維持無需專注或臨時HP）、Speak with Animals、Thaumaturgy；每天各1次 Detect Thoughts、Control Water、Scrying、Water Breathing。"
+    ),
+    ("Ancient Copper Dragon", "trait", "Legendary Resistance (4/Day, or 5/Day in Lair)"):(
+        "bc65ccee75ec6c912a531d7d190a3ee4c0598179d7722362a2ba591ba6b74375",
+        "傳奇抗性：每天4次，巢穴內則每天5次；豁免失敗時可以選擇改為成功。"
+    ),
+    ("Ancient Copper Dragon", "action", "Multiattack"):(
+        "daa6db62a76fab2714f2d56ef4fc6ab8fcd6f9bfb0715237d2e46ddb8eb144df",
+        "多重攻擊：進行三次撕裂。可將一次攻擊替換為遲緩吐息或使用施法能力施展 Mind Spike（5環版）。"
+    ),
+    ("Ancient Copper Dragon", "action", "Rend"):(
+        "5fd4cdc1b8952e2de4331f32ed68edac33c37fa6128fcaccdf6360aae29d4d29",
+        "撕裂：近戰攻擊+15，觸及15呎；命中2d10+8（平均19）揮砍及2d8（平均9）酸蝕傷害。"
+    ),
+    ("Ancient Copper Dragon", "action", "Acid Breath {@recharge 5}"):(
+        "77fcad5eca06173e6fc3b19829c1692f7f4b5e0d05e47114fdf1c4c2054aff9b",
+        "酸蝕吐息（充能5–6）：長90呎、寬10呎直線範圍內每名生物敏捷豁免DC22；失敗14d8（平均63）酸蝕傷害，成功半傷。"
+    ),
+    ("Ancient Copper Dragon", "action", "Slowing Breath"):(
+        "432e3486f5760e16504ae226cbf8381d2ddde4370320b3291b6950934ff81c85",
+        "遲緩吐息：90呎錐形範圍內每名生物體質豁免DC22；失敗至自己下回合結束前不能用反應、速度減半、各回合只能使用動作或附贈動作其一。"
+    ),
+    ("Ancient Copper Dragon", "spellcasting", "Spellcasting"):(
+        "0ab19da358bfb767beecf89c596bbbc32306592d5dc1c64b6ebbad729c908247",
+        "施法：以魅力施法（DC21），無需材料成分；隨意 Detect Magic、Mind Spike（5環版）、Minor Illusion、Shapechange（限野獸或類人生物形態，不獲臨時HP，維持無需專注或臨時HP）；每天各1次 Greater Restoration、Major Image、Project Image。"
+    ),
+    ("Ancient Gold Dragon", "trait", "Amphibious"):(
+        "dbedd7007057387dbcfdd120949d9208f0ef051568e4a6e971afa00bd32e1523",
+        "兩棲：可在空氣與水中呼吸。"
+    ),
+    ("Ancient Gold Dragon", "trait", "Legendary Resistance (4/Day, or 5/Day in Lair)"):(
+        "bc65ccee75ec6c912a531d7d190a3ee4c0598179d7722362a2ba591ba6b74375",
+        "傳奇抗性：每天4次，巢穴內則每天5次；豁免失敗時可以選擇改為成功。"
+    ),
+    ("Ancient Gold Dragon", "action", "Multiattack"):(
+        "08a4f0d1f230aed8cb4a891eb3cc1af1dac86e8474da40e6a5aa6582cd559b65",
+        "多重攻擊：進行三次撕裂。可將一次攻擊替換為使用施法能力施展 Guiding Bolt（4環版）或衰弱吐息。"
+    ),
+    ("Ancient Gold Dragon", "action", "Rend"):(
+        "966d2cd57466c2ac2b68e6b9bc0e7d7c27275fe9812b700a1e94b7ff4a33696e",
+        "撕裂：近戰攻擊+17，觸及15呎；命中2d8+10（平均19）揮砍及2d8（平均9）火焰傷害。"
+    ),
+    ("Ancient Gold Dragon", "action", "Fire Breath {@recharge 5}"):(
+        "1a2eba1abd349d35e3b4bc67d7b0704ab5df06711ca50244dd0cc896dec0885b",
+        "火焰吐息（充能5–6）：90呎錐形範圍內每名生物敏捷豁免DC24；失敗13d10（平均71）火焰傷害，成功半傷。"
+    ),
+    ("Ancient Gold Dragon", "action", "Weakening Breath"):(
+        "7c2541e0953b34f19420016763ba4e7cefb7ba142f2175f4d2d78dcc880b2803",
+        "衰弱吐息：90呎錐形範圍內每名尚未受此吐息影響的生物力量豁免DC24；失敗力量型D20檢定具劣勢，傷害擲骰減去1d10（平均5）。每回合結束重擲，成功解除，1分鐘後自動成功。"
+    ),
+    ("Ancient Gold Dragon", "spellcasting", "Spellcasting"):(
+        "c14dd34038af39c93a18d78cb2774c8244f1a8fe78eb2e9f137ac286f6daccd0",
+        "施法：以魅力施法（DC24、法術攻擊+16），無需材料成分；隨意 Detect Magic、Guiding Bolt（4環版）、Shapechange（限野獸或類人生物形態，不獲臨時HP，維持無需專注或臨時HP）；每天各1次 Flame Strike（6環版）、Word of Recall、Zone of Truth。"
+    ),
+    ("Ancient Green Dragon", "trait", "Amphibious"):(
+        "dbedd7007057387dbcfdd120949d9208f0ef051568e4a6e971afa00bd32e1523",
+        "兩棲：可在空氣與水中呼吸。"
+    ),
+    ("Ancient Green Dragon", "trait", "Legendary Resistance (4/Day, or 5/Day in Lair)"):(
+        "bc65ccee75ec6c912a531d7d190a3ee4c0598179d7722362a2ba591ba6b74375",
+        "傳奇抗性：每天4次，巢穴內則每天5次；豁免失敗時可以選擇改為成功。"
+    ),
+    ("Ancient Green Dragon", "action", "Multiattack"):(
+        "e8a36ba312a4791d7323021d495573414faf824102ffab8b121117b4d3bff450",
+        "多重攻擊：進行三次撕裂。可將一次攻擊替換為使用施法能力施展 Mind Spike（5環版）。"
+    ),
+    ("Ancient Green Dragon", "action", "Rend"):(
+        "85d834bdc4b736019e6233dcc8046a6b6c5a82a345f5bb14913659b1db72452d",
+        "撕裂：近戰攻擊+15，觸及15呎；命中2d8+8（平均17）揮砍及3d6（平均10）毒素傷害。"
+    ),
+    ("Ancient Green Dragon", "action", "Poison Breath {@recharge 5}"):(
+        "d35a536ee76929fd82ef01d6b90cb701fedd8b752befb985a1152ff08070a61e",
+        "毒素吐息（充能5–6）：90呎錐形範圍內每名生物體質豁免DC22；失敗22d6（平均77）毒素傷害，成功半傷。"
+    ),
+    ("Ancient Green Dragon", "spellcasting", "Spellcasting"):(
+        "e64f988e652210494d52a29638e8ddb234dc3d2498248c27958eff380dd6b368",
+        "施法：以魅力施法（DC21），無需材料成分；隨意 Detect Magic、Mind Spike（5環版）；每天各1次 Geas、Modify Memory。"
+    ),
+    ("Ancient Red Dragon", "trait", "Legendary Resistance (4/Day, or 5/Day in Lair)"):(
+        "bc65ccee75ec6c912a531d7d190a3ee4c0598179d7722362a2ba591ba6b74375",
+        "傳奇抗性：每天4次，巢穴內則每天5次；豁免失敗時可以選擇改為成功。"
+    ),
+    ("Ancient Red Dragon", "action", "Multiattack"):(
+        "d66741f0223d3f485de94108fdf2e1a7367e04b6bf9c71acd0f38f3c062be1f8",
+        "多重攻擊：進行三次撕裂。可將一次攻擊替換為使用施法能力施展 Scorching Ray（3環版）。"
+    ),
+    ("Ancient Red Dragon", "action", "Rend"):(
+        "849a324b461baadc6e76dc7f4a55d69beaa1e1da3d73ff7e440879a18b8f97dc",
+        "撕裂：近戰攻擊+17，觸及15呎；命中2d8+10（平均19）揮砍及3d6（平均10）火焰傷害。"
+    ),
+    ("Ancient Red Dragon", "action", "Fire Breath {@recharge 5}"):(
+        "b6b97aba7af06e9840e66b312b8ed53f65ac17855a4cbea64a8d26a635aaab73",
+        "火焰吐息（充能5–6）：90呎錐形範圍內每名生物敏捷豁免DC24；失敗26d6（平均91）火焰傷害，成功半傷。"
+    ),
+    ("Ancient Red Dragon", "spellcasting", "Spellcasting"):(
+        "cee1cc8d182eda1aa336ae6c8b1299dd22cc2c6d7ff3bb5e79f0a08db62ed3df",
+        "施法：以魅力施法（DC23、法術攻擊+15），無需材料成分；隨意 Command（2環版）、Detect Magic、Scorching Ray（3環版）；每天各1次 Fireball（6環版）、Scrying。"
+    ),
+    ("Ancient Silver Dragon", "trait", "Legendary Resistance (4/Day, or 5/Day in Lair)"):(
+        "bc65ccee75ec6c912a531d7d190a3ee4c0598179d7722362a2ba591ba6b74375",
+        "傳奇抗性：每天4次，巢穴內則每天5次；豁免失敗時可以選擇改為成功。"
+    ),
+    ("Ancient Silver Dragon", "action", "Multiattack"):(
+        "d4716fe81bf2484922ae17a32b6636a364c66a8ee779edd8d4f7b10306d49f1b",
+        "多重攻擊：進行三次撕裂。可將一次攻擊替換為麻痺吐息或使用施法能力施展 Ice Knife（2環版）。"
+    ),
+    ("Ancient Silver Dragon", "action", "Rend"):(
+        "4b21bfe8c58693e31becf208bc00e8c064822a17111c443055ba5169e59b823a",
+        "撕裂：近戰攻擊+17，觸及15呎；命中2d8+10（平均19）揮砍及2d8（平均9）寒冷傷害。"
+    ),
+    ("Ancient Silver Dragon", "action", "Cold Breath {@recharge 5}"):(
+        "c34d31132a8f196ae3ed9287c8da558f154cb2585aa0745697c88f640813e7f7",
+        "寒冷吐息（充能5–6）：90呎錐形範圍內每名生物體質豁免DC24；失敗15d8（平均67）寒冷傷害，成功半傷。"
+    ),
+    ("Ancient Silver Dragon", "action", "Paralyzing Breath"):(
+        "722721f5f8204fd053878a215a50946e40c5a4d3155015d4a8703bfea8c628e3",
+        "麻痺吐息：90呎錐形範圍內每名生物體質豁免DC24；首次失敗失能至自己下回合結束，屆時重擲；第二次失敗麻痺，每回合結束重擲，成功解除，1分鐘後自動成功。"
+    ),
+    ("Ancient Silver Dragon", "spellcasting", "Spellcasting"):(
+        "7256290f19c9583493f6a2cf4abebdf5505074511cfd89dbcba11c6d05715110",
+        "施法：以魅力施法（DC23、法術攻擊+15），無需材料成分；隨意 Detect Magic、Hold Monster、Ice Knife（2環版）、Shapechange（限野獸或類人生物形態，不獲臨時HP，維持無需專注或臨時HP）；每天各1次 Control Weather、Ice Storm（7環版）、Teleport、Zone of Truth。"
+    ),
+    ("Ancient White Dragon", "trait", "Ice Walk"):(
+        "c088f42448c89348387d923b3508836dc90d308cd199f099ffae8a0508e198d2",
+        "冰行：可在結冰表面移動及攀爬，不需屬性檢定；冰雪困難地形不需額外移動力。"
+    ),
+    ("Ancient White Dragon", "trait", "Legendary Resistance (4/Day, or 5/Day in Lair)"):(
+        "bc65ccee75ec6c912a531d7d190a3ee4c0598179d7722362a2ba591ba6b74375",
+        "傳奇抗性：每天4次，巢穴內則每天5次；豁免失敗時可以選擇改為成功。"
+    ),
+    ("Ancient White Dragon", "action", "Multiattack"):(
+        "064de79198c2046ae61e3aa38c0a9a60518bdf2f9852db4a4b8fc588b502d518",
+        "多重攻擊：進行三次撕裂。"
+    ),
+    ("Ancient White Dragon", "action", "Rend"):(
+        "da7d3f7b1cc95e3cfb28c7875bf165bcb035f99a0c3daa741afc0b10f87c8a93",
+        "撕裂：近戰攻擊+14，觸及15呎；命中2d8+8（平均17）揮砍及2d6（平均7）寒冷傷害。"
+    ),
+    ("Ancient White Dragon", "action", "Cold Breath {@recharge 5}"):(
+        "05150911e44fc57fd88af506790b12c6a4a8a4c69222502992ba429f3d7ce893",
+        "寒冷吐息（充能5–6）：90呎錐形範圍內每名生物體質豁免DC22；失敗14d8（平均63）寒冷傷害，成功半傷。"
     ),
 }
 PREFIX = "繁中速查（SRD 5.2.1）｜"
