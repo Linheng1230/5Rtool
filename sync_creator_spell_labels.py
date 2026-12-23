@@ -33,6 +33,19 @@ def project(spells, index, links):
         {"v":True,"s":True,"m":{"text":"2 Copper Pieces, which the spell consumes","consume":True,"cost":2}},
     ), "Review Gentle Repose source before material metadata projection"
     repose["components"]["m"]["cost"]=2
+    fey=spell("Conjure Fey")
+    assert (fey["page"],fey["level"],fey["school"],fey.get("srd52"),fey.get("basicRules2024")) == (255,6,"C",True,True)
+    assert len(fey["entries"])==2 and "melee spell attack" in fey["entries"][0] and "{@damage 3d12}" in fey["entries"][0]
+    assert fey["damageInflict"]==["psychic"] and fey["conditionInflict"]==["frightened"]
+    assert fey.get("spellAttack") in (None,["M"]), "Review newer Conjure Fey attack metadata"
+    fey["spellAttack"]=["M"]
+    smite=spell("Banishing Smite")
+    assert (smite["page"],smite["level"],smite["school"]) == (245,5,"C")
+    assert len(smite["entries"])==1 and "50 {@variantrule Hit Points|XPHB} or fewer" in smite["entries"][0] and "Charisma saving throw" in smite["entries"][0]
+    assert smite["damageInflict"]==["force"] and smite["conditionInflict"]==["incapacitated"]
+    assert smite.get("savingThrow") in (None,["charisma"]), "Review newer Banishing Smite save metadata"
+    smite["savingThrow"]=["charisma"]
+    assert not strike.get("spellAttack") and not strike.get("savingThrow"), "True Strike is a weapon attack, not a spell attack"
     thunder=spell("Thunderwave")
     body=thunder["bodyZh"]
     if OLD_CUBE in body:
