@@ -3,7 +3,7 @@
 Derived from System Reference Document 5.2.1 by Wizards of the Coast LLC, CC BY 4.0,
 https://www.dndbeyond.com/srd
 https://creativecommons.org/licenses/by/4.0/
-Additional source pages 286–287, 295, 301, 307–308, 317, 343. Additional source pages 263, 271, 281, 289–290, 296, 302, 307, 312, 322, 329. Source pages 259, 261–262, 272, 278–279, 287–288, 290, 293, 297, 299, 309, 312, 320–321, 326–327, 342–343, 345–347, 351–352, 354, 357–358, 364:
+Additional source pages 262, 282–283, 284–285, 309, 313, 326, 333, 339, 342, 343–344. Additional source pages 286–287, 295, 301, 307–308, 317, 343. Additional source pages 263, 271, 281, 289–290, 296, 302, 307, 312, 322, 329. Source pages 259, 261–262, 272, 278–279, 287–288, 290, 293, 297, 299, 309, 312, 320–321, 326–327, 342–343, 345–347, 351–352, 354, 357–358, 364:
 https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf
 Chinese summaries are original adaptations; original action name, English entries,
 roll tags, numeric fields and source identities are retained.
@@ -691,6 +691,146 @@ NOTES = {
     ("Wraith", "action", "Create Specter"):(
         "263b8bae3e3b6a3d04f6f2971a8be7ef880481661c221f438efb83eedffb1ed3",
         "創造惡靈：選擇10呎內死亡不超過1分鐘的類人生物屍體。其靈魂以惡靈（Specter）形態出現在屍體空間或最近未被佔據的空間，受邪靈控制；最多同時控制7隻惡靈。"
+    ),
+    ("Basilisk", "action", "Bite"):(
+        "c4f0ad251119867e969643fb90a17e672d7100373f615028a2ac0026005e2d9f",
+        "啃咬：近戰攻擊+5，觸及5呎；命中造成2d6+3（平均10）穿刺傷害及2d6（平均7）毒素傷害。"
+    ),
+    ("Basilisk", "bonus", "Petrifying Gaze {@recharge 4}"):(
+        "248bb835a72728c6f3fb2c61fa6b19f498133b3e2fa3f5e8ade2175338109e48",
+        "石化凝視（重充4–6）：以附贈動作使30呎錐形範圍內每名生物進行體質豁免 DC12，若石化蜥蜴看見範圍內自己的倒影，也須豁免。首次失敗陷入束縛，若仍束縛，於自己下回合結束時重擲，成功解除；第二次失敗改為石化。"
+    ),
+    ("Earth Elemental", "trait", "Earth Glide"):(
+        "5f3809b70b31b34012a6e81d9203f1da88b303f74270900f7a5d3e7e47607556",
+        "穿土：可在未經加工的非魔法土石中掘穴移動，不會擾動穿過的物質。"
+    ),
+    ("Earth Elemental", "trait", "Siege Monster"):(
+        "8a43ae07f48e81145e5eeba3cf933c12bc5b09320425650738c2a4603fbf6d26",
+        "攻城怪物：對物件或結構造成雙倍傷害。"
+    ),
+    ("Earth Elemental", "action", "Multiattack"):(
+        "70024eba2336ecd4fd7362a8b30d398007687c51b1d33120c733502a437a9c95",
+        "多重攻擊：猛擊與投石任意搭配，總共攻擊兩次。"
+    ),
+    ("Earth Elemental", "action", "Slam"):(
+        "44219a1d5eac28cbe2afdcf9137c1b3b5292c33d772f76dc2c7e47f1f1c6adfe",
+        "猛擊：近戰攻擊+8，觸及10呎；命中造成2d8+5（平均14）鈍擊傷害。"
+    ),
+    ("Earth Elemental", "action", "Rock Launch"):(
+        "7f1732e4494e2ec1589f31ab145e20f9af931ed8092e8d27aa0bce4a71acffc1",
+        "投石：遠程攻擊+8，射程60呎；命中造成1d6+5（平均8）鈍擊傷害，大型或更小生物直接陷入倒地。"
+    ),
+    ("Fire Elemental", "trait", "Fire Aura"):(
+        "8cc3a3df0d43b2c09352e198b94f8de5bf5e827dab63d30f0a6d92d67bb4b4d7",
+        "火焰光環：火元素每次自己回合結束時，周圍10呎光環內每名生物受到1d10（平均5）火焰傷害，範圍內生物與可燃物開始燃燒。"
+    ),
+    ("Fire Elemental", "trait", "Fire Form"):(
+        "81e2c768d50f0b5c6218e5e8af12283e513451d6202c9c82fef8286c00655267",
+        "火焰形態：可通過狹至1吋的空間而不額外消耗移動距離，可進入其他生物的空間並停留。每回合首次進入某生物空間時，該生物受到1d10（平均5）火焰傷害。"
+    ),
+    ("Fire Elemental", "trait", "Illumination"):(
+        "74a56890aa63bea7b2952d38c7c1e8c226e992e65c864f0966097291f207f784",
+        "照明：散發半徑30呎的明亮光照，向外再延伸30呎微光光照。"
+    ),
+    ("Fire Elemental", "trait", "Water Susceptibility"):(
+        "83ce9d156e262b59c447c60ce89e0b9c8f34b875d2d8b747f6f95bd655d0e4e5",
+        "畏水：每在水中移動5呎，或每被潑到1加侖的水，火元素受到1d6（平均3）寒冷傷害。"
+    ),
+    ("Fire Elemental", "action", "Multiattack"):(
+        "d2fc56de49fa4fc6d1777d627e9b3fa1333467d39e638fb9d3f25722c54824c5",
+        "多重攻擊：進行兩次灼燒攻擊。"
+    ),
+    ("Fire Elemental", "action", "Burn"):(
+        "a3c1bf28bacfdb882df948993a37cd01ba0d82eb5604d5f11a22d9cdc6df57dc",
+        "灼燒：近戰攻擊+6，觸及5呎；命中造成2d6+3（平均10）火焰傷害。若目標為生物或可燃物件，它開始燃燒。"
+    ),
+    ("Minotaur of Baphomet", "action", "Abyssal Glaive"):(
+        "821e40f3c4e566c209ee442ee33c239e4ba0c97f245952625142362fbbfacd18",
+        "深淵長柄刀：近戰攻擊+6，觸及10呎；命中造成1d12+4（平均10）揮砍傷害及3d6（平均10）暗蝕傷害。"
+    ),
+    ("Minotaur of Baphomet", "action", "Gore {@recharge 5}"):(
+        "c3bd54a3e8cfa3bb4c67518d54362b286f907b4023518b7ade4d48925475eca6",
+        "角撞（重充5–6）：近戰攻擊+6，觸及5呎；命中造成4d6+4（平均18）穿刺傷害。若目標為大型或更小生物，且牛頭人命中前剛沿直線朝它移動至少10呎，額外造成3d6（平均10）穿刺傷害並使其倒地。"
+    ),
+    ("Minotaur Skeleton", "action", "Gore"):(
+        "b55fb4584774ed612e7eee94ffc7ef8c1787b2dc2916dbca4bcf8e716c405167",
+        "角撞：近戰攻擊+6，觸及5呎；命中造成2d6+4（平均11）穿刺傷害。若目標為大型或更小生物，且骷髏命中前剛沿直線朝它移動至少20呎，額外造成2d8（平均9）穿刺傷害並使其倒地。"
+    ),
+    ("Minotaur Skeleton", "action", "Slam"):(
+        "ab16bbfe899dbaa02ade24bb8cdbbe90f0bdd8c67a3718176959caf0b7cb72a3",
+        "猛擊：近戰攻擊+6，觸及5呎；命中造成2d10+4（平均15）鈍擊傷害。"
+    ),
+    ("Ogre Zombie", "trait", "Undead Fortitude"):(
+        "b1137188667849787b697c988a55054463ec380b495d7119dc52349492db49a1",
+        "不死堅韌：因傷害降至0生命值時，若非光耀傷害或重擊，進行體質豁免（DC＝5＋本次所受傷害），成功時生命值改為1。光耀傷害或重擊不會觸發。"
+    ),
+    ("Ogre Zombie", "action", "Slam"):(
+        "a9e8277ef11444b29e12eb5cb882707e6f8ca3b774f263161e9b39ac502b50eb",
+        "猛擊：近戰攻擊+6，觸及5呎；命中造成2d8+4（平均13）鈍擊傷害。"
+    ),
+    ("Owlbear", "action", "Multiattack"):(
+        "1b1b0bd2fe7243e4dc40969711b43dda2aaf59e937f6873cf9a1db0f73c80e4f",
+        "多重攻擊：進行兩次撕裂攻擊。"
+    ),
+    ("Owlbear", "action", "Rend"):(
+        "5601c61afd0416db364b1a75bf8050caaba5d426983b8d52337fbb11ee058ce3",
+        "撕裂：近戰攻擊+7，觸及5呎；命中造成2d8+5（平均14）揮砍傷害。"
+    ),
+    ("Troll", "trait", "Loathsome Limbs (4/Day)"):(
+        "2f3a8cef34a72da7c5889db922aa5a982034ecb6ab6d3cee3ecb61fb355c89bc",
+        "駭人斷肢（每日4次）：任一回合結束時，巨魔若處於重傷且該回合受到至少15點揮砍傷害，便失去一肢，落在其空間並變成巨魔肢體（Troll Limb），於巨魔回合後立即行動。巨魔每缺一肢便承受1級力竭，下次恢復生命值時長出替代肢體。"
+    ),
+    ("Troll", "trait", "Regeneration"):(
+        "d1c66c72c913a2730b0a02d651ebcf102d2f8e950e438fd0e1f8f7cbf1883a32",
+        "再生：每次自己回合開始時恢復15生命值。受到酸蝕或火焰傷害後，下次自己的回合此特性失效。只有在自己回合開始時生命值為0且沒有再生時，巨魔才死亡。"
+    ),
+    ("Troll", "action", "Multiattack"):(
+        "8cd08e612631efb7d7851e0e81bb038456ea98160fcfd8932b1ddbcd96d86bda",
+        "多重攻擊：進行三次撕裂攻擊。"
+    ),
+    ("Troll", "action", "Rend"):(
+        "b8207d7824d85affc57461958bc24cf6cee8dfd9d8726b26515bbe23ffe14b83",
+        "撕裂：近戰攻擊+7，觸及10呎；命中造成2d6+4（平均11）揮砍傷害。"
+    ),
+    ("Troll", "bonus", "Charge"):(
+        "dea22aea4ab6a33a9dee8ab531988d83e6c3a6b417403b775821947d9c685da6",
+        "衝鋒：以附贈動作沿直線朝可見的敵人移動，最多自身速度的一半。"
+    ),
+    ("Werewolf", "trait", "Pack Tactics"):(
+        "67cfb90d95ceb1f7bfbb41c84ee4faa2bd6b4ba99bf141851b2bb4a297f4da93",
+        "集群戰術：若至少一名狼人的盟友位於目標5呎內，而且該盟友未陷入失能，狼人對該目標的攻擊檢定具有優勢。"
+    ),
+    ("Werewolf", "action", "Multiattack"):(
+        "221da3d8cb9d1ac4dbcfa080b3b1e0522b53be565d11ca62d6b77e372ecab2e6",
+        "多重攻擊：抓擊或長弓任意搭配，總共攻擊兩次；可將其中一次替換為啃咬，仍須符合形態限制。"
+    ),
+    ("Werewolf", "action", "Bite (Wolf or Hybrid Form Only)"):(
+        "b977412c7e676991bf57a4616a8b9c6ca984b3ed123f384e53cf05f34a614d38",
+        "啃咬（僅狼形或混合形態）：近戰攻擊+5，觸及5呎；命中造成2d8+3（平均12）穿刺傷害。若目標為類人生物，須進行體質豁免 DC12；失敗受到詛咒。受詛咒者若生命值降至0，改為變成由DM控制的狼人，生命值為10。豁免成功後24小時內免疫這隻狼人的詛咒。"
+    ),
+    ("Werewolf", "action", "Scratch"):(
+        "285231276f9544d52ece6426dd55b8e0a5ee8bb4763c7741d0ec79e9743749a3",
+        "抓擊：近戰攻擊+5，觸及5呎；命中造成2d6+3（平均10）揮砍傷害。"
+    ),
+    ("Werewolf", "action", "Longbow (Humanoid or Hybrid Form Only)"):(
+        "0def8b78cc2356977ec7778aca6ed8bc43d137b915a14fa5c8cf2cf73fb8e386",
+        "長弓（僅類人或混合形態）：遠程攻擊+4，射程150/600呎；命中造成2d8+2（平均11）穿刺傷害。"
+    ),
+    ("Werewolf", "bonus", "Shape-Shift"):(
+        "da35feb59abb664b93c4db29f2b53cb28f4fdb57debabfbf94eaf14cb571f329",
+        "變形：以附贈動作變成大型狼人混合形態、中型狼形態或恢復原本類人形態；除體型外數據不變，穿戴及攜帶裝備不變形。"
+    ),
+    ("Winter Wolf", "trait", "Pack Tactics"):(
+        "893e09b8b985a598191cb36d9f3999b0a2bf3d47624228f19b397518865148e7",
+        "集群戰術：若至少一名冬狼的盟友位於目標5呎內，而且該盟友未陷入失能，冬狼對該目標的攻擊檢定具有優勢。"
+    ),
+    ("Winter Wolf", "action", "Bite"):(
+        "276409b665af309d2dd8d1294b64ac253fca98cf796a971c5f552a9539c7ccfc",
+        "啃咬：近戰攻擊+6，觸及5呎；命中造成2d6+4（平均11）穿刺傷害。大型或更小生物直接陷入倒地。"
+    ),
+    ("Winter Wolf", "action", "Cold Breath {@recharge 5}"):(
+        "ce236fdd9aab59ebdf1b9bdfc3df98384b84cc32cf138cb4c403f5c94b974ca6",
+        "寒冷吐息（重充5–6）：15呎錐形範圍內每名生物進行體質豁免 DC12；失敗受到4d8（平均18）寒冷傷害，成功傷害減半。"
     ),
 }
 PREFIX = "繁中速查（SRD 5.2.1）｜"
