@@ -3,7 +3,7 @@
 Derived from System Reference Document 5.2.1 by Wizards of the Coast LLC, CC BY 4.0,
 https://www.dndbeyond.com/srd
 https://creativecommons.org/licenses/by/4.0/
-Additional source pages 266, 275, 282, 284, 286, 295, 297, 302, 305, 313–314, 316, 321–323, 329, 336–337, 341. Additional source pages 262, 282–283, 284–285, 309, 313, 326, 333, 339, 342, 343–344. Additional source pages 286–287, 295, 301, 307–308, 317, 343. Additional source pages 263, 271, 281, 289–290, 296, 302, 307, 312, 322, 329. Source pages 259, 261–262, 272, 278–279, 287–288, 290, 293, 297, 299, 309, 312, 320–321, 326–327, 342–343, 345–347, 351–352, 354, 357–358, 364:
+Additional source pages 258–259, 265–266, 272–275, 280, 284, 288, 292–293, 296, 305–306, 311–314, 320, 323, 332, 337, 341–342, 353. Additional source pages 266, 275, 282, 284, 286, 295, 297, 302, 305, 313–314, 316, 321–323, 329, 336–337, 341. Additional source pages 262, 282–283, 284–285, 309, 313, 326, 333, 339, 342, 343–344. Additional source pages 286–287, 295, 301, 307–308, 317, 343. Additional source pages 263, 271, 281, 289–290, 296, 302, 307, 312, 322, 329. Source pages 259, 261–262, 272, 278–279, 287–288, 290, 293, 297, 299, 309, 312, 320–321, 326–327, 342–343, 345–347, 351–352, 354, 357–358, 364:
 https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf
 Chinese summaries are original adaptations; original action name, English entries,
 roll tags, numeric fields and source identities are retained.
@@ -1179,6 +1179,366 @@ NOTES = {
     ("Wight", "action", "Life Drain"):(
         "612d65dddfffb27917f2e939667d4d7126b740b5c61738a13990b8181abdde64",
         "吸取生命：5呎內一名生物體質豁免DC13；失敗1d8+2（平均6）暗蝕傷害且生命值上限減少同等數值。被此攻擊殺死的類人生物24小時後化為受其控制的殭屍，除非復活或屍體被摧毀；同時最多控制12隻殭屍。"
+    ),
+    ("Air Elemental", "trait", "Air Form"):(
+        "08e6f21e4f539b4dffb382f98d4f94a322864a6b7d026dabee7760e1c4b83af6",
+        "氣態：可進入生物所在空間並停留；通過窄至1吋的空間不需額外移動力。"
+    ),
+    ("Air Elemental", "action", "Multiattack"):(
+        "a6ffba21e5c01b6fa38b6b4477d6d087b2940c9c05bb2c3245e169234551770f",
+        "多重攻擊：進行兩次雷鳴重擊。"
+    ),
+    ("Air Elemental", "action", "Thunderous Slam"):(
+        "a5992f3001e89cbecb460b2809cdd53c1731d1322a6cb72be3906ef48f2e7469",
+        "雷鳴重擊：近戰攻擊+8，觸及10呎；命中2d8+5（平均14）雷鳴傷害。"
+    ),
+    ("Air Elemental", "action", "Whirlwind {@recharge 4}"):(
+        "150ed20337645e12d373b3b231d63bbb2daa8cad8497a58c6932094672b9e595",
+        "旋風（充能4–6）：選自身空間內一名中型或更小生物，力量豁免DC13；失敗4d10+2（平均24）雷鳴傷害、直線推離至多20呎並倒地；成功僅半傷。"
+    ),
+    ("Black Pudding", "trait", "Amorphous"):(
+        "fe4ca68697facb53b680a5978569e8435c31558a11d54f40a8d502a4a227b3c0",
+        "無定形：通過窄至1吋的空間不需額外移動力。"
+    ),
+    ("Black Pudding", "trait", "Corrosive Form"):(
+        "a414b38ec9158b70e9c2b4a7a9c8249dfe104ecda2bfa08978a43e81ebc472ce",
+        "腐蝕形態：以近戰攻擊命中者受1d8（平均4）酸蝕傷害；造成傷害的非魔法彈藥立即毀壞。非魔法武器造成傷害且接觸本體後，攻擊檢定累積−1，達−5即摧毀；修補術可移除減值。1分鐘可腐蝕2呎非魔法木材或金屬。"
+    ),
+    ("Black Pudding", "trait", "Spider Climb"):(
+        "1d8b11a71f0e7868d7170c25fd8531b7c9193e02ac9bc2c72cd7bf3f7207ac67",
+        "蛛行：攀爬困難表面或天花板無需屬性檢定。"
+    ),
+    ("Black Pudding", "action", "Dissolving Pseudopod"):(
+        "226d27b34d3888284bf7f452a96d3b8e239d291e0d2c07f430764c16f22d714e",
+        "溶解偽足：近戰攻擊+5，觸及10呎；命中4d6+3（平均17）酸蝕傷害。目標穿戴的非魔法護甲提供AC減1，降至10即摧毀；修補術可移除減值。"
+    ),
+    ("Black Pudding", "reaction", "Split"):(
+        "b8ace2a1f109c56d0a6c7f8940fc2680d099510351f1ba5f7259d6634f9e1e83",
+        "分裂：大型或中型且HP至少10時，陷入重傷（Bloodied）狀態或受到閃電、揮砍傷害可用反應分裂成兩個小一級的黑布丁怪，各分原HP一半（向下取整），沿用其先攻。"
+    ),
+    ("Bulette", "action", "Multiattack"):(
+        "8975b52d7dccb7227638bafaef11373cc40685ba5a218b391da7417e6281526a",
+        "多重攻擊：進行兩次咬擊。"
+    ),
+    ("Bulette", "action", "Bite"):(
+        "531504e4e3d13245005b1021450365a9116e368ea12180b0c86f914b296752c6",
+        "咬擊：近戰攻擊+7，觸及5呎；命中2d12+4（平均17）穿刺傷害。"
+    ),
+    ("Bulette", "action", "Deadly Leap"):(
+        "1510e649b4b2ee4e7c1e6d36172cb21480b093d0e8b7e0e5889eb5241659fd3c",
+        "致命跳躍：花費5呎移動力，跳至15呎內有一名以上大型或更小生物的空間；該空間內每名生物敏捷豁免DC15。失敗3d12（平均19）鈍擊傷害並倒地；成功半傷，並被直線推離5呎。"
+    ),
+    ("Bulette", "bonus", "Leap"):(
+        "3a5f5cae610c96203bafe41e26aa3d82b2f3dfeeb753d51cf10cd3008cb7a9f6",
+        "跳躍：花費10呎移動力，跳至多30呎。"
+    ),
+    ("Chuul", "trait", "Amphibious"):(
+        "d5fdacbd9759da138a5155bf654cb0b074f01bc4558884c364d0ec49807a7829",
+        "兩棲：可在空氣與水中呼吸。"
+    ),
+    ("Chuul", "trait", "Sense Magic"):(
+        "bca2a20c2c6680fdeeadfa6d6133fdec37da694847df2fdc8cc3504a4d9ae5d0",
+        "感知魔法：偵測自身120呎內的魔法，其餘依 Detect Magic 法術運作，但此特性本身不是魔法。"
+    ),
+    ("Chuul", "action", "Multiattack"):(
+        "a439243e5efbd9d11fe51d7ac21de80bf880dacd0777f75f0147bab0edbe4873",
+        "多重攻擊：進行兩次鉗擊，並使用麻痺觸鬚。"
+    ),
+    ("Chuul", "action", "Pincer"):(
+        "5f63b3bd8b00962b3d16f3fc66132c289e4ed8280458f027d0c319f1cdc0328f",
+        "鉗擊：近戰攻擊+6，觸及10呎；命中1d10+4（平均9）鈍擊傷害。大型或更小生物被其中一隻鉗擒抱（逃脫DC14）。"
+    ),
+    ("Chuul", "action", "Paralyzing Tentacles"):(
+        "54a420346fc15196ef2648c4b384752bee07e3e5e77bc84de306b63a05ac88f4",
+        "麻痺觸鬚：選一名被自身擒抱的生物，體質豁免DC13；失敗中毒並麻痺，每回合結束重擲，成功解除，1分鐘後自動成功。"
+    ),
+    ("Commoner", "trait", "Training"):(
+        "0ad7fcaa472cfec6d1b8da23d572000d80cfb91edc11ec01519a9cdda48d122f",
+        "訓練：由GM選一項技能熟練；使用該技能的屬性檢定具有優勢。"
+    ),
+    ("Commoner", "action", "Club"):(
+        "f62c965edba19ae96c9a5724774077731b9a0a8dc6e05350b158b455bf3f6e39",
+        "木棒：近戰攻擊+2，觸及5呎；命中1d4（平均2）鈍擊傷害。"
+    ),
+    ("Doppelganger", "action", "Multiattack"):(
+        "1c08dab097119228f9264aaf19d9105a48dce2c6219120f0244707380743f329",
+        "多重攻擊：進行兩次重擊，若可使用則另用駭人面貌。"
+    ),
+    ("Doppelganger", "action", "Slam"):(
+        "a65bdbf811fd774887f06dc66d4353ef45c468de25730c381ec22a59ee48b250",
+        "重擊：近戰攻擊+6，觸及5呎；每場戰鬥第一輪的此攻擊具優勢；命中2d6+4（平均11）鈍擊傷害。"
+    ),
+    ("Doppelganger", "action", "Unsettling Visage {@recharge}"):(
+        "52f1c7a5fc022d7c806a434ef912bcb4b387a65e560d0881cda785227c650e99",
+        "駭人面貌（充能6）：自身15呎光環內能看見它的每名生物感知豁免DC12；失敗陷入恐懼，每回合結束重擲，成功解除，1分鐘後自動成功。"
+    ),
+    ("Doppelganger", "bonus", "Shape-Shift"):(
+        "fa65e3f8d9b67d0065b53d14079c108d7d59a42cb576b31a779eea2b6ed883be",
+        "變形：化為中型或小型類人生物，或恢復真身；除體型外數值不變，穿戴及攜帶裝備不變形。"
+    ),
+    ("Doppelganger", "spellcasting", "Read Thoughts"):(
+        "10f9e0bc0c6b70b1b02e8037dff0b8394b319c5c964ac0aa9891eb3701b2db41",
+        "讀心：以魅力施展 Detect Thoughts（DC12），不需任何施法成分。"
+    ),
+    ("Ettin", "action", "Multiattack"):(
+        "075549c19a1588c1f0a0776509ade5e3c8047df6e57aa9c6b48becd3d7494ec7",
+        "多重攻擊：進行一次戰斧攻擊及一次晨星錘攻擊。"
+    ),
+    ("Ettin", "action", "Battleaxe"):(
+        "7fb3c3841bc4301fd0df7e07bc727eb40aef5d077010fec8cada75ad3670a14f",
+        "戰斧：近戰攻擊+7，觸及5呎；命中2d8+5（平均14）揮砍傷害。大型或更小生物倒地。"
+    ),
+    ("Ettin", "action", "Morningstar"):(
+        "dfb1515cad77a9a7a9f5a19b9742a4ca570d2638e7f1b4bfda7a516263a4638d",
+        "晨星錘：近戰攻擊+7，觸及5呎；命中2d8+5（平均14）穿刺傷害；目標在自己下回合結束前的下一次攻擊檢定具劣勢。"
+    ),
+    ("Giant Scorpion", "action", "Multiattack"):(
+        "f5e7456e580e53bcf19b83c16119ebccc75a8443b3f06fd8a43f567cae3549e8",
+        "多重攻擊：進行兩次鉗擊與一次螫刺。"
+    ),
+    ("Giant Scorpion", "action", "Claw"):(
+        "dc1c18245115869290686558e917d703fe35603d87cf6d6903aa8a81e4447151",
+        "鉗擊：近戰攻擊+5，觸及5呎；命中1d6+3（平均6）鈍擊傷害，大型或更小生物被其中一隻鉗擒抱（逃脫DC13）。"
+    ),
+    ("Giant Scorpion", "action", "Sting"):(
+        "cfee2aa93b5a951b54dbbd1809d6cecad413f0a040eb69fae17cc1e8cada8526",
+        "螫刺：近戰攻擊+5，觸及5呎；命中1d8+3（平均7）穿刺及2d10（平均11）毒素傷害。"
+    ),
+    ("Gibbering Mouther", "trait", "Aberrant Ground"):(
+        "a3cc1aae2916c54ccebdf819c2e37aad8488d418ce61e78ceec47935a1637c5b",
+        "異常地面：以自身為中心的10呎光環內地面為困難地形。"
+    ),
+    ("Gibbering Mouther", "trait", "Gibbering"):(
+        "163dec50924825ac210c160148d7c3b6ed7bc04547d551323b5ec80673b3daf8",
+        "胡言亂語：未失能時喋喋不休；生物在其20呎內開始回合且它正在說話，感知豁免DC10。失敗擲1d8決定當回合：1–4無所作為；5–6不能用動作或附贈動作，將所有移動力用於隨機方向移動；7–8隨機近戰攻擊觸及內一名生物，無法攻擊則無所作為。"
+    ),
+    ("Gibbering Mouther", "action", "Bite"):(
+        "6d74950e9af38f2c6e8a39fa7934859273637ad17eb1a922af361537fd6520fa",
+        "咬擊：近戰攻擊+2，觸及5呎；命中2d6（平均7）穿刺傷害，中型或更小生物倒地。被這次攻擊降至0HP即死亡，屍體被吸收，僅留裝備。"
+    ),
+    ("Gibbering Mouther", "action", "Blinding Spittle {@recharge 5}"):(
+        "29ace7b6ce29165b35c8f378e2028cf16a31297576ff5b3fa97564931d834b6f",
+        "致盲唾液（充能5–6）：以30呎內一點為中心、半徑10呎球形範圍每名生物敏捷豁免DC10；失敗2d6（平均7）光耀傷害並目盲至怪物下個回合結束。"
+    ),
+    ("Gorgon", "action", "Gore"):(
+        "fb3f2bfc29c93a35e39ea49a0d96f8edb2714cd44b40ad649e88e18214ed4a56",
+        "角撞：近戰攻擊+8，觸及5呎；命中2d12+5（平均18）穿刺傷害。如果目標大型或更小，且命中前立即直線靠近至少20呎，目標倒地。"
+    ),
+    ("Gorgon", "action", "Petrifying Breath {@recharge 5}"):(
+        "5a923e75fa85fd9fa13672fc8b233babafeb53c862486e5339531c4655b0988b",
+        "石化吐息（充能5–6）：30呎錐形內每名生物體質豁免DC15；首次失敗束縛，下回合結束時仍束縛則重擲，成功解除，第二次失敗改成石化。"
+    ),
+    ("Gorgon", "bonus", "Trample"):(
+        "618b7505d27e0ef9cb65d0486ef2c8cf1463e972cfbf83cc376663ca8550c408",
+        "踐踏：5呎內一名倒地生物敏捷豁免DC16；失敗2d10+5（平均16）鈍擊傷害，成功半傷。"
+    ),
+    ("Grimlock", "action", "Bone Cudgel"):(
+        "5ee4e3f85b277d998a2038a3ba188faa6ea5f562b42eef04713435898e8df68d",
+        "骨棒：近戰攻擊+5，觸及5呎；命中1d6+3（平均6）鈍擊及1d4（平均2）心靈傷害。"
+    ),
+    ("Magmin", "trait", "Death Burst"):(
+        "8d866fc25ab2961239f9bce3bc144300cef76150e959c982e428c0f62fb21a87",
+        "死亡爆炸：死亡時自身10呎光環內每名生物敏捷豁免DC11，失敗2d6（平均7）火焰傷害，成功半傷。"
+    ),
+    ("Magmin", "action", "Touch"):(
+        "052c7789bb01c15fe6c9f31d48296ec350c71ac14427ac5946295a3584e359ae",
+        "灼熱觸碰：近戰攻擊+4，觸及5呎；命中2d4+2（平均7）火焰傷害；若目標為生物或未穿戴、未攜帶的可燃物，開始燃燒。"
+    ),
+    ("Magmin", "bonus", "Ignited Illumination"):(
+        "ab4f1764e28bc9ed8cbaeebc3165727de43e502d551f458073b946cf86df81b5",
+        "燃燒照明：可點燃自身或熄火；燃燒時半徑10呎明亮光照、再向外10呎微光。"
+    ),
+    ("Manticore", "action", "Multiattack"):(
+        "8e13d2ef238ddf934654c128421cefa951c2dc5f3e66bf3b50036691c3b98359",
+        "多重攻擊：進行三次撕裂或尾刺攻擊，可任意搭配。"
+    ),
+    ("Manticore", "action", "Rend"):(
+        "6f5ca28da6e8504862afca529039f1ee1ea211d35a97dd756d020ae75880c5c4",
+        "撕裂：近戰攻擊+5，觸及5呎；命中1d8+3（平均7）揮砍傷害。"
+    ),
+    ("Manticore", "action", "Tail Spike"):(
+        "94fde8c601eb17ed8a212a3be31a0f9c5ab28e5652abeb2e5c7198f7120413d2",
+        "尾刺：遠程攻擊+5，射程100/200呎；命中1d8+3（平均7）穿刺傷害。"
+    ),
+    ("Nightmare", "trait", "Confer Fire Resistance"):(
+        "35093f090ab484e10f33e2f44060375b2448da3840ae1028ee4340e66ed5b038",
+        "賦予火焰抗性：可讓騎乘自身的騎手獲得火焰傷害抗性。"
+    ),
+    ("Nightmare", "trait", "Illumination"):(
+        "ad926b48196e89689792c76c5ee2a9ae204701d1838589d2f44db60715f6693e",
+        "照明：半徑10呎明亮光照、再向外10呎微光。"
+    ),
+    ("Nightmare", "action", "Hooves"):(
+        "30e250f1174c588b75b65e8172cfb7e25861cf41471d41d4a1747495d158866a",
+        "蹄擊：近戰攻擊+6，觸及5呎；命中2d8+4（平均13）鈍擊及3d6（平均10）火焰傷害。"
+    ),
+    ("Nightmare", "action", "Ethereal Stride"):(
+        "8ca311a506e6f19b7e124bbfa36e69061edb8e402bb73568eb2adbe7c6234bf3",
+        "靈界穿行：自身和5呎內至多三名自願生物從物質位面傳送至靈界，或反向傳送。"
+    ),
+    ("Noble", "action", "Rapier"):(
+        "a8dd743aadabf06e8aefedaee7915154396c34d056e2d1a5546b76f1e8bcf367",
+        "刺劍：近戰攻擊+3，觸及5呎；命中1d8+1（平均5）穿刺傷害。"
+    ),
+    ("Noble", "reaction", "Parry"):(
+        "2e31b6ec4a8e81875d6f6efba5b643df6bd95d00c7ecf1e96ac24dbfd7df02a4",
+        "格擋：持武器時被近戰攻擊檢定命中，可用反應使對該次攻擊AC+2，可能使其未命中。"
+    ),
+    ("Otyugh", "action", "Multiattack"):(
+        "0fb3d8998be0362a6a22ad87a81146aee7a132f1aacc36e5467cce4aa7691c4d",
+        "多重攻擊：進行一次咬擊及兩次觸手攻擊。"
+    ),
+    ("Otyugh", "action", "Bite"):(
+        "0948664909eddb0a158b7a051f3dc1c21eccbdf1885ce19250aecd0aac93ee38",
+        "咬擊：近戰攻擊+6，觸及5呎；命中2d8+3（平均12）穿刺傷害並中毒。中毒目標每完成長休進行體質豁免DC15；失敗生命值上限減少1d10（平均5），中毒解除前不恢復；成功解除中毒。"
+    ),
+    ("Otyugh", "action", "Tentacle"):(
+        "97f73b7922a20080c22be3188babf5945d98c9cb5e4256db7223e01e306eb260",
+        "觸手：近戰攻擊+6，觸及10呎；命中2d8+3（平均12）穿刺傷害，中型或更小生物被兩條觸手中的一條擒抱（逃脫DC13）。"
+    ),
+    ("Otyugh", "action", "Tentacle Slam"):(
+        "1522739f83b859451459780c4c3f2038b47a80739b0ec0a11dc8fd45874a432d",
+        "觸手摔擊：每名被自身擒抱的生物進行體質豁免DC14；失敗3d8+3（平均16）鈍擊傷害並震懾至怪物下回合開始；成功僅半傷。"
+    ),
+    ("Pirate", "action", "Multiattack"):(
+        "11b081e3f888dfaab0e792848a7783309a9004c8efcd0ff565b46dcbf31a7d6e",
+        "多重攻擊：進行兩次匕首攻擊，其中一次可換成魅力風采。"
+    ),
+    ("Pirate", "action", "Dagger"):(
+        "e89f38007ab44c2b47b5038ffe4f4b596667eb7a09e04fac2fa68b7b91c09911",
+        "匕首：近戰或遠程攻擊+5，觸及5呎或射程20/60呎；命中1d4+3（平均5）穿刺傷害。"
+    ),
+    ("Pirate", "action", "Enthralling Panache"):(
+        "39e96bbba29b70b74b7ea45bb7f4fb419d22e4d911c4fd837fd1b0f46cc5f5ce",
+        "魅力風采：選30呎內一名可見生物，感知豁免DC12；失敗魅惑至海盜下回合開始。"
+    ),
+    ("Pirate Captain", "action", "Multiattack"):(
+        "e48a44efc93af00cd5fa84710ab8fcac0d1087d809ea8bd374d7ccb40d50e3e6",
+        "多重攻擊：進行三次刺劍或手槍攻擊，可任意搭配。"
+    ),
+    ("Pirate Captain", "action", "Rapier"):(
+        "b21e0e1d7585145f5d9a85f029d3baa7e1fc0512dcfb67949f47ed46be2824ba",
+        "刺劍：近戰攻擊+7，觸及5呎；命中2d8+4（平均13）穿刺傷害，海盜本回合結束前的下一次攻擊檢定具優勢。"
+    ),
+    ("Pirate Captain", "action", "Pistol"):(
+        "ea332d943914efd517efe61dbb36a2116a6178fec6f901a76e6614ea1f129123",
+        "手槍：遠程攻擊+7，射程30/90呎；命中2d10+4（平均15）穿刺傷害。"
+    ),
+    ("Pirate Captain", "bonus", "Captain's Charm"):(
+        "e446501e1434fc2f197db602ad8000336e9cdca7e3a51f63da45597734c5f366",
+        "船長魅惑：選30呎內一名可見生物，感知豁免DC14；失敗魅惑至船長下回合開始。"
+    ),
+    ("Pirate Captain", "reaction", "Riposte"):(
+        "d8c8e4c3bd742a41fbe9c3a59e8013b3543a24573ed4128934921e6f8f8ce88d",
+        "格擋反擊：持武器時被近戰攻擊檢定命中，用反應讓對該次攻擊AC+3，若使攻擊未命中且攻擊者在觸及內，以刺劍反擊一次。"
+    ),
+    ("Roper", "trait", "Spider Climb"):(
+        "86af97df6ebc689eae25b3724591c0414a78e918ccd9ade4cf5faa991425707d",
+        "蛛行：攀爬困難表面或天花板無需屬性檢定。"
+    ),
+    ("Roper", "action", "Multiattack"):(
+        "930fc4580529630aff12afccf2bb684673e791de4a809a790542a00f8e71fe01",
+        "多重攻擊：進行兩次觸手攻擊，使用收卷，再進行兩次咬擊。"
+    ),
+    ("Roper", "action", "Bite"):(
+        "39ce177d5c0362a0487ddd42cda3ecad4941161581a52db4cb446977277f559e",
+        "咬擊：近戰攻擊+7，觸及5呎；命中3d8+4（平均17）穿刺傷害。"
+    ),
+    ("Roper", "action", "Tentacle"):(
+        "b438d04f1832f7115031ed7f608937344256e06ef80c8eefb294f15bb3904822",
+        "觸手：近戰攻擊+7，觸及60呎；命中則被六條觸手之一擒抱（逃脫DC14），擒抱期間中毒。觸手可被摧毀（AC20、HP10、免疫毒素和心靈），摧毀即釋放目標，不傷本體，下回合開始時再生。"
+    ),
+    ("Roper", "action", "Reel"):(
+        "59d9ed3d0d20c6d3e4718f2b27fa48ba73c79d3bd324c21f54cba256aa873ce0",
+        "收卷：將每個被自身擒抱的生物直線拉近至多30呎。"
+    ),
+    ("Shambling Mound", "trait", "Lightning Absorption"):(
+        "dfff7a7d6c77fbd485d01b8b346246f72d777654c617ab2fe6c6c154f58b20c6",
+        "閃電吸收：受到閃電傷害時恢復等於該傷害量的生命值。"
+    ),
+    ("Shambling Mound", "action", "Multiattack"):(
+        "b2e6ff9c13c50d5fe8bc9dad7f50fdf7d2cb561f42138df430f1597ece16baff",
+        "多重攻擊：進行三次帶電藤鬚攻擊，可替換其中一次為吞噬。"
+    ),
+    ("Shambling Mound", "action", "Charged Tendril"):(
+        "d834d51cc4cd5ab022264ec56e3e26f3fda434914f2bda57b2c056bf8bffa644",
+        "帶電藤鬚：近戰攻擊+7，觸及10呎；命中1d6+4（平均7）鈍擊及2d4（平均5）閃電傷害，中型或更小生物直線被拉近5呎。"
+    ),
+    ("Shambling Mound", "action", "Engulf"):(
+        "c7941bbadd26617e70dd59bd08438900912af211866d89ff82a991a28e444072",
+        "吞噬：5呎內一名中型或更小生物力量豁免DC15；失敗拉入自身空間並擒抱（逃脫DC14），期間目盲、束縛且目標每回合開始受3d6（平均10）閃電傷害；自身移動時帶著目標不需額外移動力，最多擒抱一人。"
+    ),
+    ("Tough", "trait", "Pack Tactics"):(
+        "71f6eaab3b8ee05e0993de226a890a0a6d5dd3e095a6c20c92bcb2c508abc6ae",
+        "集群戰術：目標5呎內有至少一名未失能盟友時，對目標攻擊檢定具優勢。"
+    ),
+    ("Tough", "action", "Mace"):(
+        "f0d7539856b762b005dee6be860c6c77724d70af421b95c39b4efca609511fa8",
+        "硬頭錘：近戰攻擊+4，觸及5呎；命中1d6+2（平均5）鈍擊傷害。"
+    ),
+    ("Tough", "action", "Heavy Crossbow"):(
+        "e6bbb523b5acd79a06db3e61260e887dee030956daf6747f5537d7ba0f801063",
+        "重弩：遠程攻擊+3，射程100/400呎；命中1d10+1（平均6）穿刺傷害。"
+    ),
+    ("Tough Boss", "trait", "Pack Tactics"):(
+        "71f6eaab3b8ee05e0993de226a890a0a6d5dd3e095a6c20c92bcb2c508abc6ae",
+        "集群戰術：目標5呎內有至少一名未失能盟友時，對目標攻擊檢定具優勢。"
+    ),
+    ("Tough Boss", "action", "Multiattack"):(
+        "aef1128f8f49280244c35f56eebf0e559fe243a579198d3a20a136df97608f54",
+        "多重攻擊：進行兩次戰錘或重弩攻擊，可任意搭配。"
+    ),
+    ("Tough Boss", "action", "Warhammer"):(
+        "b5d0edf0d9562c3270069d82916176b577d34a85cb60f191f22935223e82ddb1",
+        "戰錘：近戰攻擊+5，觸及5呎；命中2d8+3（平均12）鈍擊傷害；大型或更小生物被直線推離至多10呎。"
+    ),
+    ("Tough Boss", "action", "Heavy Crossbow"):(
+        "456e7b87f99cb986989127e867ebc8b45a196c3d4b769826fe0bf66f2fc15321",
+        "重弩：遠程攻擊+4，射程100/400呎；命中2d10+2（平均13）穿刺傷害。"
+    ),
+    ("Water Elemental", "trait", "Freeze"):(
+        "c672d661cc10038c5947b1862da2d187f773e006bbbaff27d209e10b3914763f",
+        "凝凍：受到寒冷傷害時，速度下降20呎至自身下回合結束。"
+    ),
+    ("Water Elemental", "trait", "Water Form"):(
+        "499c00019a4e1f87354c3c709d031e0330e0a7eccb6c554e50d5246dd872bdde",
+        "水態：可進入敵人空間並停留；通過窄至1吋的空間無需額外移動力。"
+    ),
+    ("Water Elemental", "action", "Multiattack"):(
+        "8db66d5f0238f492de10a25bda660844c96ca29a2c63bc793cbf44914ef8cca3",
+        "多重攻擊：進行兩次重擊。"
+    ),
+    ("Water Elemental", "action", "Slam"):(
+        "e9f6c3dfd551b600d2999d354751564a88265808872d09ed1a7d9c3004f3a5eb",
+        "重擊：近戰攻擊+7，觸及5呎；命中2d8+4（平均13）鈍擊傷害；中型或更小生物倒地。"
+    ),
+    ("Water Elemental", "action", "Whelm {@recharge 4}"):(
+        "18bc044e75331baefa5770f1a2adbfc8565b98cc404faad2dfb3be40d420c3e1",
+        "淹沒（充能4–6）：自身空間內每名生物力量豁免DC15；失敗4d8+4（平均22）鈍擊傷害，大型或更小生物被擒抱（逃脫DC14）。期間束縛、不能水下呼吸者窒息，在元素每回合開始時，受困者受到2d8（平均9）鈍擊傷害；最多一名大型或兩名中型及更小。5呎內生物可用動作進行力量（運動）DC14拉出一名受困者。成功僅半傷。"
+    ),
+    ("Will-o'-Wisp", "trait", "Ephemeral"):(
+        "918f1df6b3c53fbaa9380a9067a2f84cbe6755b447f731781a8c9d9fb1eebe2f",
+        "虛無：無法穿戴或攜帶物品。"
+    ),
+    ("Will-o'-Wisp", "trait", "Illumination"):(
+        "7427d7ca98b19b205128fe2ec5872203d8744ee9d8f3467cf187faee14a18f1f",
+        "照明：半徑20呎明亮光照、再向外20呎微光。"
+    ),
+    ("Will-o'-Wisp", "trait", "Incorporeal Movement"):(
+        "a2f9276d6ef2d8e28b11b40db86a63e6be61d2f7ff90bcf0c6c98e7d2ab4523a",
+        "無形移動：穿過生物和物體時視為困難地形；回合結束時在物體內，自己受1d10（平均5）力場傷害。"
+    ),
+    ("Will-o'-Wisp", "action", "Shock"):(
+        "0e5f61b25ac4838e8e5ae5b9fedcab38c1ba428edee38bc2f0b638394dca420b",
+        "電擊：近戰攻擊+4，觸及5呎；命中2d8+2（平均11）閃電傷害。"
+    ),
+    ("Will-o'-Wisp", "bonus", "Consume Life"):(
+        "7c6898cec8f9fa296ac116539b56e45a0b1317f9a4eb8ae74ef65e34a466a4cf",
+        "吞噬生命：選5呎內一名可見且HP為0的活生物，體質豁免DC10；失敗死亡，鬼火恢復3d6（平均10）生命值。"
+    ),
+    ("Will-o'-Wisp", "bonus", "Vanish"):(
+        "c1282d10ee364562bf57860a4709de33af7cc5091d437ba720de4d068bb72e11",
+        "消失：鬼火及其光變為隱形至專注結束；攻擊檢定或使用吞噬生命後立即提前結束。"
     ),
 }
 PREFIX = "繁中速查（SRD 5.2.1）｜"
