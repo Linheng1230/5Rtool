@@ -6,7 +6,7 @@ from pathlib import Path
 import hashlib,json,re,shutil,tarfile
 from collections import Counter
 from sync_creator_spell_labels import project
-from sync_srd_monster_action_zh import project_monsters, ATTRIBUTION
+from sync_srd_monster_action_zh import project_monsters, ATTRIBUTION, project_monster_spell_labels
 R=Path(__file__).resolve().parent
 P=R/"private-data"
 SRC=P/"cloudflare-main-candidate"
@@ -89,7 +89,9 @@ for k,v in zip((spell_key,index_key,link_key),project(spell_data,search_data,lin
 # Native SRD-only bilingual notes; do not replace original action rules or import private bodies.
 monster_key="data/bestiary/bestiary-xmm.json"
 monster_data=json.loads((OUT/monster_key).read_text(encoding="utf-8-sig"))
-write(monster_key,json.dumps(project_monsters(monster_data),ensure_ascii=False,separators=(",",":")))
+monster_data=project_monsters(monster_data)
+monster_data=project_monster_spell_labels(monster_data,spell_data,link_data)
+write(monster_key,json.dumps(monster_data,ensure_ascii=False,separators=(",",":")))
 write("licenses/srd-5.2.1-monster-zh.txt",ATTRIBUTION)
 # Localized legendary shared-pool header in the matched native renderer.
 # Derive the exact permitted names from the already-pinned 77 legendary action notes.

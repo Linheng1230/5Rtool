@@ -5308,3 +5308,70 @@ def project_monsters(data):
             assert source_digest(entries)==pin,(name,ability,"upstream prose changed")
             entries.append(note)
     return data
+
+
+def project_monster_spell_labels(data, spells, links):
+    """Localize only reviewed spellcasting-note names using the native XPHB identity contract."""
+    import re
+    from urllib.parse import unquote
+
+    rows = spells["spell"]
+    refs = list(links["entries"].values())
+    assert len(rows) == len(refs) == 391
+    canonical = {}
+    for ref in refs:
+        name, zh = ref["name"], ref["nameZh"]
+        assert ref["source"] == "XPHB" and ref["edition"] == "2024"
+        assert name not in canonical and isinstance(zh, str) and zh.strip(), name
+        assert unquote(ref["hash"]) == name.lower() + "_xphb", name
+        matches = [s for s in rows if (s["source"], s["name"]) == ("XPHB", name)]
+        assert len(matches) == 1 and matches[0]["nameZh"] == zh, name
+        canonical[name] = zh
+
+    # Longest exact English whole spell name; not substring replacement. Chinese
+    # Unicode adjacent text is permitted, Latin identifier substrings are not.
+    ordered_names = sorted(canonical, key=lambda name: (-len(name), name))
+    spell_name = re.compile(r"(?<![A-Za-z])(?:" + "|".join(map(re.escape, ordered_names)) + r")(?![A-Za-z])")
+    tag_pattern = re.compile(r"\{@spell ([^|}]+)(?:\|([^|}]+))?(?:\|[^}]*)?\}")
+    total = changed = references = bilingual = 0
+    used = set()
+    for (name, kind, ability), (pin, summary) in NOTES.items():
+        if kind != "spellcasting":
+            continue
+        total += 1
+        monsters = [m for m in data["monster"] if (m["source"], m["name"]) == ("XMM", name)]
+        assert len(monsters) == 1 and monsters[0].get("srd52") is True, name
+        matches = [x for x in monsters[0]["spellcasting"] if x["name"] == ability]
+        assert len(matches) == 1, (name, ability)
+        record = matches[0]
+        entries = record["headerEntries"]
+        # Only the source-pinned appended note is eligible. The original spell
+        # tags, targeting exceptions, usage limits and other fields stay untouched.
+        original = {**record, "headerEntries": entries[:-1]}
+        assert digest(original) == pin, (name, ability, "native spellcasting source changed")
+        tags = tag_pattern.findall(json.dumps(original, ensure_ascii=False))
+        assert tags and all(source == "XPHB" and spell in canonical for spell, source in tags), (name, ability)
+        permitted = {spell for spell, _ in tags}
+        old_note = PREFIX + summary
+        def localized(match):
+            nonlocal references, bilingual
+            spell = match.group()
+            assert spell in permitted, (name, ability, spell, "summary name lacks exact native XPHB reference")
+            zh = canonical[spell]
+            i, j = match.span()
+            # Retain already-canonical explicit bilingual labels exactly. Never
+            # duplicate an existing translation or relabel a near substring.
+            if i > 0 and old_note[i-1] == "（" and old_note[j:j+1] == "）":
+                assert old_note[:i-1].endswith(zh), (name, ability, spell, "bilingual label drift")
+                bilingual += 1
+                return spell
+            references += 1
+            used.add(spell)
+            return zh
+        new_note = spell_name.sub(localized, old_note)
+        changed += new_note != old_note
+        assert entries[-1] in (old_note, new_note), (name, ability, "unexpected note")
+        entries[-1] = new_note
+    assert (total, changed, references, len(used), bilingual) == (86, 79, 367, 115, 10)
+    return data
+
