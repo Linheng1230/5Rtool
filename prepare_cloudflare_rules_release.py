@@ -119,6 +119,31 @@ legend_full=legend_full_bytes.decode("utf-8")
 legend_full_anchor="\t_getCommonHtmlParts_legendaryActions ({mon, entsLegendaryAction}) {\n\t\tif (!entsLegendaryAction?.length) return \"\";\n\t\tconst ptHeader = Renderer.monster.getLegendaryActionIntro(mon, {styleHint: this._style});\n\t\treturn `${this._getRenderedSectionHeader({mon, title: \"Legendary Actions\", prop: \"legendary\"})}"
 legend_full=legend_replace_once(legend_full,legend_full_anchor,legend_full_anchor.replace('title: "Legendary Actions"',"title: Renderer.monster.isSrdLegendaryZh(mon) ? \"傳奇動作\" : \"Legendary Actions\"",1))
 write(legend_full_key,legend_full)
+
+# Localize only section headings on existing source-pinned XMM SRD cards.
+# The unchanged upstream runtime hashes were already verified above.
+monster_zh_names=sorted({name for name,_,_ in NOTES})
+assert len(monster_zh_names)==329 and len(NOTES)==1317
+monster_zh_predicate="\tstatic isSrdMonsterAbilityZh (mon) {\n\t\tif (mon?.source !== \"XMM\" || mon.srd52 !== true || !__VERIFIED_SRD_NAMES__.includes(mon.name)) return false;\n\t\treturn [\"trait\", \"action\", \"bonus\", \"reaction\", \"legendary\", \"spellcasting\"].some(k => Array.isArray(mon[k]) && mon[k].some(it => (k === \"spellcasting\" ? it.headerEntries : it.entries)?.some(e => typeof e === \"string\" && e.startsWith(\"繁中速查（SRD 5.2.1）｜\"))));\n\t}\n\n".replace("__VERIFIED_SRD_NAMES__",json.dumps(monster_zh_names,ensure_ascii=False,separators=(",",":")))
+legend_renderer=legend_replace_once(legend_renderer,legend_anchor,monster_zh_predicate+legend_anchor)
+monster_compact_anchor="\t_getHtmlParts_traits ({mon, renderer, entsTrait}) {\n\t\treturn Renderer.monster.getCompactRenderedStringSection({\n\t\t\tent: {...mon, trait: entsTrait},\n\t\t\trenderer,\n\t\t\ttitle: \"Traits\",\n\t\t\tkey: \"trait\","
+legend_renderer=legend_replace_once(legend_renderer,monster_compact_anchor,monster_compact_anchor.replace("title: \"Traits\"","title: Renderer.monster.isSrdMonsterAbilityZh(mon) ? \"特性\" : \"Traits\"",1))
+monster_full_anchor="\t_getHtmlParts_traits ({mon, entsTrait}) {\n\t\treturn `${entsTrait?.length ? `${this._getRenderedSectionHeader({mon, title: \"Traits\", prop: \"trait\"})}"
+legend_full=legend_replace_once(legend_full,monster_full_anchor,monster_full_anchor.replace("title: \"Traits\"","title: Renderer.monster.isSrdMonsterAbilityZh(mon) ? \"特性\" : \"Traits\"",1))
+monster_compact_anchor="\t_getCommonHtmlParts_actions ({mon, renderer, entsAction}) {\n\t\treturn Renderer.monster.getCompactRenderedStringSection({\n\t\t\tent: {...mon, action: entsAction},\n\t\t\trenderer,\n\t\t\ttitle: \"Actions\",\n\t\t\tkey: \"action\","
+legend_renderer=legend_replace_once(legend_renderer,monster_compact_anchor,monster_compact_anchor.replace("title: \"Actions\"","title: Renderer.monster.isSrdMonsterAbilityZh(mon) ? \"動作\" : \"Actions\"",1))
+monster_full_anchor="\t_getCommonHtmlParts_actions ({mon, entsAction}) {\n\t\treturn `${entsAction?.length ? `${this._getRenderedSectionHeader({mon, title: \"Actions\", prop: \"action\"})}"
+legend_full=legend_replace_once(legend_full,monster_full_anchor,monster_full_anchor.replace("title: \"Actions\"","title: Renderer.monster.isSrdMonsterAbilityZh(mon) ? \"動作\" : \"Actions\"",1))
+monster_compact_anchor="\t_getCommonHtmlParts_bonusActions ({mon, renderer, entsBonusAction}) {\n\t\treturn Renderer.monster.getCompactRenderedStringSection({\n\t\t\tent: {...mon, bonus: entsBonusAction},\n\t\t\trenderer,\n\t\t\ttitle: \"Bonus Actions\",\n\t\t\tkey: \"bonus\","
+legend_renderer=legend_replace_once(legend_renderer,monster_compact_anchor,monster_compact_anchor.replace("title: \"Bonus Actions\"","title: Renderer.monster.isSrdMonsterAbilityZh(mon) ? \"附贈動作\" : \"Bonus Actions\"",1))
+monster_full_anchor="\t_getCommonHtmlParts_bonusActions ({mon, entsBonusAction}) {\n\t\treturn `${entsBonusAction?.length ? `${this._getRenderedSectionHeader({mon, title: \"Bonus Actions\", prop: \"bonus\"})}"
+legend_full=legend_replace_once(legend_full,monster_full_anchor,monster_full_anchor.replace("title: \"Bonus Actions\"","title: Renderer.monster.isSrdMonsterAbilityZh(mon) ? \"附贈動作\" : \"Bonus Actions\"",1))
+monster_compact_anchor="\t_getCommonHtmlParts_reactions ({mon, renderer, entsReaction}) {\n\t\treturn Renderer.monster.getCompactRenderedStringSection({\n\t\t\tent: {...mon, reaction: entsReaction},\n\t\t\trenderer,\n\t\t\ttitle: \"Reactions\",\n\t\t\tkey: \"reaction\","
+legend_renderer=legend_replace_once(legend_renderer,monster_compact_anchor,monster_compact_anchor.replace("title: \"Reactions\"","title: Renderer.monster.isSrdMonsterAbilityZh(mon) ? \"反應\" : \"Reactions\"",1))
+monster_full_anchor="\t_getCommonHtmlParts_reactions ({mon, entsReaction}) {\n\t\treturn `${entsReaction?.length ? `${this._getRenderedSectionHeader({mon, title: \"Reactions\", prop: \"reaction\"})}"
+legend_full=legend_replace_once(legend_full,monster_full_anchor,monster_full_anchor.replace("title: \"Reactions\"","title: Renderer.monster.isSrdMonsterAbilityZh(mon) ? \"反應\" : \"Reactions\"",1))
+write(legend_renderer_key,legend_renderer)
+write(legend_full_key,legend_full)
 # Public upstream licenses from the already-reviewed release; original MIT
 # and Ace/polylabel/tinyqueue notices remain present.
 # Tracked notices are LF-canonical; Windows autocrlf must not change release bytes.
