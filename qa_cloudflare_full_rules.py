@@ -25,10 +25,19 @@ try:
  a=src.index('   call("Page.navigate",{"url":base})');b=src.index('   result["errors"]=errors',a)
  n=r'''
    def nav(path,expr,t=20):
-    call("Page.navigate",{"url":base+path})
     p="/"+path.split("#")[0].split("?")[0]
     choices=[p,p.removesuffix(".html")]
-    return wait("location.origin==="+json.dumps(base.rstrip("/"))+" && "+json.dumps(choices)+".includes(location.pathname)&&document.readyState==='complete'&&("+expr+")",t)
+    fragment=path.split("#",1)[1] if "#" in path else ""
+    is_monster=p in ("/bestiary.html","/bestiary") and fragment.endswith("_xmm")
+    same=bool(is_monster and ev("location.origin==="+json.dumps(base.rstrip("/"))+" && "+json.dumps(choices)+".includes(location.pathname)&&document.readyState==='complete'"))
+    if same:ev("location.hash="+json.dumps(fragment)+";true")
+    else:call("Page.navigate",{"url":base+path})
+    hash_check="&&decodeURIComponent(location.hash.slice(1)).toLowerCase()===decodeURIComponent("+json.dumps(fragment)+").toLowerCase()" if is_monster else ""
+    if is_monster:
+     monster_name=fragment[:-4]
+     title_expr="&&(()=>{const t=document.querySelector('#pagecontent .ve-stats__h-name')?.innerText.trim().toLowerCase()||'';const n=decodeURIComponent("+json.dumps(monster_name)+").toLowerCase();return t===n||(t.endsWith(' '+n)&&!/\\w/.test(t.slice(0,-n.length)))})()"
+     hash_check+=title_expr
+    return wait("location.origin==="+json.dumps(base.rstrip("/"))+" && "+json.dumps(choices)+".includes(location.pathname)&&document.readyState==='complete'"+hash_check+"&&("+expr+")",t)
    checks["home"]=nav("5rtools.html","!!document.querySelector('#reference-native-home') && !!document.querySelector('#publication-scope')")
    checks["icons"]=ev("Array.from(document.querySelectorAll('#reference-native-home .home__icn-page')).filter(x=>x.getClientRects().length).every(x=>getComputedStyle(x,'::before').content!=='none'&&getComputedStyle(x).fontFamily.includes('Font Awesome 6 Free'))") is True
    checks["books"]=nav("books.html","document.querySelectorAll('a[href^=\"book.html#\"]').length>=61")
@@ -273,6 +282,7 @@ try:
    ev("window.__qaScalerGlobals=[globalThis.ScaleCreature,globalThis.ScaleSpellSummonedCreature,globalThis.ScaleClassSummonedCreature];delete globalThis.ScaleCreature;delete globalThis.ScaleSpellSummonedCreature;delete globalThis.ScaleClassSummonedCreature;true")
    checks["nativeScalerIndependent"]=nav("bestiary.html#green%20hag_xmm","document.querySelector('#pagecontent')?.innerText.includes('Green Hag') && !!document.querySelector('#btn-scale-cr')",25)
    ev("[globalThis.ScaleCreature,globalThis.ScaleSpellSummonedCreature,globalThis.ScaleClassSummonedCreature]=window.__qaScalerGlobals;delete window.__qaScalerGlobals;true")
+   checks["explicitFilterDependency"]=ev("new Promise(async ok=>{const v=globalThis.PageFilterBase;delete globalThis.PageFilterBase;try{const m=await import('./js/filter-bestiary.js?qa-dependency=1');ok(typeof m.PageFilterBestiary==='function'&&typeof m.ListSyntaxBestiary==='function')}catch(e){console.error(String(e));ok(false)}finally{globalThis.PageFilterBase=v}})")
    checks["placeholder"]=ev("new Promise(ok=>{const i=new Image;i.onload=()=>ok(i.naturalWidth>0);i.onerror=()=>ok(false);i.src='img/covers/XPHB.webp'})") is True
    checks["allRuleLinks"]=ev("fetch('rule-links.json').then(r=>r.json()).then(m=>Object.keys(m.entries).length===391)") is True
    call("Page.navigate",{"url":base+"rules-link.html?edition=2024&kind=spell&id=fire-bolt"})

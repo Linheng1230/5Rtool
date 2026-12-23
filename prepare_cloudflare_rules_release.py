@@ -63,7 +63,19 @@ assert sha(scaler_bytes)=="6b346e09ac01194b8a4df3602cc5b409d591c9334b17d85ee296e
 scaler_imports=(b'import {ScaleCreature} from "./scalecreature/scalecreature-scaler-cr.js";\n'
  b'import {ScaleSpellSummonedCreature} from "./scalecreature/scalecreature-scaler-summon-spell.js";\n'
  b'import {ScaleClassSummonedCreature} from "./scalecreature/scalecreature-scaler-summon-class.js";\n')
-write(scaler_key,scaler_imports+scaler_bytes)
+# Make page-filter dependencies explicit as well. A repeated real public navigation
+# exposed PageFilterBase/PageFilterBestiary initialization failures. The classic
+# script's behavior is retained, with native classes exported/imported directly.
+filter_key="js/filter-bestiary.js"
+filter_bytes=(OUT/filter_key).read_bytes()
+assert sha(filter_bytes)=="7846bfdcdc5bf8fd26085339246ba3df537703f4e4f65e87e04cfd8ee53e26d8", "Review changed native bestiary filter before projecting module dependencies"
+filter_imports=(b'import "./filter.js";\n'
+ b'import "./filter-common.js";\n'
+ b'import {PageFilterBase} from "./filter/filter-page-filter-base.js";\n'
+ b'import {ModalFilterBase} from "./filter/filter-modal-filter-base.js";\n')
+write(filter_key,filter_imports+filter_bytes+b'\nexport {PageFilterBestiary, ModalFilterBestiary, ListSyntaxBestiary};\n')
+write(scaler_key,scaler_imports+b'import {PageFilterBestiary, ListSyntaxBestiary} from "./filter-bestiary.js";\n'+scaler_bytes)
+
 # Source-qualified display correction in the existing release projection.
 # All input hashes were verified above; the final manifest hashes the corrected output.
 spell_key="data/spells/spells-xphb.json"
@@ -140,6 +152,12 @@ for f in OUT.rglob("*.html"):
  s=re.sub(r'<link\b[^>]*\brel=["\'](?:icon|apple-touch-icon|mask-icon|manifest|search)["\'][^>]*>','',s,flags=re.I)
  s=re.sub(r'<meta\b[^>]*\bname=["\']msapplication-config["\'][^>]*>','',s,flags=re.I)
  s=s.replace("</head>",'<link rel="icon" href="data:,">\n</head>',1)
+ if f.name=="bestiary.html" and f.parent==OUT:
+  # Imported once through the bestiary ES module (rather than independently).
+  for script_name in ("filter-common.js","filter-bestiary.js"):
+   tag=f'<script type="text/javascript" defer src="js/{script_name}"></script>'
+   assert s.count(tag)==1, script_name
+   s=s.replace(tag,"",1)
  if f.name in ("index.html","5rtools.html","5etools.html"):
   note='<div class="container ve-small ve-py-2" id="publication-scope">完整原生規則資料（2014／2024）。目前部分正文仍為英文；原版圖資、地圖、音效與 PDF 未發布，圖示使用開源免費版。<a href="books.html">規則書與擴充</a>｜<a href="adventures.html">冒險劇本</a>｜<a href="https://linheng1230.github.io/TRPG_playercheet/">角色建立器</a></div>'
   s=s.replace("</header>","</header>"+note,1)
