@@ -20,8 +20,8 @@ for (name,kind,ability),(_,summary) in NOTES.items():
         action[field][-1]=legacy_note
     elif original_action[field][-1]!=PREFIX+summary:
         action[field].pop()
-assert len(NOTES)==819
-assert len({name for name,_,_ in NOTES})==225
+assert len(NOTES)==1317
+assert len({name for name,_,_ in NOTES})==329
 assert restored==original
 assert len(original["monster"])==503
 # Same-named 2014 entries present in fixtures would be untouched.
@@ -43,6 +43,31 @@ next(x for x in fanatic["spellcasting"] if x["name"]=="Spellcasting")["daily"]["
 try: project_monsters(spell_drift)
 except AssertionError: pass
 else: raise AssertionError("Changed spell list accepted")
+# Legendary arrays use the same source pins as actions. Legendary spells pin
+# the entire spell record, including displayAs and the usage map.
+assert sum(kind=="legendary" for _,kind,_ in NOTES)==77
+legendary_spell_rows=[a for r in candidate["monster"] if r.get("source")=="XMM" and r.get("srd52") is True for a in r.get("spellcasting",[]) if a.get("displayAs")=="legendary"]
+assert len(legendary_spell_rows)==5 and all(PREFIX in str(a) for a in legendary_spell_rows)
+legend_drift=copy.deepcopy(original)
+dragon=next(r for r in legend_drift["monster"] if r["name"]=="Adult Black Dragon" and r["source"]=="XMM")
+next(a for a in dragon["legendary"] if a["name"]=="Cloud of Insects")["entries"][0]+=" changed"
+try: project_monsters(legend_drift)
+except AssertionError: pass
+else: raise AssertionError("Changed legendary source accepted")
+legend_spell_drift=copy.deepcopy(original)
+dragon=next(r for r in legend_spell_drift["monster"] if r["name"]=="Adult White Dragon" and r["source"]=="XMM")
+next(a for a in dragon["spellcasting"] if a["name"]=="Frightful Presence")["legendary"]["1"].append("unverified")
+try: project_monsters(legend_spell_drift)
+except AssertionError: pass
+else: raise AssertionError("Changed legendary spell source accepted")
+# Only the two known upstream discrepancies may remain without notes.
+remaining=[]
+for r in candidate["monster"]:
+    if r.get("source")!="XMM" or r.get("srd52") is not True: continue
+    for field in ("trait","action","bonus","reaction","spellcasting","legendary"):
+        for a in r.get(field,[]):
+            if PREFIX not in str(a): remaining.append((r["name"],field,a["name"]))
+assert sorted(remaining)==sorted([("Axe Beak","action","Beak"),("Psychic Gray Ooze","trait","Amorphous"),("Psychic Gray Ooze","action","Pseudopod"),("Psychic Gray Ooze","action","Psychic Crush"),("Psychic Gray Ooze","reaction","Mind Corrosion")]),remaining
 legacy_zh=copy.deepcopy(candidate)
 acid=next(x for x in legacy_zh["monster"] if x["name"]=="Ankheg" and x["source"]=="XMM")
 bite=next(x for x in acid["action"] if x["name"]=="Bite")
