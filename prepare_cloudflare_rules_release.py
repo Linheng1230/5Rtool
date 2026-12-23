@@ -54,6 +54,16 @@ for k,h in m.items():
    write(k,json.dumps(v,ensure_ascii=False,separators=(",",":")));data_counts["reference_overlay_filtered"]+=1
   else:write(k,(SRC/k).read_bytes())
  else:write(k,(SRC/k).read_bytes())
+# Bestiary is an ES module. Bind its three scaler dependencies explicitly rather
+# than depending on the separately-loaded global shim during hash navigation.
+# This fixes a reproduced ScaleCreature ReferenceError on the native card view.
+scaler_key="js/bestiary.js"
+scaler_bytes=(OUT/scaler_key).read_bytes()
+assert sha(scaler_bytes)=="6b346e09ac01194b8a4df3602cc5b409d591c9334b17d85ee296eb161ef810f2", "Review changed native bestiary runtime before projecting scaler imports"
+scaler_imports=(b'import {ScaleCreature} from "./scalecreature/scalecreature-scaler-cr.js";\n'
+ b'import {ScaleSpellSummonedCreature} from "./scalecreature/scalecreature-scaler-summon-spell.js";\n'
+ b'import {ScaleClassSummonedCreature} from "./scalecreature/scalecreature-scaler-summon-class.js";\n')
+write(scaler_key,scaler_imports+scaler_bytes)
 # Source-qualified display correction in the existing release projection.
 # All input hashes were verified above; the final manifest hashes the corrected output.
 spell_key="data/spells/spells-xphb.json"
