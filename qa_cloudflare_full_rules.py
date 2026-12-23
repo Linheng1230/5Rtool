@@ -37,7 +37,13 @@ try:
      monster_name=fragment[:-4]
      title_expr="&&(()=>{const t=document.querySelector('#pagecontent .ve-stats__h-name')?.innerText.trim().toLowerCase()||'';const n=decodeURIComponent("+json.dumps(monster_name)+").toLowerCase();return t===n||(t.endsWith(' '+n)&&!/\\w/.test(t.slice(0,-n.length)))})()"
      hash_check+=title_expr
-    return wait("location.origin==="+json.dumps(base.rstrip("/"))+" && "+json.dumps(choices)+".includes(location.pathname)&&document.readyState==='complete'"+hash_check+"&&("+expr+")",t)
+    ok=wait("location.origin==="+json.dumps(base.rstrip("/"))+" && "+json.dumps(choices)+".includes(location.pathname)&&document.readyState==='complete'"+hash_check+"&&("+expr+")",t)
+    if is_monster:
+     if not ok:print("NATIVE_CARD_MISMATCH",path,ev("JSON.stringify({hash:location.hash,title:document.querySelector('#pagecontent .ve-stats__h-name')?.innerText})"))
+     # The native hash event updates both card and separate encounter/filter lists.
+     # Give that UI a normal human-scale interval before the next QA selection.
+     time.sleep(.2)
+    return ok
    checks["home"]=nav("5rtools.html","!!document.querySelector('#reference-native-home') && !!document.querySelector('#publication-scope')")
    checks["icons"]=ev("Array.from(document.querySelectorAll('#reference-native-home .home__icn-page')).filter(x=>x.getClientRects().length).every(x=>getComputedStyle(x,'::before').content!=='none'&&getComputedStyle(x).fontFamily.includes('Font Awesome 6 Free'))") is True
    checks["books"]=nav("books.html","document.querySelectorAll('a[href^=\"book.html#\"]').length>=61")
