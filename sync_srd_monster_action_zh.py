@@ -3,7 +3,7 @@
 Derived from System Reference Document 5.2.1 by Wizards of the Coast LLC, CC BY 4.0,
 https://www.dndbeyond.com/srd
 https://creativecommons.org/licenses/by/4.0/
-Additional source pages 262, 282–283, 284–285, 309, 313, 326, 333, 339, 342, 343–344. Additional source pages 286–287, 295, 301, 307–308, 317, 343. Additional source pages 263, 271, 281, 289–290, 296, 302, 307, 312, 322, 329. Source pages 259, 261–262, 272, 278–279, 287–288, 290, 293, 297, 299, 309, 312, 320–321, 326–327, 342–343, 345–347, 351–352, 354, 357–358, 364:
+Additional source pages 266, 275, 282, 284, 286, 295, 297, 302, 305, 313–314, 316, 321–323, 329, 336–337, 341. Additional source pages 262, 282–283, 284–285, 309, 313, 326, 333, 339, 342, 343–344. Additional source pages 286–287, 295, 301, 307–308, 317, 343. Additional source pages 263, 271, 281, 289–290, 296, 302, 307, 312, 322, 329. Source pages 259, 261–262, 272, 278–279, 287–288, 290, 293, 297, 299, 309, 312, 320–321, 326–327, 342–343, 345–347, 351–352, 354, 357–358, 364:
 https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf
 Chinese summaries are original adaptations; original action name, English entries,
 roll tags, numeric fields and source identities are retained.
@@ -831,6 +831,354 @@ NOTES = {
     ("Winter Wolf", "action", "Cold Breath {@recharge 5}"):(
         "ce236fdd9aab59ebdf1b9bdfc3df98384b84cc32cf138cb4c403f5c94b974ca6",
         "寒冷吐息（重充5–6）：15呎錐形範圍內每名生物進行體質豁免 DC12；失敗受到4d8（平均18）寒冷傷害，成功傷害減半。"
+    ),
+    ("Blink Dog", "action", "Bite"):(
+        "bcb58c8f8fc1427247f8ec72642e32ede60b2b186e669d6c0e632d49719ee490",
+        "咬擊：近戰攻擊+5，觸及5呎；命中1d4+3（平均5）穿刺傷害。"
+    ),
+    ("Blink Dog", "bonus", "Teleport {@recharge 4}"):(
+        "99e9965bcb38f56661249256e43146fe3a185a7cfb7dc23d7c9ace57e0de8000",
+        "傳送（充能4–6）：附贈動作，傳送至40呎內可見且無生物占據的空間。"
+    ),
+    ("Cockatrice", "action", "Petrifying Bite"):(
+        "ed82887b92bb4275c257ad06663670acde7f3a2a1945e9571c21f1cd10e43b9c",
+        "石化咬擊：近戰攻擊+3，觸及5呎；命中1d4+1（平均3）穿刺傷害。生物須體質豁免 DC11，首次失敗陷入束縛；若下個回合結束時仍束縛，重擲豁免，成功解除，第二次失敗改為石化24小時。"
+    ),
+    ("Druid", "action", "Multiattack"):(
+        "a484a310ac50cc7cd0c4387ceb1c012e367d66f6a5407707f851a2e7f710454e",
+        "多重攻擊：進行兩次藤杖或翠光攻擊，可任意搭配。"
+    ),
+    ("Druid", "action", "Vine Staff"):(
+        "7fc640328807df1684c8fa7998afc12f80f8f48c5a85bbe38db42173229f3057",
+        "藤杖：近戰攻擊+5，觸及5呎；命中1d8+3（平均7）鈍擊及1d4（平均2）毒素傷害。"
+    ),
+    ("Druid", "action", "Verdant Wisp"):(
+        "9525cafa30da2189f6e70b2a530ed9a112f83b63f8a4638135c61c220d5f7dd1",
+        "翠光：遠程攻擊+5，射程90呎；命中3d6（平均10）光耀傷害。"
+    ),
+    ("Druid", "spellcasting", "Spellcasting"):(
+        "be6c61d060ec926850fe7049337016c56f8e51626a57a283d74e9fdf7a67da49",
+        "施法：以感知施法，豁免DC13；隨意施展 Druidcraft、Speak with Animals；每天各2次 Entangle、Thunderwave；每天各1次 Animal Messenger、Longstrider、Moonbeam。"
+    ),
+    ("Dryad", "trait", "Magic Resistance"):(
+        "16611033c86b7592618b6eb24ed9416ea75ded6e0e92ad9e8be0eb7f134ff483",
+        "魔法抗性：對抗法術及其他魔法效果的豁免具有優勢。"
+    ),
+    ("Dryad", "trait", "Speak with Beasts and Plants"):(
+        "8bd10dc703fd5fd9c9560e6b73421331fe026b38cc200f8fe9912adbe595e44b",
+        "與野獸及植物交談：如同使用共同語言般與野獸、植物溝通。"
+    ),
+    ("Dryad", "action", "Multiattack"):(
+        "47df92b333553f293f14959487f5fdd90b95b25a4165f88215fdca2033808b9c",
+        "多重攻擊：進行一次藤鞭或棘刺攻擊，並可使用施法能力施展 Charm Monster。"
+    ),
+    ("Dryad", "action", "Vine Lash"):(
+        "eb58c1af3eb7581218d75adc7ffa3273adb5a0012ab10d28ced053965377a6f3",
+        "藤鞭：近戰攻擊+6，觸及10呎；命中1d8+4（平均8）揮砍傷害。"
+    ),
+    ("Dryad", "action", "Thorn Burst"):(
+        "d2021722f2023672d653ac890cfcf5fcc40f75f5d06978c10afbcbc0de0d82d4",
+        "棘刺：遠程攻擊+6，射程60呎；命中1d6+4（平均7）穿刺傷害。"
+    ),
+    ("Dryad", "bonus", "Tree Stride"):(
+        "b4cea3f92a8b603cb7c105cc81cbaefadacdc2528b9ae9e0cddd7f027dbd79d1",
+        "樹間穿行：在大型或更大樹木5呎內時，可傳送至距該樹60呎內的另一棵大型或更大樹木5呎內的無生物占據空間。"
+    ),
+    ("Dryad", "spellcasting", "Spellcasting"):(
+        "3f47a202398f59b80d9e720e6667c8d80bbb122107be8e6ae52a4bb1601092d6",
+        "施法：以魅力施法，豁免DC14，無須材料成分；隨意施展 Animal Friendship、Charm Monster（24小時，重施提前結束）、Druidcraft；每天各1次 Entangle、Pass without Trace。"
+    ),
+    ("Ettercap", "trait", "Spider Climb"):(
+        "6a2d3938c201c6de8180b01860980bc265bd29ef8e5cebac24f52cb0e4176306",
+        "蛛行：攀爬困難表面或天花板時無須屬性檢定。"
+    ),
+    ("Ettercap", "trait", "Web Walker"):(
+        "80a80cfcb589acffe5971aeccc18d76cc7adbc3a9e851e0ebe0c0b37a55c0738",
+        "蛛網行者：無視蛛網造成的移動限制，得知接觸同一蛛網的其他生物位置。"
+    ),
+    ("Ettercap", "action", "Multiattack"):(
+        "66a1ac03d45a8b7ffd23541f3ada9e02d4323566551bf99b54cf6c63810bac67",
+        "多重攻擊：進行一次咬擊與一次爪擊。"
+    ),
+    ("Ettercap", "action", "Bite"):(
+        "f41e27abb2fa92a77a789d13d9e2217e56a8e5d3377bc97da06c48ec6391f7fd",
+        "咬擊：近戰攻擊+4，觸及5呎；命中1d6+2（平均5）穿刺及1d4（平均2）毒素傷害，目標中毒至怪物下個回合開始。"
+    ),
+    ("Ettercap", "action", "Claw"):(
+        "d3708be82f8c1c949597f3c38a8e1024ddcd7718b45ffb75934d22f42a03cff2",
+        "爪擊：近戰攻擊+4，觸及5呎；命中2d4+2（平均7）揮砍傷害。"
+    ),
+    ("Ettercap", "action", "Web Strand {@recharge 5}"):(
+        "47ef4b8aa2b2f0b5b13c5503a13061a8401c1733e065c206a94f1d136a577d18",
+        "蛛絲（充能5–6）：選30呎內一名可見的大型或更小生物，敏捷豁免 DC12；失敗束縛至蛛網摧毀（AC10、HP5、火焰易傷，免疫鈍擊、毒素、心靈傷害）。"
+    ),
+    ("Ettercap", "bonus", "Reel"):(
+        "e6a9cc6af22aada897958d3e5956fb66e05accb7f356b3098f50713fff4d9d67",
+        "收絲：將30呎內一名被自己蛛絲束縛的生物直線拉近至多25呎。"
+    ),
+    ("Green Hag", "trait", "Amphibious"):(
+        "5e902f20bc3587976c83bbbffdaaab094cd5c97f4f0cb92eea6a15e800881c81",
+        "兩棲：可在空氣和水中呼吸。"
+    ),
+    ("Green Hag", "trait", "Mimicry"):(
+        "8879aa514bd80355d57827538c32d99cda96d5a13affbbbe31958d8f28007139",
+        "模仿：可模仿動物叫聲及類人生物語音；聽者須通過感知（洞悉）DC14才辨認是模仿。"
+    ),
+    ("Green Hag", "action", "Multiattack"):(
+        "3ccc91ecb3226c51df5c933ae0b5a2a0e9e230c7a4412961b592e103a7c0d926",
+        "多重攻擊：進行兩次爪擊。"
+    ),
+    ("Green Hag", "action", "Claw"):(
+        "1aa67dbaf149b7ab0427c9e590de038fae39f7dd3c79b23b0ade88138a4f7cfa",
+        "爪擊：近戰攻擊+6，觸及5呎；命中1d8+4（平均8）揮砍及1d6（平均3）毒素傷害。"
+    ),
+    ("Green Hag", "spellcasting", "Coven Magic"):(
+        "b96c0e00338823c84205ed060bcdb3869181aa8fe8f911851b2ce9313a472600",
+        "鬼婆集會魔法：在至少兩名鬼婆盟友30呎內，無須材料，以智力（DC11）按正常施法時間施展 Augury、Find Familiar、Identify、Locate Object、Scrying、Unseen Servant；同一法術再用須長休。"
+    ),
+    ("Green Hag", "spellcasting", "Spellcasting"):(
+        "a9b238b077901c5d57c0f7617c3113edb48864927c89da9dfa05952847c51a58",
+        "施法：以感知施法，DC12、法術攻擊+4，無須材料；隨意施展 Dancing Lights、Disguise Self（24小時）、Invisibility（僅自身，隱形時不留痕跡）、Minor Illusion、Ray of Sickness（3環版）。"
+    ),
+    ("Griffon", "action", "Multiattack"):(
+        "a6946a858f148e68d1f8bd5604d69b55f76988ddf86eaa92d105b134093260da",
+        "多重攻擊：進行兩次撕裂。"
+    ),
+    ("Griffon", "action", "Rend"):(
+        "28e79dd8c22c1fc8edceb3c247d5b30410cebd04acb4a34ffb2dbda55dc2fcf2",
+        "撕裂：近戰攻擊+6，觸及5呎；命中1d8+4（平均8）穿刺傷害。中型或更小生物被兩隻前爪擒抱（逃脫DC14）。"
+    ),
+    ("Hell Hound", "trait", "Pack Tactics"):(
+        "370b99f1bd2864251dcd6be6111d66fb12d550183e6387dfdd55571271232483",
+        "集群戰術：目標5呎內有至少一名未失能的盟友時，對目標攻擊檢定具優勢。"
+    ),
+    ("Hell Hound", "action", "Multiattack"):(
+        "5e6de43ab632a966dec793caa2a6386511715107ee8690c48d8eb2e85f5980d9",
+        "多重攻擊：進行兩次咬擊。"
+    ),
+    ("Hell Hound", "action", "Bite"):(
+        "8927c41570f3cf9700de9fd2a4b86a7cc612e3b4e45bd52ff9020597757e69a4",
+        "咬擊：近戰攻擊+5，觸及5呎；命中1d8+3（平均7）穿刺及1d6（平均3）火焰傷害。"
+    ),
+    ("Hell Hound", "action", "Fire Breath {@recharge 5}"):(
+        "9497aa8e469d6c989a0d295b5156a67f5c948782913d2a0c1589c5b16f9556fb",
+        "烈焰吐息（充能5–6）：15呎錐形範圍內每個生物敏捷豁免 DC12；失敗5d6（平均17）火焰傷害，成功半傷。"
+    ),
+    ("Kobold Warrior", "trait", "Pack Tactics"):(
+        "d71a787bc2d8bb964f5472442dbc866ae1a07dd93cf1c611395dbb6fe8e38650",
+        "集群戰術：目標5呎內有至少一名未失能的盟友時，對目標攻擊檢定具優勢。"
+    ),
+    ("Kobold Warrior", "trait", "Sunlight Sensitivity"):(
+        "7b6e0bd183b10ceea91817e1bf061b763754b23e66cb67ebfa8ec809061f9713",
+        "日照敏感：處於日光時，屬性檢定和攻擊檢定具有劣勢。"
+    ),
+    ("Kobold Warrior", "action", "Dagger"):(
+        "72a1b2f4f0d06270222bb3a353e554252273264ed445cb0f4bb172a5d66b2c1f",
+        "匕首：近戰或遠程攻擊+4，觸及5呎或射程20/60呎；命中1d4+2（平均4）穿刺傷害。"
+    ),
+    ("Mage", "action", "Multiattack"):(
+        "9350b511b4ceb0af1356f951a99da68969709480e3479e073d6285bb7d65ee16",
+        "多重攻擊：進行三次奧術爆發攻擊。"
+    ),
+    ("Mage", "action", "Arcane Burst"):(
+        "72358352d74835219da631e193d7db4b9b688caede959fce6f899d61924fab58",
+        "奧術爆發：近戰或遠程攻擊+6，觸及5呎或射程120呎；命中3d8+3（平均16）力場傷害。"
+    ),
+    ("Mage", "spellcasting", "Spellcasting"):(
+        "58910b27565917d5a0bfac4d379d95ad4eda11855090cf00b5db9b3c50a8348c",
+        "施法：以智力施法，DC14；隨意施展 Detect Magic、Light、Mage Armor（已計入AC）、Mage Hand、Prestidigitation；每天各2次 Fireball（4環版）、Invisibility；每天各1次 Cone of Cold、Fly。"
+    ),
+    ("Mage", "spellcasting", "Misty Step (3/Day)"):(
+        "b43887bf275d940ad0d25191a2e1859cbf69ccd442f8240a3e2384789da47820",
+        "迷蹤步（每天3次）：附贈動作施展 Misty Step，沿用智力施法。"
+    ),
+    ("Mage", "spellcasting", "Protective Magic (3/Day)"):(
+        "9aee5839027004d826ae193ea493d93613e945000b61f172105512f9c343d17b",
+        "防護魔法（每天共3次）：符合相應施法觸發條件時以反應施展 Counterspell 或 Shield，沿用智力施法。"
+    ),
+    ("Phase Spider", "trait", "Ethereal Sight"):(
+        "4c1975938c5a6b8edd1bf056b14c187bd4fd2e01b841bbe6ebfecfa3e90ccadf",
+        "靈界視覺：在物質位面時可看入靈界60呎，反之亦然。"
+    ),
+    ("Phase Spider", "trait", "Spider Climb"):(
+        "90ec836be94f47d6770ee04fa425402b7a5cf6d50945d1840e34347d1c1188be",
+        "蛛行：攀爬困難表面或天花板時無須屬性檢定。"
+    ),
+    ("Phase Spider", "trait", "Web Walker"):(
+        "69575bf4f2b428a266328777dd4d4a3d3c67e70e8b912a1572aeee081366994f",
+        "蛛網行者：無視蛛網造成的移動限制，得知接觸同一蛛網的其他生物位置。"
+    ),
+    ("Phase Spider", "action", "Multiattack"):(
+        "b9ec3e4c4a166ea2917afce77449729bb8578e78875b6db68aeb7a29c735ae53",
+        "多重攻擊：進行兩次咬擊。"
+    ),
+    ("Phase Spider", "action", "Bite"):(
+        "74a2f5e2f1a5e8c1d369ab631f776733f764180ddd79e1229ccecf0ee66e6ec4",
+        "咬擊：近戰攻擊+5，觸及5呎；命中1d10+3（平均8）穿刺及2d8（平均9）毒素傷害。若此傷害使目標HP降至0，目標穩定並中毒1小時；中毒期間同時麻痺。"
+    ),
+    ("Phase Spider", "bonus", "Ethereal Jaunt"):(
+        "0ba8e71e0bb61edbd37f9783cde164e7b4c926d2caf9903b7590aee0b7447ac1",
+        "靈界穿行：附贈動作在物質位面與靈界之間傳送。"
+    ),
+    ("Priest", "action", "Multiattack"):(
+        "7107cfaef4556863960222eb989f5a3ce289ec7906428453641e669e19138477",
+        "多重攻擊：進行兩次硬頭錘或光焰攻擊，可任意搭配。"
+    ),
+    ("Priest", "action", "Mace"):(
+        "0e90658c3069621ff93e1aebbc61831d86f04c430b33bf963e63e7e7970f9b8b",
+        "硬頭錘：近戰攻擊+5，觸及5呎；命中1d6+3（平均6）鈍擊及2d4（平均5）光耀傷害。"
+    ),
+    ("Priest", "action", "Radiant Flame"):(
+        "db5b7e2ed6f541363246e4e4c6f854cec68d4a60822cf09249dc605dd1cfe12b",
+        "光焰：遠程攻擊+5，射程60呎；命中2d10（平均11）光耀傷害。"
+    ),
+    ("Priest", "spellcasting", "Spellcasting"):(
+        "c310ceed5e296cac3f881d25b7ceb4ff17dfaab98cd436bf0560059a5b160d2d",
+        "施法：以感知施法；隨意施展 Light、Thaumaturgy；每天1次 Spirit Guardians。"
+    ),
+    ("Priest", "spellcasting", "Divine Aid (3/Day)"):(
+        "c50d93260ac1c1a6181635c85720b4e56ec368ca54600565570bd4a068c2ceb2",
+        "神聖支援（每天共3次）：附贈動作施展 Bless、Dispel Magic、Healing Word 或 Lesser Restoration，沿用感知施法。"
+    ),
+    ("Priest Acolyte", "action", "Mace"):(
+        "f221fe5bf8e4f7e78016dfded178f8ce436d543d251ddfab5bc6b5b48a5da1d9",
+        "硬頭錘：近戰攻擊+4，觸及5呎；命中1d6+2（平均5）鈍擊及1d4（平均2）光耀傷害。"
+    ),
+    ("Priest Acolyte", "action", "Radiant Flame"):(
+        "16b5053bd2e3a0b4874c029b1a4cb3b850f33f6980b25cab4d2ecb78d3e4efdf",
+        "光焰：遠程攻擊+4，射程60呎；命中2d6（平均7）光耀傷害。"
+    ),
+    ("Priest Acolyte", "spellcasting", "Spellcasting"):(
+        "f833345838d6e10cf50ced3cbeb2f0f11a3ea760d5396ac4567b762200bd8800",
+        "施法：以感知施法；隨意施展 Light、Thaumaturgy。"
+    ),
+    ("Priest Acolyte", "spellcasting", "Divine Aid (1/Day)"):(
+        "72f4a3cc635a5db3c4825e51b39544b47a799ded3d0bdb56940d0d14d4ee40cf",
+        "神聖支援（每天共1次）：附贈動作施展 Bless、Healing Word 或 Sanctuary，沿用感知施法。"
+    ),
+    ("Satyr", "trait", "Magic Resistance"):(
+        "3916fe9696c700fb9857276a5c45bb2aa6efc346de98dc18bb94c5649e552c89",
+        "魔法抗性：對抗法術及其他魔法效果的豁免具有優勢。"
+    ),
+    ("Satyr", "action", "Hooves"):(
+        "44814c19aab26b53cf0525c9668d0653f5d305710d78ef57d82999360513aa0a",
+        "蹄擊：近戰攻擊+5，觸及5呎；命中1d4+3（平均5）鈍擊傷害，若為中型或更小生物，將目標直線推離至多10呎。"
+    ),
+    ("Satyr", "action", "Mockery"):(
+        "fba17c46fd334a5968c13daa4f6cf9a3c5d8ee638274871878f9ea8891929065",
+        "嘲弄：選90呎內一名可見生物，感知豁免DC12；失敗1d6+2（平均5）心靈傷害。"
+    ),
+    ("Sea Hag", "trait", "Amphibious"):(
+        "5e902f20bc3587976c83bbbffdaaab094cd5c97f4f0cb92eea6a15e800881c81",
+        "兩棲：可在空氣和水中呼吸。"
+    ),
+    ("Sea Hag", "trait", "Vile Appearance"):(
+        "9aa89dae8e85ef1430d1920d222fb5c756250adf535fc3902e9d72ed020e4668",
+        "駭人外貌：野獸或類人生物在鬼婆30呎內開始回合且看見其真貌，須感知豁免DC11；失敗恐懼至自己下回合開始；成功後24小時免疫這隻鬼婆的外貌能力。"
+    ),
+    ("Sea Hag", "action", "Claw"):(
+        "285231276f9544d52ece6426dd55b8e0a5ee8bb4763c7741d0ec79e9743749a3",
+        "爪擊：近戰攻擊+5，觸及5呎；命中2d6+3（平均10）揮砍傷害。"
+    ),
+    ("Sea Hag", "action", "Death Glare {@recharge 5}"):(
+        "d6fa34a3367b1bf1b3047e046e129226bc59acb2e6b92d07a74a9b11f4e30f95",
+        "死亡凝視（充能5–6）：選30呎內一名可見且恐懼的生物，感知豁免DC11；失敗且HP不超過20時直接降至0，否則受3d8（平均13）心靈傷害。"
+    ),
+    ("Sea Hag", "spellcasting", "Coven Magic"):(
+        "b96c0e00338823c84205ed060bcdb3869181aa8fe8f911851b2ce9313a472600",
+        "鬼婆集會魔法：在至少兩名鬼婆盟友30呎內，無須材料，以智力（DC11）按正常施法時間施展 Augury、Find Familiar、Identify、Locate Object、Scrying、Unseen Servant；同一法術再用須長休。"
+    ),
+    ("Sea Hag", "spellcasting", "Illusory Appearance"):(
+        "26efc08d985ed22c86d40653e09dca99ec262f9960dfdddf8254bfcc8f45d91e",
+        "幻象外貌：以體質施法（DC13）施展 Disguise Self，持續24小時。"
+    ),
+    ("Shadow", "trait", "Amorphous"):(
+        "f1f03a6459bfbc5c07da7e281dce8369e0264382abe378309bd4fe18118b7c3e",
+        "無定形：可通過窄至1吋的空間，無須額外移動力。"
+    ),
+    ("Shadow", "trait", "Sunlight Weakness"):(
+        "8cba53b3d8168637e154db4bb88e59a84632b4bc826f6382fc50cea21e462fcc",
+        "日光弱點：處於日光時所有D20檢定具劣勢。"
+    ),
+    ("Shadow", "action", "Draining Swipe"):(
+        "e55954169f1e54e700bd058792d6457e825acec69f38b672ff7517f81138b40b",
+        "吸取爪擊：近戰攻擊+4，觸及5呎；命中1d6+2（平均5）暗蝕傷害且力量值降低1d4；力量因此降至0即死亡。若類人生物被此攻擊殺死，1d4小時後屍體升起一道陰影。"
+    ),
+    ("Shadow", "bonus", "Shadow Stealth"):(
+        "2d4a3a986d5758e7a3302cf6f15396dc13ff666915c20cce00c8e8380d0868a4",
+        "暗影潛行：處於微光或黑暗時，可用附贈動作躲藏。"
+    ),
+    ("Shrieker Fungus", "reaction", "Shriek"):(
+        "8556ad40d111510472c9180d433785e01162aff43bf8a2cb5af7198d2662548d",
+        "尖叫：生物或明亮光源移動至30呎內時，以反應尖叫，300呎內可聽見，持續1分鐘或直到自身死亡。"
+    ),
+    ("Violet Fungus", "action", "Multiattack"):(
+        "fabba982644ae463d545f84b8f6df76a467b027962ddfe9dd996b7334bad9cb0",
+        "多重攻擊：進行兩次腐敗觸碰。"
+    ),
+    ("Violet Fungus", "action", "Rotting Touch"):(
+        "4dff4432407f018d51c44a361ed4700f582130b7a5b0dd361e5cdad25aa21439",
+        "腐敗觸碰：近戰攻擊+2，觸及10呎；命中1d8（平均4）暗蝕傷害。"
+    ),
+    ("Sprite", "action", "Needle Sword"):(
+        "6e577fbf53e5fd2d1d8c4e6205b22bb3caff3a2a187642473863f115f7262c1f",
+        "針劍：近戰攻擊+6，觸及5呎；命中1d4+4（平均6）穿刺傷害。"
+    ),
+    ("Sprite", "action", "Enchanting Bow"):(
+        "1e45d86f40ed5e30ff6a586f445467e751a7d9c855be4839d36328b7bfd812f2",
+        "魅惑弓：遠程攻擊+6，射程40/160呎；命中1點穿刺傷害，目標魅惑至精靈下個回合開始。"
+    ),
+    ("Sprite", "action", "Heart Sight"):(
+        "e471761b2122aa9027ffc37c3c8f75f59fe98aa0ce3f3eff3c1bce45f342baf7",
+        "窺心：選5呎內一名可見生物，魅力豁免DC10；天界生物、邪魔、不死生物自動失敗；失敗則精靈得知該生物的情緒與陣營。"
+    ),
+    ("Sprite", "spellcasting", "Invisibility"):(
+        "e39aeab6f443274ea4185dec5581ab8abd7bec6a29bd9781624de7ab5f814d38",
+        "隱形：以魅力施法，無須任何施法成分，只對自身施展 Invisibility。"
+    ),
+    ("Warrior Infantry", "trait", "Pack Tactics"):(
+        "5ae8a44e0d6ac64d1b7b3811f206a68583a316f022927faaea04d40a894b362a",
+        "集群戰術：目標5呎內有至少一名未失能的盟友時，對目標攻擊檢定具優勢。"
+    ),
+    ("Warrior Infantry", "action", "Spear"):(
+        "84ae4215454b20b8a8902619962b743d7bbc19b0091543ccf28febdc570a7466",
+        "長矛：近戰或遠程攻擊+3，觸及5呎或射程20/60呎；命中1d6+1（平均4）穿刺傷害。"
+    ),
+    ("Warrior Veteran", "action", "Multiattack"):(
+        "10fc1e04156431a30bf19d95baa81708ac7f4bb7521ffb64e242f95a518243b7",
+        "多重攻擊：進行兩次巨劍或重弩攻擊。"
+    ),
+    ("Warrior Veteran", "action", "Greatsword"):(
+        "285231276f9544d52ece6426dd55b8e0a5ee8bb4763c7741d0ec79e9743749a3",
+        "巨劍：近戰攻擊+5，觸及5呎；命中2d6+3（平均10）揮砍傷害。"
+    ),
+    ("Warrior Veteran", "action", "Heavy Crossbow"):(
+        "7071531159fc3f3fb3084704f3d50d4bb010dc55dc961be1e36f7df184026526",
+        "重弩：遠程攻擊+3，射程100/400呎；命中2d10+1（平均12）穿刺傷害。"
+    ),
+    ("Warrior Veteran", "reaction", "Parry"):(
+        "2d09ccb752efaffd96f8d6e913b568f5ea5ec33460168c6f70b93e6933d640a3",
+        "格擋：持武器時被近戰攻擊檢定命中，可用反應讓自己對該次攻擊的AC+2，可能令其未命中。"
+    ),
+    ("Wight", "trait", "Sunlight Sensitivity"):(
+        "b1ba6c8a2958a957e121a58c1a8acc83a4ad9cbc972124f2d85258929267c1dd",
+        "日照敏感：處於日光時，屬性檢定與攻擊檢定具有劣勢。"
+    ),
+    ("Wight", "action", "Multiattack"):(
+        "b70537bc4cdef07bb86fcc007fe050969b57f39cba20227ca5ac497d422175d4",
+        "多重攻擊：進行兩次暗蝕劍或暗蝕弓攻擊，可任意搭配；其中一次可替換為吸取生命。"
+    ),
+    ("Wight", "action", "Necrotic Sword"):(
+        "1b9f477d86b570c10ce6ac23c17072fc573b80738fb364c2698663acfe4eeba5",
+        "暗蝕劍：近戰攻擊+4，觸及5呎；命中1d8+2（平均6）揮砍及1d8（平均4）暗蝕傷害。"
+    ),
+    ("Wight", "action", "Necrotic Bow"):(
+        "853906465ad78d4fba03d46ba049331d7da6769c0c544d3fcdc725ae5742ef61",
+        "暗蝕弓：遠程攻擊+4，射程150/600呎；命中1d8+2（平均6）穿刺及1d8（平均4）暗蝕傷害。"
+    ),
+    ("Wight", "action", "Life Drain"):(
+        "612d65dddfffb27917f2e939667d4d7126b740b5c61738a13990b8181abdde64",
+        "吸取生命：5呎內一名生物體質豁免DC13；失敗1d8+2（平均6）暗蝕傷害且生命值上限減少同等數值。被此攻擊殺死的類人生物24小時後化為受其控制的殭屍，除非復活或屍體被摧毀；同時最多控制12隻殭屍。"
     ),
 }
 PREFIX = "繁中速查（SRD 5.2.1）｜"
