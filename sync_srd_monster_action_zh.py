@@ -3,7 +3,7 @@
 Derived from System Reference Document 5.2.1 by Wizards of the Coast LLC, CC BY 4.0,
 https://www.dndbeyond.com/srd
 https://creativecommons.org/licenses/by/4.0/
-Additional source pages 258–259, 265–266, 272–275, 280, 284, 288, 292–293, 296, 305–306, 311–314, 320, 323, 332, 337, 341–342, 353. Additional source pages 266, 275, 282, 284, 286, 295, 297, 302, 305, 313–314, 316, 321–323, 329, 336–337, 341. Additional source pages 262, 282–283, 284–285, 309, 313, 326, 333, 339, 342, 343–344. Additional source pages 286–287, 295, 301, 307–308, 317, 343. Additional source pages 263, 271, 281, 289–290, 296, 302, 307, 312, 322, 329. Source pages 259, 261–262, 272, 278–279, 287–288, 290, 293, 297, 299, 309, 312, 320–321, 326–327, 342–343, 345–347, 351–352, 354, 357–358, 364:
+Additional source pages 259–260, 263–264, 266, 268–270, 275–276, 279, 285, 290–291, 293–294, 306–307, 318–319, 323–325, 339–340, 343. Additional source pages 298, 308, 316, 321, 327, 344, 346–357, 359–360, 363–364. Additional source pages 258–259, 265–266, 272–275, 280, 284, 288, 292–293, 296, 305–306, 311–314, 320, 323, 332, 337, 341–342, 353. Additional source pages 266, 275, 282, 284, 286, 295, 297, 302, 305, 313–314, 316, 321–323, 329, 336–337, 341. Additional source pages 262, 282–283, 284–285, 309, 313, 326, 333, 339, 342, 343–344. Additional source pages 286–287, 295, 301, 307–308, 317, 343. Additional source pages 263, 271, 281, 289–290, 296, 302, 307, 312, 322, 329. Source pages 259, 261–262, 272, 278–279, 287–288, 290, 293, 297, 299, 309, 312, 320–321, 326–327, 342–343, 345–347, 351–352, 354, 357–358, 364:
 https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf
 Chinese summaries are original adaptations; original action name, English entries,
 roll tags, numeric fields and source identities are retained.
@@ -1539,6 +1539,822 @@ NOTES = {
     ("Will-o'-Wisp", "bonus", "Vanish"):(
         "c1282d10ee364562bf57860a4709de33af7cc5091d437ba720de4d068bb72e11",
         "消失：鬼火及其光變為隱形至專注結束；攻擊檢定或使用吞噬生命後立即提前結束。"
+    ),
+    ("Allosaurus", "action", "Bite"):(
+        "84a73918e28e14a7762d5db6cffe50aaaf200975244f2030939b415ab7d648e5",
+        "咬擊：近戰攻擊+6，觸及5呎；命中2d10+4（平均15）穿刺傷害。"
+    ),
+    ("Allosaurus", "action", "Claws"):(
+        "23d476f23904d77b4534096dc6948c5b22a821737f412d5925c5db9d7440a68b",
+        "爪擊：近戰攻擊+6，觸及5呎；命中1d8+4（平均8）揮砍傷害。若命中大型或更小生物前立即直線靠近至少30呎，目標倒地，異特龍可對它再咬擊一次。"
+    ),
+    ("Ankylosaurus", "action", "Multiattack"):(
+        "84201f9d83d329138e02d72668f38993d19ee072df1231c602de8c35174f6bce",
+        "多重攻擊：進行兩次尾擊。"
+    ),
+    ("Ankylosaurus", "action", "Tail"):(
+        "cb8f350425e31b27496c1faa9506c4ec831a26d1d07b92c59a80efde30e2cc51",
+        "尾擊：近戰攻擊+6，觸及10呎；命中1d10+4（平均9）鈍擊傷害；巨型或更小生物倒地。"
+    ),
+    ("Ape", "action", "Multiattack"):(
+        "7eef526c03638d0a3184fb5a5dc8354012f2b3310e7c106c004f4c4ca1679b38",
+        "多重攻擊：進行兩次拳擊。"
+    ),
+    ("Ape", "action", "Fist"):(
+        "3df74cd7b820ac38b41aae5c9d8db3e5bbbec34b2054486e3428f678c58de163",
+        "拳擊：近戰攻擊+5，觸及5呎；命中1d4+3（平均5）鈍擊傷害。"
+    ),
+    ("Ape", "action", "Rock {@recharge}"):(
+        "b388d557bb5993bbcce7d66be051a7e72357fcb4387535d58dd955d67324cbed",
+        "投石（充能6）：遠程攻擊+5，射程25/50呎；命中2d6+3（平均10）鈍擊傷害。"
+    ),
+    ("Boar", "trait", "Bloodied Fury"):(
+        "ccaa7c35ac4f8ee7914b57ea16c262fe83eabacfb5d44813deab95a77cef9d94",
+        "重傷狂怒：重傷時（HP不超過上限一半），攻擊檢定具優勢。"
+    ),
+    ("Boar", "action", "Gore"):(
+        "3c3d15055bd8b202bc4caa8f84ce0054a87f2d06f4275edab5a3da2d33f4810a",
+        "獠牙撞擊：近戰攻擊+3，觸及5呎；命中1d6+1（平均4）穿刺傷害。若命中中型或更小生物前立即直線靠近至少20呎，再受1d6（平均3）穿刺傷害且倒地。"
+    ),
+    ("Crocodile", "trait", "Hold Breath"):(
+        "2b72a865b561b24a45c3971d8f04b3bc6a96ac2e6da56773ecf38f42478f05af",
+        "閉氣：可閉氣1小時。"
+    ),
+    ("Crocodile", "action", "Bite"):(
+        "f7eca1a1b3a1ed0ebc53e3ef5f4c70cc480836d0a8d5747b09aaf7b7569cd79b",
+        "咬擊：近戰攻擊+4，觸及5呎；命中1d8+2（平均6）穿刺傷害；中型或更小生物被擒抱（逃脫DC12），期間同時束縛。"
+    ),
+    ("Elephant", "action", "Multiattack"):(
+        "99dcbd830f28ac8886ef9ac3c25706c643f418e26280d0de033288d258790bb6",
+        "多重攻擊：進行兩次獠牙撞擊。"
+    ),
+    ("Elephant", "action", "Gore"):(
+        "cdf3c67f92a59a9ad91e7b1c0513769e1f4923d822a19853b296aaee105c3dee",
+        "獠牙撞擊：近戰攻擊+8，觸及5呎；命中2d8+6（平均15）穿刺傷害。若命中巨型或更小生物前立即直線靠近至少20呎，目標倒地。"
+    ),
+    ("Elephant", "bonus", "Trample"):(
+        "125c83ad8ca6418cefa1b68c8dee19245174e2e613f083cbc3417a5052056c86",
+        "踐踏：5呎內一名倒地生物敏捷豁免DC16；失敗2d10+6（平均17）鈍擊傷害，成功半傷。"
+    ),
+    ("Flying Snake", "trait", "Flyby"):(
+        "bdf47f6c3752b6a7ae67da9e47fe2b6a3db3b57ac91860bd426b4f5d304a59a8",
+        "掠飛：飛離敵人觸及時不觸發藉機攻擊。"
+    ),
+    ("Flying Snake", "action", "Bite"):(
+        "abbb338e04f39a97551a20bea9c7a81ec5c082228e0e0dfb636e407fe74194d5",
+        "咬擊：近戰攻擊+4，觸及5呎；命中1點穿刺及2d4（平均5）毒素傷害。"
+    ),
+    ("Giant Ape", "action", "Multiattack"):(
+        "7eef526c03638d0a3184fb5a5dc8354012f2b3310e7c106c004f4c4ca1679b38",
+        "多重攻擊：進行兩次拳擊。"
+    ),
+    ("Giant Ape", "action", "Fist"):(
+        "51ede8c9e99971572736d9afb9601b912473cb7e692564a1966fc0bf394e3147",
+        "拳擊：近戰攻擊+9，觸及10呎；命中3d10+6（平均22）鈍擊傷害。"
+    ),
+    ("Giant Ape", "action", "Boulder Toss {@recharge}"):(
+        "8b12d7fdaf11042ece72e71c6a320bde5bbf8e53723e4fb4cb9df7895ffcfc02",
+        "投擲巨石（充能6）：選90呎內可見一點，該點為中心的半徑5呎球狀範圍內每名生物敏捷豁免DC17；失敗7d6（平均24）鈍擊傷害，大型或更小生物並倒地；成功僅半傷。"
+    ),
+    ("Giant Ape", "bonus", "Leap"):(
+        "c8bb7d63c89e5cd42d92d609c60204e1af59a0b66e493cad036fbbf0e210cfae",
+        "跳躍：花10呎移動力可跳至多30呎。"
+    ),
+    ("Giant Badger", "action", "Bite"):(
+        "80dee0d0ca37e06cb5634c38e6e05ced2c00a23af76f5228b80cdf531d0e8a61",
+        "咬擊：近戰攻擊+3，觸及5呎；命中2d4+1（平均6）穿刺傷害。"
+    ),
+    ("Giant Bat", "action", "Bite"):(
+        "d9a9118e6022504ccd07d872abe2894a4d8a53943fbfd828c17a4241b0ca1ddd",
+        "咬擊：近戰攻擊+5，觸及5呎；命中1d6+3（平均6）穿刺傷害。"
+    ),
+    ("Giant Boar", "trait", "Bloodied Fury"):(
+        "bbe53759d07ff6780bbaa002e120fae51a7a00e2489d1ae5fafae306d56f91f7",
+        "重傷狂怒：重傷時（HP不超過上限一半），近戰攻擊檢定具優勢。"
+    ),
+    ("Giant Boar", "action", "Gore"):(
+        "df5ff435bb1afc4a0c240e6d81916e16b1094995d469136344bf4f1f84eadbcb",
+        "獠牙撞擊：近戰攻擊+5，觸及5呎；命中2d6+3（平均10）穿刺傷害。若命中大型或更小生物前立即直線靠近至少20呎，再受2d6（平均7）穿刺傷害且倒地。"
+    ),
+    ("Giant Centipede", "action", "Bite"):(
+        "43bc5c7e26ccc009b2e746c17bd4829b3096908c82a9cd66eb7db05eee884b04",
+        "咬擊：近戰攻擊+4，觸及5呎；命中1d4+2（平均4）穿刺傷害，並中毒至蜈蚣下回合開始。"
+    ),
+    ("Giant Constrictor Snake", "action", "Multiattack"):(
+        "142e153816f72cc793a2319d321fad81d7bdc996f5775d6a8e1c6721a7a12b5f",
+        "多重攻擊：進行一次咬擊及一次絞纏。"
+    ),
+    ("Giant Constrictor Snake", "action", "Bite"):(
+        "1845703edfbd901a143c7fbc21538896a8b826fd1fc21b6839647f9cbe6e6688",
+        "咬擊：近戰攻擊+6，觸及10呎；命中2d6+4（平均11）穿刺傷害。"
+    ),
+    ("Giant Constrictor Snake", "action", "Constrict"):(
+        "b5eeb2533317a769e7059dabbb6f0f0f50e8d44d5e96011f566696e86e49dc54",
+        "絞纏：10呎內一名可見的大型或更小生物力量豁免DC14；失敗2d8+4（平均13）鈍擊傷害並擒抱（逃脫DC14）。"
+    ),
+    ("Giant Crocodile", "trait", "Hold Breath"):(
+        "2b72a865b561b24a45c3971d8f04b3bc6a96ac2e6da56773ecf38f42478f05af",
+        "閉氣：可閉氣1小時。"
+    ),
+    ("Giant Crocodile", "action", "Multiattack"):(
+        "422f3dd7e60de250abac99583e1d078b458cb2e248f67ba85adf270919d8a271",
+        "多重攻擊：進行一次咬擊及一次尾擊。"
+    ),
+    ("Giant Crocodile", "action", "Bite"):(
+        "1f1e0d0f1440b261e8acd79a57d434c91cc72727ccdee0c01982058dfa53e819",
+        "咬擊：近戰攻擊+8，觸及5呎；命中3d10+5（平均21）穿刺傷害；大型或更小生物被擒抱（逃脫DC15），期間同時束縛，且不能成為鱷魚尾擊目標。"
+    ),
+    ("Giant Crocodile", "action", "Tail"):(
+        "7f81b4a75005d97bc74fb3e45acb85d8a9ab998290d6f79cd07183a701e8f2fc",
+        "尾擊：近戰攻擊+8，觸及10呎；命中3d8+5（平均18）鈍擊傷害；大型或更小生物倒地。"
+    ),
+    ("Giant Eagle", "action", "Multiattack"):(
+        "58979a232df2dbca239ebaca5de8627f72f36b622912e04400c2174b1ec4b0d1",
+        "多重攻擊：進行兩次撕裂。"
+    ),
+    ("Giant Eagle", "action", "Rend"):(
+        "7dc1a32a41ddbb3cfe9892d4f71411cb2a907cfe7c4f4229dfb4ad9ede2a457f",
+        "撕裂：近戰攻擊+5，觸及5呎；命中1d4+3（平均5）揮砍及1d6（平均3）光耀傷害。"
+    ),
+    ("Giant Elk", "action", "Ram"):(
+        "ae110c2feae79ab76373da80be6979154b0ddc64eb957774293161bb452c0cd5",
+        "衝撞：近戰攻擊+6，觸及10呎；命中2d6+4（平均11）鈍擊及2d4（平均5）光耀傷害。若命中巨型或更小生物前立即直線靠近至少20呎，再受2d4（平均5）鈍擊傷害且倒地。"
+    ),
+    ("Giant Hyena", "action", "Bite"):(
+        "51633b55aaee846431ffcdd348bc2dd16e27e195334f70ff641c620b12e2a0ce",
+        "咬擊：近戰攻擊+5，觸及5呎；命中2d6+3（平均10）穿刺傷害。"
+    ),
+    ("Giant Hyena", "bonus", "Rampage (1/Day)"):(
+        "7b576f4a3d2e949f33c0872493f3394741ffad3beb1045b7c2e7fca4bc51e5db",
+        "狂暴追擊（每天1次）：對原本已重傷（HP不超過上限一半）的生物造成傷害後立即使用，移動至多自身速度的一半並進行一次咬擊。"
+    ),
+    ("Giant Lizard", "trait", "Spider Climb"):(
+        "ff736e0f4ad10fae3ec6aec2d641f58008b45d70d3d07579c76a7082b42ec05f",
+        "蛛行：攀爬困難表面或天花板無需屬性檢定。"
+    ),
+    ("Giant Lizard", "action", "Bite"):(
+        "20d8b175770f13ba8f40f69e1571f6cfb69afc303a73cdc48ccc80f47f28de82",
+        "咬擊：近戰攻擊+4，觸及5呎；命中1d8+2（平均6）穿刺傷害。"
+    ),
+    ("Giant Owl", "trait", "Flyby"):(
+        "7335db91cebb201ac9ed2aac0ed183a1a0b1faefa08665918e527ff3362b5f01",
+        "掠飛：飛離敵人觸及時不觸發藉機攻擊。"
+    ),
+    ("Giant Owl", "action", "Talons"):(
+        "4322a93c8a7d62d91ff0d9b97038db441a27124eb83a0d745235f571ab5f739d",
+        "利爪：近戰攻擊+4，觸及5呎；命中1d10+2（平均7）揮砍傷害。"
+    ),
+    ("Giant Owl", "spellcasting", "Spellcasting"):(
+        "b4df7e2202597071fa06c09791dd4a6495aa9165dd528e9284308b164056a1c4",
+        "施法：以感知施法，不需任何成分；隨意施展 Detect Evil and Good、Detect Magic，每天1次 Clairvoyance。"
+    ),
+    ("Giant Rat", "trait", "Pack Tactics"):(
+        "e781447f21ad12e2977e05c1fd7ca0c0053a5a084adaf84976b650ae17d9805d",
+        "集群戰術：目標5呎內有至少一名未失能盟友時，對目標攻擊檢定具優勢。"
+    ),
+    ("Giant Rat", "action", "Bite"):(
+        "a766d54ab8c874c5387d5a9ef71d59bfcfff27720598c88481b4fd64dca05351",
+        "咬擊：近戰攻擊+5，觸及5呎；命中1d4+3（平均5）穿刺傷害。"
+    ),
+    ("Giant Shark", "trait", "Water Breathing"):(
+        "12e5bdf914f2dbf76a2c7ce2fb1e814bcfc3ea2faa673569379642f54af3707c",
+        "水下呼吸：只能在水中呼吸。"
+    ),
+    ("Giant Shark", "action", "Multiattack"):(
+        "f7c0115633284b524e77cf5440e970eb5004cd63829c047f2746c0cefb0149f3",
+        "多重攻擊：進行兩次咬擊。"
+    ),
+    ("Giant Shark", "action", "Bite"):(
+        "22f8481048824aaa681b5cec7d4a0f9ade626465bc62ec6dffd61d450bb7cb76",
+        "咬擊：近戰攻擊+9，觸及5呎；若目標HP未滿則攻擊具優勢；命中3d10+6（平均22）穿刺傷害。"
+    ),
+    ("Giant Wasp", "trait", "Flyby"):(
+        "699b88d2f111285c8be6c49a30f594a916df6cdf0b7f6294807ec2cfd60a83c6",
+        "掠飛：飛離敵人觸及時不觸發藉機攻擊。"
+    ),
+    ("Giant Wasp", "action", "Sting"):(
+        "8443cf8e1b41c21220b024d8e0fcd43b9938e754de87979a1a14e4ed09b7a282",
+        "螫刺：近戰攻擊+4，觸及5呎；命中1d6+2（平均5）穿刺及2d4（平均5）毒素傷害。"
+    ),
+    ("Giant Wolf Spider", "trait", "Spider Climb"):(
+        "90ec836be94f47d6770ee04fa425402b7a5cf6d50945d1840e34347d1c1188be",
+        "蛛行：攀爬困難表面或天花板無需屬性檢定。"
+    ),
+    ("Giant Wolf Spider", "action", "Bite"):(
+        "219a671e6967b7ba2a1f97b2a67bcb3245a1d8ee7b5f7d7692e3f2b23edfea4f",
+        "咬擊：近戰攻擊+5，觸及5呎；命中1d4+3（平均5）穿刺及2d4（平均5）毒素傷害。"
+    ),
+    ("Hippogriff", "trait", "Flyby"):(
+        "5aa4ddeb1a40d3a686fe294d6d6b7c1c8533899f292a9305985138357eb7890f",
+        "掠飛：飛離敵人觸及時不觸發藉機攻擊。"
+    ),
+    ("Hippogriff", "action", "Multiattack"):(
+        "463b6b77bfbe8f4869aa2ad37b97933c4fd8c760ff72c766c925d392d037d29a",
+        "多重攻擊：進行兩次撕裂。"
+    ),
+    ("Hippogriff", "action", "Rend"):(
+        "6f5ca28da6e8504862afca529039f1ee1ea211d35a97dd756d020ae75880c5c4",
+        "撕裂：近戰攻擊+5，觸及5呎；命中1d8+3（平均7）揮砍傷害。"
+    ),
+    ("Hunter Shark", "trait", "Water Breathing"):(
+        "12e5bdf914f2dbf76a2c7ce2fb1e814bcfc3ea2faa673569379642f54af3707c",
+        "水下呼吸：只能在水中呼吸。"
+    ),
+    ("Hunter Shark", "action", "Bite"):(
+        "ec3dfd8372f7e019733e863f49d8920e036c12c0851c9ca0c791897074b0db40",
+        "咬擊：近戰攻擊+6，觸及5呎；若目標HP未滿則攻擊具優勢；命中3d6+4（平均14）穿刺傷害。"
+    ),
+    ("Killer Whale", "trait", "Hold Breath"):(
+        "a3d1c36a91195642bc0a0fbebf7f29f93d5827fb975f31f395c6bf7425785816",
+        "閉氣：可閉氣30分鐘。"
+    ),
+    ("Killer Whale", "action", "Bite"):(
+        "403f8df9a6e289250314e7ddaab2b052f4555b0ddacec9263379e287c52f45e4",
+        "咬擊：近戰攻擊+6，觸及5呎；命中5d6+4（平均21）穿刺傷害。"
+    ),
+    ("Merrow", "trait", "Amphibious"):(
+        "9e297fd2a97fe622850258970e796029e8dafbe83a2994d6398c1cac6bf90b9e",
+        "兩棲：可在空氣和水中呼吸。"
+    ),
+    ("Merrow", "action", "Multiattack"):(
+        "58467b936a97bd9e48f6406598c137d1cb40e8c0cec88ec7d1fa97ecf63ae261",
+        "多重攻擊：進行兩次咬擊、爪擊或魚叉攻擊，可任意搭配。"
+    ),
+    ("Merrow", "action", "Bite"):(
+        "3513596c9eeef6b089146703ddb9760823c9d7429008350b290ad0967f745be4",
+        "咬擊：近戰攻擊+6，觸及5呎；命中1d4+4（平均6）穿刺傷害；目標中毒至怪物下回合結束。"
+    ),
+    ("Merrow", "action", "Claw"):(
+        "f650dcfbd8ae1cc0cb826e9fd064de1300c944fcf829385bd5bfb35382314792",
+        "爪擊：近戰攻擊+6，觸及5呎；命中2d4+4（平均9）揮砍傷害。"
+    ),
+    ("Merrow", "action", "Harpoon"):(
+        "ba6f74856b0e5f63de36baaf5d7ae21c0e5f9c31d8669c39c97ebff46366c461",
+        "魚叉：近戰或遠程攻擊+6，觸及5呎或射程20/60呎；命中2d6+4（平均11）穿刺傷害，大型或更小生物直線被拉近至多15呎。"
+    ),
+    ("Octopus", "trait", "Compression"):(
+        "1d9e3809c8120e562d142f76323b27136c49d39a96f85673f9f4a323cacf82e2",
+        "壓縮：通過窄至1吋的空間無需額外移動力。"
+    ),
+    ("Octopus", "trait", "Water Breathing"):(
+        "857b097d84f0815ee9b17821ea61ca999bb45241a81a544c6887ba5a2c4c9b5a",
+        "水下呼吸：只能在水中呼吸。"
+    ),
+    ("Octopus", "action", "Tentacles"):(
+        "bc2780fcdc54af2fbfab2dfcfb889151456ba4c72d22f061de47b7d6c11c4420",
+        "觸手：近戰攻擊+4，觸及5呎；命中1點鈍擊傷害。"
+    ),
+    ("Octopus", "reaction", "Ink Cloud (1/Day)"):(
+        "ed2b5a824f07fcd3493ef63061b11dcd93a584a55724a2ec20c0e0e572cdbda8",
+        "墨雲（每天1次）：水下生物在自身5呎內結束回合時，以反應釋放墨汁，形成以章魚為中心、邊長5呎的立方範圍，並可移動至多自身游泳速度。範圍重度遮蔽1分鐘，強水流等可提前驅散墨汁。"
+    ),
+    ("Polar Bear", "action", "Multiattack"):(
+        "27b18ee3379722911ec2271311d7ba39047651529e62f919cc11f13be7a2fad5",
+        "多重攻擊：進行兩次撕裂。"
+    ),
+    ("Polar Bear", "action", "Rend"):(
+        "54a478e3515f48f5835e89247137c5843b3e75259386b2c208059e1833d5934c",
+        "撕裂：近戰攻擊+7，觸及5呎；命中1d8+5（平均9）揮砍傷害。"
+    ),
+    ("Pseudodragon", "trait", "Magic Resistance"):(
+        "85824b625e61ef7746a018194e6e4d9531fe6b8e8aac443858acdf2fd0888770",
+        "魔法抗性：對抗法術及其他魔法效果的豁免具優勢。"
+    ),
+    ("Pseudodragon", "action", "Multiattack"):(
+        "154e61a918f86024ed07ba9439b1a8a6d7bd7dc058e0f94aac125cae7cf71e54",
+        "多重攻擊：進行兩次咬擊。"
+    ),
+    ("Pseudodragon", "action", "Bite"):(
+        "c70fabb90926bdbfb3fee9b0b634c8875aef9dd39d1ed0cef03972c20bd8585c",
+        "咬擊：近戰攻擊+4，觸及5呎；命中1d4+2（平均4）穿刺傷害。"
+    ),
+    ("Pseudodragon", "action", "Sting"):(
+        "fe5e7e0e05c1cc4cdb3e7129b0b9d678552bc5fa641740ac8ebff3950f9abf39",
+        "螫刺：5呎內一名可見生物體質豁免DC12；失敗2d4（平均5）毒素傷害並中毒1小時。中毒期間同時昏迷；受傷或5呎內生物以動作喚醒可提前結束昏迷。"
+    ),
+    ("Pteranodon", "trait", "Flyby"):(
+        "5165dd0b609ddfa2b7cce6734445e0e22dd69419a7e00d683a7b70951a7c3c40",
+        "掠飛：飛離敵人觸及時不觸發藉機攻擊。"
+    ),
+    ("Pteranodon", "action", "Bite"):(
+        "20d8b175770f13ba8f40f69e1571f6cfb69afc303a73cdc48ccc80f47f28de82",
+        "咬擊：近戰攻擊+4，觸及5呎；命中1d8+2（平均6）穿刺傷害。"
+    ),
+    ("Reef Shark", "trait", "Pack Tactics"):(
+        "dc18bc34aed62f694138adf1398c8d7b62ad0195d8fbb1568c2f2c1feaf9b665",
+        "集群戰術：目標5呎內有至少一名未失能盟友時，對目標攻擊檢定具優勢。"
+    ),
+    ("Reef Shark", "trait", "Water Breathing"):(
+        "12e5bdf914f2dbf76a2c7ce2fb1e814bcfc3ea2faa673569379642f54af3707c",
+        "水下呼吸：只能在水中呼吸。"
+    ),
+    ("Reef Shark", "action", "Bite"):(
+        "6549767bebdd64d6d5c5e4eeec7e546654711cf50acb0a9cdc6c18d3ae60c295",
+        "咬擊：近戰攻擊+4，觸及5呎；命中2d4+2（平均7）穿刺傷害。"
+    ),
+    ("Rhinoceros", "action", "Gore"):(
+        "df924b060b022e76cf265f64a4b772efca2db6735a54f7e67260ea4eaa286342",
+        "角撞：近戰攻擊+7，觸及5呎；命中2d8+5（平均14）穿刺傷害。若命中大型或更小生物前立即直線靠近至少20呎，再受2d8（平均9）穿刺傷害且倒地。"
+    ),
+    ("Saber-Toothed Tiger", "trait", "Running Leap"):(
+        "ab25cac09199f47a42a18ed7f2bf12a63f3b296be5ec83ff3cb7946e6b22fc77",
+        "助跑跳躍：助跑10呎後可跳遠至多25呎。"
+    ),
+    ("Saber-Toothed Tiger", "action", "Multiattack"):(
+        "b235d90cc3de55f1e7d0ff75243b4fe31a0f8aea8e5f6a16c9ec253447abf9f9",
+        "多重攻擊：進行兩次撕裂。"
+    ),
+    ("Saber-Toothed Tiger", "action", "Rend"):(
+        "e572f012d42dd0e9cd0b4a8713843960f7dd78458c9e4ab363391fbca4006a41",
+        "撕裂：近戰攻擊+6，觸及5呎；命中2d6+4（平均11）揮砍傷害。"
+    ),
+    ("Saber-Toothed Tiger", "bonus", "Nimble Escape"):(
+        "e95d858717b54bd4c01fd06ca221912104ef97cac22fa6218eaf7f351de72eba",
+        "靈巧脫身：以附贈動作撤離或躲藏。"
+    ),
+    ("Sahuagin Warrior", "trait", "Blood Frenzy"):(
+        "9527ab35e48bb2b99eae890db570cc040f98d5c81006e15ccc5642d0dc2a6035",
+        "嗜血狂熱：對HP未滿的生物進行攻擊檢定具優勢。"
+    ),
+    ("Sahuagin Warrior", "trait", "Limited Amphibiousness"):(
+        "d7db8786412f4225be194458729fcd2f55338d6bf279d35b678f23ed15c007ec",
+        "有限兩棲：可在空氣及水中呼吸，但至少每4小時須浸入水中一次，否則離水窒息。"
+    ),
+    ("Sahuagin Warrior", "trait", "Shark Telepathy"):(
+        "a4417a9fd1ffd46abf71a11fdc6417a41fc9fb3cf22159271992775e22f67653",
+        "鯊魚心靈感應：以特殊心靈感應魔法控制120呎內鯊魚。"
+    ),
+    ("Sahuagin Warrior", "action", "Multiattack"):(
+        "7423cadc60ca0f9d1819fc2dd8496496ef5cf339bfcb03ddd4fc5f2aaf6288ae",
+        "多重攻擊：進行兩次爪擊。"
+    ),
+    ("Sahuagin Warrior", "action", "Claw"):(
+        "3cae3bb781f473a8aec997d06dcf08cac0fee77619418bd2ca7852a661df1b9d",
+        "爪擊：近戰攻擊+3，觸及5呎；命中1d6+1（平均4）揮砍傷害。"
+    ),
+    ("Sahuagin Warrior", "bonus", "Aquatic Charge"):(
+        "8b9170635c63989d29fd89b703f22b60c4ab0e38606f693ef55a214d2c375db1",
+        "水中衝鋒：游向一名可見敵人，直線移動至多自身游泳速度。"
+    ),
+    ("Sphinx of Wonder", "trait", "Magic Resistance"):(
+        "b93ac2f35b4e988ddb610c2e908f54ce99b5cb76739468854d6acf82a044c98a",
+        "魔法抗性：對抗法術及其他魔法效果的豁免具優勢。"
+    ),
+    ("Sphinx of Wonder", "action", "Rend"):(
+        "eb1b154a8131af606fcd94ddd697bc73ce43354a0b64e5d98fd8144f1f0ac4a1",
+        "撕裂：近戰攻擊+5，觸及5呎；命中1d4+3（平均5）揮砍及2d6（平均7）光耀傷害。"
+    ),
+    ("Sphinx of Wonder", "reaction", "Burst of Ingenuity (2/Day)"):(
+        "b558a6f22eed0703b42e1632ebed01952ec32eef9650d262f6c4c624821b3603",
+        "靈光一現（每天2次）：自身或30呎內另一名生物進行屬性檢定或豁免時，以反應讓該次擲骰結果+2。"
+    ),
+    ("Tiger", "action", "Rend"):(
+        "c9295d8a60bc020268d01849072fb10bb764f65df8a5c59961376f2db2149e66",
+        "撕裂：近戰攻擊+5，觸及5呎；命中2d6+3（平均10）揮砍傷害；大型或更小生物倒地。"
+    ),
+    ("Tiger", "bonus", "Nimble Escape"):(
+        "e95d858717b54bd4c01fd06ca221912104ef97cac22fa6218eaf7f351de72eba",
+        "靈巧脫身：以附贈動作撤離或躲藏。"
+    ),
+    ("Triceratops", "action", "Multiattack"):(
+        "2a4b65a2035b4f3f4a6a5496bb8e34d353f8f9f169d255e46b1e1dfa8c839a0f",
+        "多重攻擊：進行兩次角撞。"
+    ),
+    ("Triceratops", "action", "Gore"):(
+        "acf21f9de95545b3aafe1945fae9d0898403cc1f66bed461f024ac6c507ef583",
+        "角撞：近戰攻擊+9，觸及5呎；命中2d12+6（平均19）穿刺傷害。若命中巨型或更小生物前立即直線靠近至少20呎，再受2d8（平均9）穿刺傷害且倒地。"
+    ),
+    ("Tyrannosaurus Rex", "action", "Multiattack"):(
+        "64fe1ab4a88a28b613f55419ed1aa09c3afeb8bbbf7adaa675ef65b7ab317d21",
+        "多重攻擊：進行一次咬擊及一次尾擊。"
+    ),
+    ("Tyrannosaurus Rex", "action", "Bite"):(
+        "4788498b38d48b859ee40c7968da1cf47aa2a15208aee6ef143c5c77565b7cd9",
+        "咬擊：近戰攻擊+10，觸及10呎；命中4d12+7（平均33）穿刺傷害；大型或更小生物被擒抱（逃脫DC17），期間同時束縛且不能成為其尾擊目標。"
+    ),
+    ("Tyrannosaurus Rex", "action", "Tail"):(
+        "49a6dc1814d81e7f953dbf41fe8b80c64b7853cfcf93acf2361bd0b94e005a18",
+        "尾擊：近戰攻擊+10，觸及15呎；命中4d8+7（平均25）鈍擊傷害；巨型或更小生物倒地。"
+    ),
+    ("Animated Flying Sword", "action", "Slash"):(
+        "bc4e756d3e9268d8b6399736f9954396badbd0432e660826b80199c5cb81525e",
+        "劈砍：近戰攻擊+4，觸及5呎；命中1d8+2（平均6）揮砍傷害。"
+    ),
+    ("Animated Rug of Smothering", "action", "Smother"):(
+        "a949b4c9a7aefcb6ea5f652a0bc60fa839377f5bf15c78923b340d2a0d966d73",
+        "窒息纏裹：近戰攻擊+5，觸及5呎；命中2d6+3（平均10）鈍擊傷害。可改為擒抱中型或更小生物（逃脫DC13）而不造成傷害；期間目盲、束縛、窒息，目標每回合開始受2d6+3（平均10）鈍擊傷害。最多纏住一名生物，擒抱期間不能再用此動作，地毯受到傷害減半（向下取整），被擒抱者承受相同數值傷害。"
+    ),
+    ("Awakened Shrub", "action", "Rake"):(
+        "59121e5ba5e5e3e7870c13c9306c559409ee5c8ae591f2ac631ce4949d58db9e",
+        "抓刮：近戰攻擊+1，觸及5呎；命中1點揮砍傷害。"
+    ),
+    ("Awakened Tree", "action", "Slam"):(
+        "1c3f67af0e96ef5e3d0a22ab14b59a79febfd92cbd5bc17b72c2f1db266394f3",
+        "重擊：近戰攻擊+6，觸及10呎；命中2d8+4（平均13）鈍擊傷害。"
+    ),
+    ("Death Dog", "action", "Multiattack"):(
+        "84843341f05264163d54a63e7b1044fa50ed48d59ff9dac8cbfc34fbc37612e1",
+        "多重攻擊：進行兩次咬擊。"
+    ),
+    ("Death Dog", "action", "Bite"):(
+        "cdbc0a414d8141e202c1a0b1d542f18478c1ed6bca863a20fedd848e7ce4c8fe",
+        "咬擊：近戰攻擊+4，觸及5呎；命中1d4+2（平均4）穿刺傷害。若為生物須體質豁免DC12，首次失敗中毒；中毒期間長休無法使HP上限恢復正常，每經過24小時重擲，成功解除中毒；後續每次失敗生命值上限減少1d10（平均5）。"
+    ),
+    ("Flesh Golem", "trait", "Aversion to Fire"):(
+        "95767e0430e295694b38aaecb2ce528e1b4c07695363d20156d09aebdd436e3f",
+        "畏火：受到火焰傷害後，攻擊檢定及屬性檢定具劣勢至自身下回合結束。"
+    ),
+    ("Flesh Golem", "trait", "Berserk"):(
+        "a71ada473d6d56e78b62b6734bfd1b3c7fb6ccb4948b402c7c58ce81119b3f63",
+        "失控狂暴：重傷（HP不超過上限一半）時開始回合擲1d6，擲6陷入失控；每回合攻擊最近的可見生物，若無可移動至並攻擊的生物則攻擊物件，直至被摧毀或不再重傷。60呎內且能讓魔像聽見的創造者可用動作進行魅力（說服）DC15，成功安撫至魔像下回合開始；屆時仍重傷則再次擲骰。"
+    ),
+    ("Flesh Golem", "trait", "Immutable Form"):(
+        "31775da3f79a8735d0e030c50cd5cc308fa3cac0e652c977e70090fa148e523e",
+        "不變形態：不能變形。"
+    ),
+    ("Flesh Golem", "trait", "Lightning Absorption"):(
+        "6dc6ad971cf9a8830a8950d8dc21742ba090f022a74cba89d7a19c54c53e4990",
+        "閃電吸收：受到閃電傷害時回復等於該傷害量的生命值。"
+    ),
+    ("Flesh Golem", "trait", "Magic Resistance"):(
+        "a4aa4a5402e70715c2135b9e02bef36b19df5cc2e493cb30cc8c76547ad6040b",
+        "魔法抗性：對抗法術及其他魔法效果的豁免具優勢。"
+    ),
+    ("Flesh Golem", "action", "Multiattack"):(
+        "168874f79dc95b488f6a0ef0b4d15d8e5eb773419d5c6ca23372200a8923eb96",
+        "多重攻擊：進行兩次重擊。"
+    ),
+    ("Flesh Golem", "action", "Slam"):(
+        "80ce9e662d0d03132f1111861a08f50bd51853ea18a9a42949163a44922dcd93",
+        "重擊：近戰攻擊+7，觸及5呎；命中2d8+4（平均13）鈍擊及1d8（平均4）閃電傷害。"
+    ),
+    ("Medusa", "action", "Multiattack"):(
+        "159019bbac8b74a6ae16839397192cfc1f9b2ce239e1dd644c62f315bf8aa044",
+        "多重攻擊：進行兩次爪擊及一次蛇髮咬擊，或三次毒素射線攻擊。"
+    ),
+    ("Medusa", "action", "Claw"):(
+        "17cc3d835afe4f82625463ac245c6f8fd3b714a3c3515b26094ec82579f676f9",
+        "爪擊：近戰攻擊+6，觸及5呎；命中2d6+3（平均10）揮砍傷害。"
+    ),
+    ("Medusa", "action", "Snake Hair"):(
+        "8eebc259f208bbc6ba56598d1fd77c9f5174260441a343c310f28c0637256c49",
+        "蛇髮咬擊：近戰攻擊+6，觸及5呎；命中1d4+3（平均5）穿刺及4d6（平均14）毒素傷害。"
+    ),
+    ("Medusa", "action", "Poison Ray"):(
+        "69ffe6f288d58bef3d996cece9491152d9bfb9eaea4b5e2d672a5ed194ee69a6",
+        "毒素射線：遠程攻擊+5，射程150呎；命中2d8+2（平均11）毒素傷害。"
+    ),
+    ("Medusa", "bonus", "Petrifying Gaze {@recharge 5}"):(
+        "e85fc607f4cc82aea1c1017577b81355e8f90689dd80f869f8cdbaf553892a1c",
+        "石化凝視（充能5–6）：30呎錐形範圍內每名生物體質豁免DC13；若自身在範圍內看見倒影也須豁免。首次失敗束縛；若目標下回合結束仍束縛則重擲，成功解除，第二次失敗以石化取代束縛。"
+    ),
+    ("Shield Guardian", "trait", "Bound"):(
+        "92784f1298763b5b939847c1c7aee9e4b6e4fc0a28a48b31900d6442b5d3ce6f",
+        "魔法連結：與護符魔法連結；處於同一存在位面時，佩戴者可用心靈感應召喚守衛，守衛知道護符的距離和方向。守衛在佩戴者60呎內時，佩戴者所受傷害的一半（向上取整）轉移給守衛。"
+    ),
+    ("Shield Guardian", "trait", "Regeneration"):(
+        "d3f9043402d534db8ad27e28ef4f45a7dae39438cbdef0f4dbbf0229b656df0c",
+        "再生：自身每回合開始時若至少有1HP則回復10HP。"
+    ),
+    ("Shield Guardian", "trait", "Spell Storing"):(
+        "28304e4fd62d2b7ee0a774f01d09a831ac58115d1d03205b79c7af0380bee670",
+        "儲存法術：護符佩戴者若為施法者，可在守衛5呎內對其施放一個4環以下（含4環）法術來儲存；法術不立即生效，新法術替換舊法術。守衛可依原施法者指定參數、使用其施法屬性施展儲存法術，無需任何施法成分，施展後法術從儲存中消失。"
+    ),
+    ("Shield Guardian", "action", "Multiattack"):(
+        "392a71fd7fa8fed4c45bc8913eb3dceea2ac5acd6755732c7a71239549fbbc77",
+        "多重攻擊：進行兩次拳擊。"
+    ),
+    ("Shield Guardian", "action", "Fist"):(
+        "7a2a242a9761b831209f3ef254dcd7085afaee1b1e9ab0d9cb62816cbbed921f",
+        "拳擊：近戰攻擊+7，觸及10呎；命中2d6+4（平均11）鈍擊及2d6（平均7）力場傷害。"
+    ),
+    ("Shield Guardian", "reaction", "Protection"):(
+        "7abd6946eb1108af2bd052fb58d5f2e994879fe0c9e8631405e618883ef3a305",
+        "保護：5呎內的護符佩戴者被攻擊檢定命中時，用反應使佩戴者AC+5至守衛下回合開始，包括觸發攻擊，可能使其未命中。"
+    ),
+    ("Wyvern", "action", "Multiattack"):(
+        "a0fc63a8f4947f34f133cd1e86504df3e4567f42164ff4c004ff07b465702c07",
+        "多重攻擊：進行一次咬擊與一次螫刺。"
+    ),
+    ("Wyvern", "action", "Bite"):(
+        "0d75a402c4b9bbe70b353a9e14e6a5ca794461a42b2022b10ab6e9d7c774eed1",
+        "咬擊：近戰攻擊+7，觸及5呎；命中2d8+4（平均13）穿刺傷害。"
+    ),
+    ("Wyvern", "action", "Sting"):(
+        "c06ec824631a42e80a03099e24ed217fead2f82c808937e892261adc2aa29bf3",
+        "螫刺：近戰攻擊+7，觸及10呎；命中2d6+4（平均11）穿刺及7d6（平均24）毒素傷害，並中毒至雙足飛龍下回合開始。"
+    ),
+    ("Black Dragon Wyrmling", "trait", "Amphibious"):(
+        "dbedd7007057387dbcfdd120949d9208f0ef051568e4a6e971afa00bd32e1523",
+        "兩棲：可在空氣與水中呼吸。"
+    ),
+    ("Black Dragon Wyrmling", "action", "Multiattack"):(
+        "a096a64340fe9f8b8594de722b3a7ddadaded56ee29d77cdc161ff6b7d054392",
+        "多重攻擊：進行兩次撕裂。"
+    ),
+    ("Black Dragon Wyrmling", "action", "Rend"):(
+        "335aac00ca9ec9bf647ac7908f0bac0f26ec390aee0c0b37889262ac120cb2f2",
+        "撕裂：近戰攻擊+4，觸及5呎；命中1d6+2（平均5）揮砍及1d4（平均2）酸蝕傷害。"
+    ),
+    ("Black Dragon Wyrmling", "action", "Acid Breath {@recharge 5}"):(
+        "77bc433749ca8e4cb72d2c09e68b9ab1db7f4e61dab915943bbaf78873d099c3",
+        "酸蝕吐息（充能5–6）：長15呎、寬5呎直線範圍內每名生物敏捷豁免DC11；失敗5d8（平均22）酸蝕傷害，成功半傷。"
+    ),
+    ("Blue Dragon Wyrmling", "action", "Multiattack"):(
+        "a096a64340fe9f8b8594de722b3a7ddadaded56ee29d77cdc161ff6b7d054392",
+        "多重攻擊：進行兩次撕裂。"
+    ),
+    ("Blue Dragon Wyrmling", "action", "Rend"):(
+        "361ea1e539934d8471f8a8dea9c4a44c47850c5d3134e04436d095a92ffe8a94",
+        "撕裂：近戰攻擊+5，觸及5呎；命中1d10+3（平均8）揮砍及1d6（平均3）閃電傷害。"
+    ),
+    ("Blue Dragon Wyrmling", "action", "Lightning Breath {@recharge 5}"):(
+        "57852b4e30a97338653e16632e9418562f9d0b503c21d173a8192cc41b643333",
+        "閃電吐息（充能5–6）：長30呎、寬5呎直線範圍內每名生物敏捷豁免DC12；失敗6d6（平均21）閃電傷害，成功半傷。"
+    ),
+    ("Brass Dragon Wyrmling", "action", "Rend"):(
+        "4322a93c8a7d62d91ff0d9b97038db441a27124eb83a0d745235f571ab5f739d",
+        "撕裂：近戰攻擊+4，觸及5呎；命中1d10+2（平均7）揮砍傷害。"
+    ),
+    ("Brass Dragon Wyrmling", "action", "Fire Breath {@recharge 5}"):(
+        "b5b6259fdfec9a7839fb2fbd914a9683c557579cb76871abe33deb0cae854c29",
+        "火焰吐息（充能5–6）：長20呎、寬5呎直線範圍內每名生物敏捷豁免DC11；失敗4d6（平均14）火焰傷害，成功半傷。"
+    ),
+    ("Brass Dragon Wyrmling", "action", "Sleep Breath"):(
+        "7d116305f2b7d342a63e7ad5d801ba26ed0065efb90330c4040e8af24de5fab4",
+        "睡眠吐息：15呎錐形範圍內每名生物體質豁免DC11；首次失敗失能至自己下回合結束，屆時重擲；第二次失敗昏迷1分鐘。受到傷害或5呎內生物以動作喚醒時提前解除。"
+    ),
+    ("Bronze Dragon Wyrmling", "trait", "Amphibious"):(
+        "dbedd7007057387dbcfdd120949d9208f0ef051568e4a6e971afa00bd32e1523",
+        "兩棲：可在空氣與水中呼吸。"
+    ),
+    ("Bronze Dragon Wyrmling", "action", "Multiattack"):(
+        "a096a64340fe9f8b8594de722b3a7ddadaded56ee29d77cdc161ff6b7d054392",
+        "多重攻擊：進行兩次撕裂。"
+    ),
+    ("Bronze Dragon Wyrmling", "action", "Rend"):(
+        "827f7a315b77737cd8d66fff51c942328cdbd8a39adcc6d28541792669820df5",
+        "撕裂：近戰攻擊+5，觸及5呎；命中1d10+3（平均8）揮砍傷害。"
+    ),
+    ("Bronze Dragon Wyrmling", "action", "Lightning Breath {@recharge 5}"):(
+        "f682fd11644dc9057f1c8c461ce6bd29c47634835f223218dc46040ccbc3299a",
+        "閃電吐息（充能5–6）：長40呎、寬5呎直線範圍內每名生物敏捷豁免DC12；失敗3d10（平均16）閃電傷害，成功半傷。"
+    ),
+    ("Bronze Dragon Wyrmling", "action", "Repulsion Breath"):(
+        "793f0d136421feb2a8befcda5c205288e1ae1469c03367eb60c566b49b2c55ec",
+        "推斥吐息：30呎錐形範圍內每名生物力量豁免DC12；失敗被直線推離至多30呎且倒地。"
+    ),
+    ("Copper Dragon Wyrmling", "action", "Rend"):(
+        "4322a93c8a7d62d91ff0d9b97038db441a27124eb83a0d745235f571ab5f739d",
+        "撕裂：近戰攻擊+4，觸及5呎；命中1d10+2（平均7）揮砍傷害。"
+    ),
+    ("Copper Dragon Wyrmling", "action", "Acid Breath {@recharge 5}"):(
+        "d80ad6ab94ba23213a36cc7eaf83f22b1788001ff9074955fbeb2d702ac21e27",
+        "酸蝕吐息（充能5–6）：長20呎、寬5呎直線範圍內每名生物敏捷豁免DC11；失敗4d8（平均18）酸蝕傷害，成功半傷。"
+    ),
+    ("Copper Dragon Wyrmling", "action", "Slowing Breath"):(
+        "408b0ad0f371eb175f030222784c4949079bec117de5d40f1cb1e7b24018f258",
+        "遲緩吐息：15呎錐形範圍內每名生物體質豁免DC11；失敗至自己下回合結束前不能用反應、速度減半、各回合只能使用動作或附贈動作其一。"
+    ),
+    ("Gold Dragon Wyrmling", "trait", "Amphibious"):(
+        "dbedd7007057387dbcfdd120949d9208f0ef051568e4a6e971afa00bd32e1523",
+        "兩棲：可在空氣與水中呼吸。"
+    ),
+    ("Gold Dragon Wyrmling", "action", "Multiattack"):(
+        "a096a64340fe9f8b8594de722b3a7ddadaded56ee29d77cdc161ff6b7d054392",
+        "多重攻擊：進行兩次撕裂。"
+    ),
+    ("Gold Dragon Wyrmling", "action", "Rend"):(
+        "592df2bc53cb984143f128dde680c8b555acaf49afd07ddb2227c76932908b4a",
+        "撕裂：近戰攻擊+6，觸及5呎；命中1d10+4（平均9）揮砍傷害。"
+    ),
+    ("Gold Dragon Wyrmling", "action", "Fire Breath {@recharge 5}"):(
+        "e00125ebee024201756131b022e5d9c778cbb6125d3da1fea648283c0dd71dce",
+        "火焰吐息（充能5–6）：15呎錐形範圍內每名生物敏捷豁免DC13；失敗4d10（平均22）火焰傷害，成功半傷。"
+    ),
+    ("Gold Dragon Wyrmling", "action", "Weakening Breath"):(
+        "c736861653fa008422c7e91e7cba7afa4216cc08d46b5a0206c3b4ef9860c9ba",
+        "衰弱吐息：15呎錐形範圍內每名尚未受此吐息影響的生物力量豁免DC13；失敗力量型D20檢定具劣勢，傷害擲骰減去1d4（平均2）。每回合結束重擲，成功解除，1分鐘後自動成功。"
+    ),
+    ("Green Dragon Wyrmling", "trait", "Amphibious"):(
+        "dbedd7007057387dbcfdd120949d9208f0ef051568e4a6e971afa00bd32e1523",
+        "兩棲：可在空氣與水中呼吸。"
+    ),
+    ("Green Dragon Wyrmling", "action", "Multiattack"):(
+        "a096a64340fe9f8b8594de722b3a7ddadaded56ee29d77cdc161ff6b7d054392",
+        "多重攻擊：進行兩次撕裂。"
+    ),
+    ("Green Dragon Wyrmling", "action", "Rend"):(
+        "5ac310d6332c620e541b6c83a262121504c3870bb6010aab38c89ea72cc42ab1",
+        "撕裂：近戰攻擊+4，觸及5呎；命中1d10+2（平均7）揮砍及1d6（平均3）毒素傷害。"
+    ),
+    ("Green Dragon Wyrmling", "action", "Poison Breath {@recharge 5}"):(
+        "e0876849bbcda66cae0d695972b61774a9daae6239fe8e034b9b18d2b23c9810",
+        "毒素吐息（充能5–6）：15呎錐形範圍內每名生物體質豁免DC11；失敗6d6（平均21）毒素傷害，成功半傷。"
+    ),
+    ("Red Dragon Wyrmling", "action", "Multiattack"):(
+        "a096a64340fe9f8b8594de722b3a7ddadaded56ee29d77cdc161ff6b7d054392",
+        "多重攻擊：進行兩次撕裂。"
+    ),
+    ("Red Dragon Wyrmling", "action", "Rend"):(
+        "4fc9bb6c9f4aefc2ad011c1e40aa3e7bdd57ccb36507c5eec193875914b1712f",
+        "撕裂：近戰攻擊+6，觸及5呎；命中1d10+4（平均9）揮砍及1d6（平均3）火焰傷害。"
+    ),
+    ("Red Dragon Wyrmling", "action", "Fire Breath {@recharge 5}"):(
+        "d80e292d64c1da7b9a196e9694eaa1e20bbc7f6ffec3e6bc1ce5e4d99e91b781",
+        "火焰吐息（充能5–6）：15呎錐形範圍內每名生物敏捷豁免DC13；失敗7d6（平均24）火焰傷害，成功半傷。"
+    ),
+    ("Silver Dragon Wyrmling", "action", "Multiattack"):(
+        "a096a64340fe9f8b8594de722b3a7ddadaded56ee29d77cdc161ff6b7d054392",
+        "多重攻擊：進行兩次撕裂。"
+    ),
+    ("Silver Dragon Wyrmling", "action", "Rend"):(
+        "a0158615893c950e39d5ee4a120b2961b691f81247d8e6e09e1f13fa22686b0d",
+        "撕裂：近戰攻擊+6，觸及5呎；命中1d10+4（平均9）穿刺傷害。"
+    ),
+    ("Silver Dragon Wyrmling", "action", "Cold Breath {@recharge 5}"):(
+        "15244c69182574742217389eac2160669213c2db65fb1a82685931c4b7a71b69",
+        "寒冷吐息（充能5–6）：15呎錐形範圍內每名生物體質豁免DC13；失敗4d8（平均18）寒冷傷害，成功半傷。"
+    ),
+    ("Silver Dragon Wyrmling", "action", "Paralyzing Breath"):(
+        "6e4fef254d5b60d0c3796fa148996a8fca70a7d817f09bab5fbfa2d96416d1d2",
+        "麻痺吐息：15呎錐形範圍內每名生物體質豁免DC13；首次失敗失能至自己下回合結束，屆時重擲；第二次失敗麻痺，每回合結束重擲，成功解除，1分鐘後自動成功。"
+    ),
+    ("White Dragon Wyrmling", "trait", "Ice Walk"):(
+        "c088f42448c89348387d923b3508836dc90d308cd199f099ffae8a0508e198d2",
+        "冰行：可在結冰表面移動及攀爬，不需屬性檢定；冰雪造成的困難地形不需額外移動力。"
+    ),
+    ("White Dragon Wyrmling", "action", "Multiattack"):(
+        "a096a64340fe9f8b8594de722b3a7ddadaded56ee29d77cdc161ff6b7d054392",
+        "多重攻擊：進行兩次撕裂。"
+    ),
+    ("White Dragon Wyrmling", "action", "Rend"):(
+        "00c1411cb328a9a898488ca92c0319d0063b22ef3f362d4059d3a9a8929b4a05",
+        "撕裂：近戰攻擊+4，觸及5呎；命中1d8+2（平均6）揮砍及1d4（平均2）寒冷傷害。"
+    ),
+    ("White Dragon Wyrmling", "action", "Cold Breath {@recharge 5}"):(
+        "1634c391135d2560745abe67608382aa70ea267175fa9379cf2b98d8451d30be",
+        "寒冷吐息（充能5–6）：15呎錐形範圍內每名生物體質豁免DC12；失敗5d8（平均22）寒冷傷害，成功半傷。"
+    ),
+    ("Young Black Dragon", "trait", "Amphibious"):(
+        "dbedd7007057387dbcfdd120949d9208f0ef051568e4a6e971afa00bd32e1523",
+        "兩棲：可在空氣與水中呼吸。"
+    ),
+    ("Young Black Dragon", "action", "Multiattack"):(
+        "064de79198c2046ae61e3aa38c0a9a60518bdf2f9852db4a4b8fc588b502d518",
+        "多重攻擊：進行三次撕裂。"
+    ),
+    ("Young Black Dragon", "action", "Rend"):(
+        "5b70cf2b9a2bd2740158f03e57902d27efc956cbd7aefd1a5caceb741f7898fa",
+        "撕裂：近戰攻擊+7，觸及10呎；命中2d4+4（平均9）揮砍及1d6（平均3）酸蝕傷害。"
+    ),
+    ("Young Black Dragon", "action", "Acid Breath {@recharge 5}"):(
+        "0846e3cccb8cb223dc683230bd62485cb99fce03be8cd9ca618bb5f88aa3cfb0",
+        "酸蝕吐息（充能5–6）：長30呎、寬5呎直線範圍內每名生物敏捷豁免DC14；失敗14d6（平均49）酸蝕傷害，成功半傷。"
+    ),
+    ("Young Blue Dragon", "action", "Multiattack"):(
+        "064de79198c2046ae61e3aa38c0a9a60518bdf2f9852db4a4b8fc588b502d518",
+        "多重攻擊：進行三次撕裂。"
+    ),
+    ("Young Blue Dragon", "action", "Rend"):(
+        "fc5bda771d02e7089b02c58d849224569f92a3e979b112ddb95e322bfe50914e",
+        "撕裂：近戰攻擊+9，觸及10呎；命中2d6+5（平均12）揮砍及1d10（平均5）閃電傷害。"
+    ),
+    ("Young Blue Dragon", "action", "Lightning Breath {@recharge 5}"):(
+        "131a3aedd4ed522cab93cc95e5c1e20a1417e42f2abfb2c75a20e0686b57d8de",
+        "閃電吐息（充能5–6）：長60呎、寬5呎直線範圍內每名生物敏捷豁免DC16；失敗10d10（平均55）閃電傷害，成功半傷。"
+    ),
+    ("Young Brass Dragon", "action", "Multiattack"):(
+        "fd05a3c64e24d261c753964f955b9af241ce9e4472aee1e301924434d2220522",
+        "多重攻擊：進行三次撕裂。可將兩次攻擊替換為睡眠吐息。"
+    ),
+    ("Young Brass Dragon", "action", "Rend"):(
+        "8b835d540b28dca12f23dc71fd8e3f56e3f07f372fe9cdf008bcd66cff6c1cc1",
+        "撕裂：近戰攻擊+7，觸及10呎；命中2d10+4（平均15）揮砍傷害。"
+    ),
+    ("Young Brass Dragon", "action", "Fire Breath {@recharge 5}"):(
+        "144bdf029bb71de3bb8cfcbde54b40752223b4f1c0bf6780cbbeb47d0e834f52",
+        "火焰吐息（充能5–6）：長40呎、寬5呎直線範圍內每名生物敏捷豁免DC14；失敗11d6（平均38）火焰傷害，成功半傷。"
+    ),
+    ("Young Brass Dragon", "action", "Sleep Breath"):(
+        "b4f3e5a7b0962cfd45158745d1f8ada78761980b45b2977a8949146ba51fea86",
+        "睡眠吐息：30呎錐形範圍內每名生物體質豁免DC14；首次失敗失能至自己下回合結束，屆時重擲；第二次失敗昏迷1分鐘。受到傷害或5呎內生物以動作喚醒時提前解除。"
+    ),
+    ("Young Bronze Dragon", "trait", "Amphibious"):(
+        "dbedd7007057387dbcfdd120949d9208f0ef051568e4a6e971afa00bd32e1523",
+        "兩棲：可在空氣與水中呼吸。"
+    ),
+    ("Young Bronze Dragon", "action", "Multiattack"):(
+        "ad691c5261cff13631d52528d4a7ec42d7cc8ff1813144312e3a6fe7db57d3cc",
+        "多重攻擊：進行三次撕裂。可將一次攻擊替換為推斥吐息。"
+    ),
+    ("Young Bronze Dragon", "action", "Rend"):(
+        "cb81c32566fa36348d565b67cbf020bf25ae3c3ff512da5150c106534eab7682",
+        "撕裂：近戰攻擊+8，觸及10呎；命中2d10+5（平均16）揮砍傷害。"
+    ),
+    ("Young Bronze Dragon", "action", "Lightning Breath {@recharge 5}"):(
+        "bc082fb3509a42ea1ead344365b73e238dec7140fc4248c9c8d326e4a06c288b",
+        "閃電吐息（充能5–6）：長60呎、寬5呎直線範圍內每名生物敏捷豁免DC15；失敗9d10（平均49）閃電傷害，成功半傷。"
+    ),
+    ("Young Bronze Dragon", "action", "Repulsion Breath"):(
+        "b67974261227c7717ed25a890561656902c4ceeebe3aec0e0e955ff66efe9220",
+        "推斥吐息：30呎錐形範圍內每名生物力量豁免DC15；失敗被直線推離至多40呎且倒地。"
+    ),
+    ("Young Copper Dragon", "action", "Multiattack"):(
+        "e195730105ad8a2ee1a6c09e01f9ca2f33d2722a9c323bf0f0cf08072f0ec406",
+        "多重攻擊：進行三次撕裂。可將一次攻擊替換為遲緩吐息。"
+    ),
+    ("Young Copper Dragon", "action", "Rend"):(
+        "8b835d540b28dca12f23dc71fd8e3f56e3f07f372fe9cdf008bcd66cff6c1cc1",
+        "撕裂：近戰攻擊+7，觸及10呎；命中2d10+4（平均15）揮砍傷害。"
+    ),
+    ("Young Copper Dragon", "action", "Acid Breath {@recharge 5}"):(
+        "81bd5d1a328ceb6f044c705255ffd5e95614f5dc6b076e011bb7901afaee6e2a",
+        "酸蝕吐息（充能5–6）：長40呎、寬5呎直線範圍內每名生物敏捷豁免DC14；失敗9d8（平均40）酸蝕傷害，成功半傷。"
+    ),
+    ("Young Copper Dragon", "action", "Slowing Breath"):(
+        "d05df6c15e594d1a4e85b79c5db339c2c1f0f5dff388ae493e62c14d7709943c",
+        "遲緩吐息：30呎錐形範圍內每名生物體質豁免DC14；失敗至自己下回合結束前不能用反應、速度減半、各回合只能使用動作或附贈動作其一。"
+    ),
+    ("Young Gold Dragon", "trait", "Amphibious"):(
+        "dbedd7007057387dbcfdd120949d9208f0ef051568e4a6e971afa00bd32e1523",
+        "兩棲：可在空氣與水中呼吸。"
+    ),
+    ("Young Gold Dragon", "action", "Multiattack"):(
+        "912b6076d92b8f304dad60fb5f4bc8c98925c361286997d88bd5931eabc778c6",
+        "多重攻擊：進行三次撕裂。可將一次攻擊替換為衰弱吐息。"
+    ),
+    ("Young Gold Dragon", "action", "Rend"):(
+        "455dad00c79586d816a2b262e88393f1d243ff1c6319274053395739265c5f04",
+        "撕裂：近戰攻擊+10，觸及10呎；命中2d10+6（平均17）揮砍傷害。"
+    ),
+    ("Young Gold Dragon", "action", "Fire Breath {@recharge 5}"):(
+        "b79de8019377a5eec14a6e40792a18751683acd36dfda0a1deefb6ea80e86b22",
+        "火焰吐息（充能5–6）：30呎錐形範圍內每名生物敏捷豁免DC17；失敗10d10（平均55）火焰傷害，成功半傷。"
+    ),
+    ("Young Gold Dragon", "action", "Weakening Breath"):(
+        "d749957cf6d199b8746373ba11cf9658279883c600dda80954cefa6ac6327c9e",
+        "衰弱吐息：30呎錐形範圍內每名尚未受此吐息影響的生物力量豁免DC17；失敗力量型D20檢定具劣勢，傷害擲骰減去1d6（平均3）。每回合結束重擲，成功解除，1分鐘後自動成功。"
+    ),
+    ("Young Green Dragon", "trait", "Amphibious"):(
+        "dbedd7007057387dbcfdd120949d9208f0ef051568e4a6e971afa00bd32e1523",
+        "兩棲：可在空氣與水中呼吸。"
+    ),
+    ("Young Green Dragon", "action", "Multiattack"):(
+        "064de79198c2046ae61e3aa38c0a9a60518bdf2f9852db4a4b8fc588b502d518",
+        "多重攻擊：進行三次撕裂。"
+    ),
+    ("Young Green Dragon", "action", "Rend"):(
+        "b468959df0eec8495d885632b6d048f8436027ceefa44b2fd4231848320a1982",
+        "撕裂：近戰攻擊+7，觸及10呎；命中2d6+4（平均11）揮砍及2d6（平均7）毒素傷害。"
+    ),
+    ("Young Green Dragon", "action", "Poison Breath {@recharge 5}"):(
+        "bfd819eb4efa12b8bce2ee091df7cf0800d8f0dcc816f27c751b8cef1b55200b",
+        "毒素吐息（充能5–6）：30呎錐形範圍內每名生物體質豁免DC14；失敗12d6（平均42）毒素傷害，成功半傷。"
+    ),
+    ("Young Red Dragon", "action", "Multiattack"):(
+        "064de79198c2046ae61e3aa38c0a9a60518bdf2f9852db4a4b8fc588b502d518",
+        "多重攻擊：進行三次撕裂。"
+    ),
+    ("Young Red Dragon", "action", "Rend"):(
+        "c125d7b40be03f6b16cffaa8d494c7fb340232395836cc3204f0290264501046",
+        "撕裂：近戰攻擊+10，觸及10呎；命中2d6+6（平均13）揮砍及1d6（平均3）火焰傷害。"
+    ),
+    ("Young Red Dragon", "action", "Fire Breath {@recharge 5}"):(
+        "27e6e3539d9dbd2346e49076e274736257ebc0e724cd10c30c84c25202ed38dc",
+        "火焰吐息（充能5–6）：30呎錐形範圍內每名生物敏捷豁免DC17；失敗16d6（平均56）火焰傷害，成功半傷。"
+    ),
+    ("Young Silver Dragon", "action", "Multiattack"):(
+        "81edcc34f2444e255cae36ae677d3115f8198b5e9fd0db17a3a7ad3018e75810",
+        "多重攻擊：進行三次撕裂。可將一次攻擊替換為麻痺吐息。"
+    ),
+    ("Young Silver Dragon", "action", "Rend"):(
+        "a95b3c525d89cc81b19c83d0dca9303d374d6166fc94d48b0d2c9cb7ab132cac",
+        "撕裂：近戰攻擊+10，觸及10呎；命中2d8+6（平均15）揮砍傷害。"
+    ),
+    ("Young Silver Dragon", "action", "Cold Breath {@recharge 5}"):(
+        "c6ae5e91d9a7a8cd44f54cb0fab94a26541487e955ad69455784d578584e3452",
+        "寒冷吐息（充能5–6）：30呎錐形範圍內每名生物體質豁免DC17；失敗11d8（平均49）寒冷傷害，成功半傷。"
+    ),
+    ("Young Silver Dragon", "action", "Paralyzing Breath"):(
+        "9173842534ab06c2f6493e0c48d7f243fd73d97f2486e5d6f2376c4fd120e948",
+        "麻痺吐息：30呎錐形範圍內每名生物體質豁免DC17；首次失敗失能至自己下回合結束，屆時重擲；第二次失敗麻痺，每回合結束重擲，成功解除，1分鐘後自動成功。"
+    ),
+    ("Young White Dragon", "trait", "Ice Walk"):(
+        "c088f42448c89348387d923b3508836dc90d308cd199f099ffae8a0508e198d2",
+        "冰行：可在結冰表面移動及攀爬，不需屬性檢定；冰雪造成的困難地形不需額外移動力。"
+    ),
+    ("Young White Dragon", "action", "Multiattack"):(
+        "064de79198c2046ae61e3aa38c0a9a60518bdf2f9852db4a4b8fc588b502d518",
+        "多重攻擊：進行三次撕裂。"
+    ),
+    ("Young White Dragon", "action", "Rend"):(
+        "babba9911ae4433f9e784827729a893870c4d053eb0908013aeac599ecb0a64b",
+        "撕裂：近戰攻擊+7，觸及10呎；命中2d4+4（平均9）揮砍及1d4（平均2）寒冷傷害。"
+    ),
+    ("Young White Dragon", "action", "Cold Breath {@recharge 5}"):(
+        "edae756c4c9fa6f10cb1dcd14b592618082dad8cd76d6eccf38e5fa2b544c8ba",
+        "寒冷吐息（充能5–6）：30呎錐形範圍內每名生物體質豁免DC15；失敗9d8（平均40）寒冷傷害，成功半傷。"
     ),
 }
 PREFIX = "繁中速查（SRD 5.2.1）｜"
