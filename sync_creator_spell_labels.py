@@ -25,6 +25,14 @@ def project(spells, index, links):
     aliases=strike.get("nameSearchAliasesZh",[])
     strike["nameSearchAliasesZh"] = list(dict.fromkeys([a for a in aliases if a != NEW_NAME] + [OLD_NAME]))
     assert strike["components"]["m"]["cost"]==1
+    # SRD 5.2.1 p135 / 2024 PHB p278: two Copper Pieces consumed.
+    repose = spell("Gentle Repose")
+    assert (repose["page"],repose["level"],repose.get("srd52"),repose.get("basicRules2024")) == (278,2,True,True)
+    assert repose["components"] in (
+        {"v":True,"s":True,"m":{"text":"2 Copper Pieces, which the spell consumes","consume":True}},
+        {"v":True,"s":True,"m":{"text":"2 Copper Pieces, which the spell consumes","consume":True,"cost":2}},
+    ), "Review Gentle Repose source before material metadata projection"
+    repose["components"]["m"]["cost"]=2
     thunder=spell("Thunderwave")
     body=thunder["bodyZh"]
     if OLD_CUBE in body:
