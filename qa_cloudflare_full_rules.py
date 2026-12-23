@@ -158,6 +158,12 @@ try:
    checks['Tough BossZh']=nav('bestiary.html#tough%20boss_xmm','["集群戰術", "多重攻擊", "戰錘", "重弩"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
    checks['Water ElementalZh']=nav('bestiary.html#water%20elemental_xmm','["凝凍", "水態", "多重攻擊", "重擊", "淹沒（充能4–6）"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
    checks["Will-o'-WispZh"]=nav('bestiary.html#will-o%27-wisp_xmm','["虛無", "照明", "無形移動", "電擊", "吞噬生命", "消失"].every(x=>document.querySelector(\'#pagecontent\')?.innerText.includes(\'繁中速查（SRD 5.2.1）｜\'+x))',25)
+   # Force the demonstrated independent global-shim failure on a test page only.
+   # Existing native scale control and the next monster card must still render.
+   assert nav("bestiary.html#dryad_xmm","document.querySelector('#pagecontent')?.innerText.includes('Dryad') && !!document.querySelector('#btn-scale-cr')")
+   ev("window.__qaScalerGlobals=[globalThis.ScaleCreature,globalThis.ScaleSpellSummonedCreature,globalThis.ScaleClassSummonedCreature];delete globalThis.ScaleCreature;delete globalThis.ScaleSpellSummonedCreature;delete globalThis.ScaleClassSummonedCreature;true")
+   checks["nativeScalerIndependent"]=nav("bestiary.html#green%20hag_xmm","document.querySelector('#pagecontent')?.innerText.includes('Green Hag') && !!document.querySelector('#btn-scale-cr')",25)
+   ev("[globalThis.ScaleCreature,globalThis.ScaleSpellSummonedCreature,globalThis.ScaleClassSummonedCreature]=window.__qaScalerGlobals;delete window.__qaScalerGlobals;true")
    checks["placeholder"]=ev("new Promise(ok=>{const i=new Image;i.onload=()=>ok(i.naturalWidth>0);i.onerror=()=>ok(false);i.src='img/covers/XPHB.webp'})") is True
    checks["allRuleLinks"]=ev("fetch('rule-links.json').then(r=>r.json()).then(m=>Object.keys(m.entries).length===391)") is True
    call("Page.navigate",{"url":base+"rules-link.html?edition=2024&kind=spell&id=fire-bolt"})
